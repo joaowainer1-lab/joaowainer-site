@@ -374,11 +374,11 @@ body.preta{background:rgb(29,22,19)}
   #galeria .jw{width:23%;left:15%;top:14cqw}.titulo{left:calc(var(--x) - 3%);top:calc(var(--y)*1.22cqw);width:calc(var(--w)*1.25)}}
 </style>
 <main id="galeria" class="folha" hidden>
-  <!-- FILME NO TOPO (opcional): a galeria que tiver "filme:[arquivo, foto, legenda, arquivo leve para celular]" ganha este bloco, sangrado de lado a lado. Toca sozinho e sem som ao abrir, uma vez; no fim volta para a foto, com o play. -->
+  <!-- FILME NO TOPO (opcional): a galeria que tiver "filme:[arquivo, foto, legenda, arquivo leve para celular]" ganha este bloco, sangrado de lado a lado. Toca sozinho e com som ao abrir, uma vez; no fim volta para a foto, com o play. O som desliga no ícone. -->
   <div class="filme-g" id="filme-g" data-e="fim" hidden>
-    <video id="filme-v" muted playsinline preload="none" tabindex="0" disablepictureinpicture disableremoteplayback></video>
+    <video id="filme-v" playsinline preload="none" tabindex="0" disablepictureinpicture disableremoteplayback></video>
     <button class="cartaz" id="filme-c" aria-label="Ver o filme"><img class="quadro" id="filme-q" alt=""><img class="play" src="img/play.webp" width="460" height="460" alt=""></button>
-    <button id="filme-som" aria-pressed="false" aria-label="Ativar o som" title="Ativar o som"><i class="mao" style="--v:url(img/som-0.webp)"></i></button>
+    <button id="filme-som" aria-pressed="true" aria-label="Desligar o som" title="Desligar o som"><i class="mao" style="--v:url(img/som-1.webp)"></i></button>
   </div>
   <div class="resto">
   <a class="carimbo jw" href="#fotografia"><img src="img/selo-jw.webp" width="760" height="764" alt="João Wainer, voltar para Fotos"></a>
@@ -472,7 +472,7 @@ const POLAROIDS=[
 /* GALERIAS: "gesto" é como o nome foi carimbado: [centro x %, centro y, inclinação]; cada galeria tem o seu, sempre à direita.
    Cada foto é [número do arquivo, x %, y %, largura %, inclinação em graus, proporção, descrição]. */
 const GALERIAS={
-  rua:{nome:"Rua",carimbo:"img/carimbo-rua.webp",larg:14.82,alt:23.8164,gesto:[87.5, 10.2, -6.5],pacote:[25, 12],fotos:[
+  rua:{nome:"Rua",carimbo:"img/carimbo-rua.webp",larg:14.82,alt:23.8164,gesto:[87.5, 10.2, -6.5],pacote:[25, 12],filme:["rua/filme.mp4", "rua/filme-capa.webp", "Filme com as fotos da galeria Rua, 34 segundos", "rua/filme-m.mp4"],fotos:[
     ["00", 0.07, 0.009, 31.2, 0.11, 0.6486, "Policiais a cavalo descem uma rua de favela"],
     ["01", 34.39, 0.002, 31.2, 0.09, 1.5418, "Motoboys à frente do trânsito parado"],
     ["02", 68.5, 0.012, 31.2, 0.33, 0.6486, "Homem pendurado do lado de fora do trem"],
@@ -1312,20 +1312,32 @@ for(const q of['','-bio']){const c=$('cartaz'+q),v=$('reel'+q);
 const abre_cap=(G,k)=>{const c=G.capitulos?.find(q=>q[0]===k);return c?`<h2 class="capitulo" style="left:${c[4]}%;top:${c[5]}%;width:${c[6]}%;--g:${c[7]}deg"><img src="${c[3]}" alt="${c[1]}"><span>${c[8]||c[2]}</span></h2>`:''};
 const lugar=(G,k)=>{const c=G.capitulos?.findLast(q=>q[0]<=k);return c?`${c[1]}, ${c[2]}`:G.sub?`${G.nome}, ${G.sub}`:G.nome};
 /* FILME DA GALERIA. Estados em data-e: espera (foto, carregando), toca, pausa (clique no filme), fim (foto com o play). */
-const FG=$('filme-g'),FV=$('filme-v'),FC=$('filme-c'),FS=$('filme-som');let filmeIa=false;
+/* No rascunho (fora do joaowainer.com) o espaço é curto: lá toca sempre o arquivo leve do filme. */
+const LEVE=!/(^|\.)joaowainer\.com(\.br)?$/.test(location.hostname);
+const FG=$('filme-g'),FV=$('filme-v'),FC=$('filme-c'),FS=$('filme-som');let filmeIa=false,filmeMudo=false;   // filmeMudo: a pessoa desligou o som nesta visita
 const filmeE=e=>{FG.dataset.e=e;FC.inert=e==='toca';FC.setAttribute('aria-label',e==='pausa'?'Continuar o filme':e==='fim'&&FV.played.length?'Ver o filme de novo':'Ver o filme')};
 const filmeVai=()=>{const p=FV.play();if(p)p.catch(()=>filmeE('fim'))};
-function filmeAbre(){   // ao entrar na galeria: do começo, sem som, uma vez
+const menosMov=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function filmeAbre(){   // ao entrar na galeria: do começo, COM som, uma vez
   filmeIa=false;if(!GALERIAS[atual]?.filme)return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){FV.pause();return filmeE('fim')}   // quem pediu menos movimento decide no play
-  filmeSom(true);filmeE('espera');if(FV.readyState)FV.currentTime=0;filmeVai();
+  filmeSom(filmeMudo);
+  if(menosMov()){FV.pause();return filmeE('fim')}   // quem pediu menos movimento decide no play
+  filmeE('espera');if(FV.readyState)FV.currentTime=0;
+  const p=FV.play();
+  if(p)p.catch(()=>{if(FV.muted)return filmeE('fim');filmeSom(true);filmeVai()});   // o navegador não deixou começar com som (link direto, sem clique antes): toca mudo e o som liga no ícone
 }
+/* O navegador só libera som depois de um gesto da pessoa. Por isso o filme já é acionado no próprio clique que leva à galeria. */
+addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href^="#"]');if(!a||filmeMudo||e.button||e.metaKey||e.ctrlKey||e.shiftKey||menosMov())return;
+  const g=a.getAttribute('href').slice(1).split('-')[0];if(!Object.hasOwn(GALERIAS,g)||!GALERIAS[g].filme||(atual===g&&!$('galeria').hidden))return;
+  monta(g);filmeSom(false);const p=FV.play();if(p)p.catch(()=>{});
+},true);
 FV.onplaying=()=>filmeE('toca');FV.onended=()=>filmeE('fim');
-FC.onclick=()=>{const e=FG.dataset.e;if(e!=='pausa'&&FV.readyState)FV.currentTime=0;filmeE(e==='pausa'?'toca':'espera');filmeVai()};
+FC.onclick=()=>{const e=FG.dataset.e;if(e!=='pausa'&&FV.readyState)FV.currentTime=0;if(!filmeMudo)filmeSom(false);filmeE(e==='pausa'?'toca':'espera');filmeVai()};
 FV.onclick=()=>{if(!FV.paused&&!FV.ended){FV.pause();filmeE('pausa');FC.focus({preventScroll:true})}};
 FV.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();FV.onclick()}};
 const filmeSom=m=>{const t=m?'Ativar o som':'Desligar o som';FV.muted=m;FS.setAttribute('aria-pressed',!m);FS.setAttribute('aria-label',t);FS.title=t;FS.firstChild.style.setProperty('--v',`url(img/som-${m?0:1}.webp)`)};
-FS.onclick=()=>filmeSom(!FV.muted);
+FS.onclick=()=>{filmeMudo=!FV.muted;filmeSom(filmeMudo)};
 function monta(g){
   if(atual===g)return; atual=g;
   for(const f of ['verso-limpo.jpg','lapis-play.webp','lapis-pausa.webp'])new Image().src=`img/${f}`;   // carrossel já fica carregado
@@ -1333,7 +1345,7 @@ function monta(g){
   $('fecha').firstChild.style.setProperty('--v',`url(img/voltar-${Object.keys(GALERIAS).indexOf(g)%2+1}.webp)`);   // as galerias alternam entre as duas versões deitadas
   $('titulo').src=G.carimbo;$('titulo').alt=G.nome;$('sub').textContent=G.sub||'';
   FV.pause();FG.hidden=!G.filme;filmeE('fim');
-  if(G.filme){FV.src=G.filme[matchMedia('(max-width:700px)').matches&&G.filme[3]?3:0];$('filme-q').src=G.filme[1];FV.setAttribute('aria-label',G.filme[2]);new Image().src='img/som-1.webp'}else{FV.removeAttribute('src');FV.load()}
+  if(G.filme){FV.src=G.filme[(LEVE||matchMedia('(max-width:700px)').matches)&&G.filme[3]?3:0];$('filme-q').src=G.filme[1];FV.setAttribute('aria-label',G.filme[2]);new Image().src='img/som-0.webp'}else{FV.removeAttribute('src');FV.load()}
   $('titulo').parentNode.style.cssText=`--x:${G.gesto[0]}%;--y:${G.gesto[1]};--g:${G.gesto[2]}deg;--w:${G.larg}%`;
   $('copias').style.aspectRatio=`1 / ${G.alt}`;
   $('copias').innerHTML=G.fotos.map(([f,x,y,w,r,a,alt],k)=>`${abre_cap(G,k)}<button class="copia" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${a};--r:${r}deg"><img ${naCaixa(g,k)?'':`src="${src(g,f)}" loading="${k<6?'eager':'lazy'}"`} decoding="async" alt="${alt.replaceAll('"','&quot;')}"></button>`).join('');
@@ -1456,7 +1468,7 @@ function rota(){
   if(tem)monta(g);
   const bio=!tem&&(g==='infos'||g==='bio'),folha=!tem&&g==='fotografia',polas=!tem&&g==='polaroids',cine=!tem&&g==='cinema';
   $('bio').hidden=!bio;$('capa').hidden=tem||bio||folha||polas||cine;$('contato').hidden=!folha;$('cinema').hidden=!cine;if(!cine){$('reel').pause();paraFilmes()}if(!bio)$('reel-bio').pause();$('home').hidden=!polas;$('galeria').hidden=!tem;
-  document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Bio — João Wainer':cine?'Filmes — João Wainer':'João Wainer';
+  document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Infos — João Wainer':cine?'Filmes — João Wainer':'João Wainer';
   document.body.classList.toggle('preta',folha);{const p=bio?'bio':folha||polas?'fotos':cine?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   if(!mesma&&!(cine&&eraCine))scrollTo(0,0);eraCine=cine;sessao(cine?f:null);
   if(!tem||!GALERIAS[g].filme){FV.pause();filmeIa=false}
