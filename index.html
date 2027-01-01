@@ -66,7 +66,7 @@ h1{margin:0}
   <!-- as fotos destas duas polaroids são provisórias, até chegarem as definitivas -->
   <a class="eu eu-capa eu-filmes" href="#cinema" aria-label="Filmes"><div class="retrato"><i class="qd" style="--c:1;--r:2"></i></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:0;--g:-3deg"></i></a>
   <a class="eu eu-capa eu-fotos" href="#fotografia" aria-label="Fotos"><div class="retrato"><img src="rua/capa.jpg" alt=""></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:1;--g:2deg"></i></a>
-  <a class="eu eu-capa eu-bio" href="#infos" aria-label="Infos"><div class="retrato"><img src="img/joao-set.webp" width="760" height="697" alt="João Wainer sentado no chão de um set de filmagem, ao lado da câmera"></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:2;--g:-2deg"></i></a>
+  <a class="eu eu-capa eu-bio" href="#infos" aria-label="Infos"><div class="retrato"><img src="img/infos-retrato.webp" width="900" height="900" style="object-position:50% 30%" alt="Retrato de João Wainer em preto e branco, de perfil, com luz lateral. Foto: Ale Ruaro"></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:2;--g:-2deg"></i></a>
   <h1 class="nome"><img src="img/capa-nome.webp" alt="João Wainer"></h1>
 </div></main>
 
@@ -295,14 +295,110 @@ h1{margin:0}
   <nav class="abas" aria-label="Categorias"><button data-c="doc">Documentário</button><button data-c="clipe">Videoclipe</button><button data-c="ficcao">Ficção</button></nav>
 </div>
 
+<!-- ============ FILMES COMO TELA DE STREAMING (em teste: #filmes). A página de filmes antiga continua em #cinema ============ -->
+<style>
+#tela{position:relative;min-height:100vh;padding-bottom:70px;color:#e9e0cb;overflow:hidden}
+.so-leitor{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+/* vitrine: os destaques, um de cada vez, com o trailer rodando mudo quando há arquivo */
+.vit{position:relative;height:min(56.25vw,88vh);overflow:hidden;background:#0c0908}
+.v-q{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/9;translate:0 -50%;opacity:0;transition:opacity .9s}
+.v-q.ativo{opacity:1}
+.v-q .qd,#v-video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.v-q .qd{filter:saturate(.88) contrast(1.03)}
+#v-video{opacity:0;transition:opacity .7s;background:#0c0908}#v-video.roda{opacity:1}
+#v-som{position:absolute;z-index:2;right:max(12px,4.2vw);bottom:clamp(96px,calc(10% + 58px),190px);width:clamp(52px,4.4vw,66px);height:clamp(52px,4.4vw,66px);margin-right:-8px;padding:0;border:0;background:none;cursor:pointer;color:#efe6cd;display:grid;place-items:center;filter:drop-shadow(0 0 5px #000c)}
+#v-som .mao{width:clamp(36px,3.1vw,50px);aspect-ratio:162/107;-webkit-mask-position:50%;mask-position:50%}#v-som[hidden]{display:none}
+.vit.tem-logo #v-som{bottom:clamp(78px,calc(3.5% + 58px),130px)}
+.vit::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0d0a09e6 0,#0d0a0999 30%,#0d0a0900 62%),linear-gradient(0deg,rgb(29,22,19) 0,#1d161300 34%),linear-gradient(180deg,#0d0a09f0 0,#0d0a0900 130px)}
+.v-txt{position:absolute;z-index:1;left:max(22px,4.2vw);bottom:clamp(54px,12%,150px);width:min(640px,52vw)}
+.v-meta{margin:0 0 .7em;font-size:clamp(11.5px,.95vw,14px);letter-spacing:.18em;text-transform:uppercase;opacity:.78}
+.v-tit{margin:0;padding-top:.14em;max-width:11em;font-size:clamp(30px,5vw,80px);font-weight:400;line-height:.98;letter-spacing:.02em;text-transform:uppercase;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.v-sin{margin:.9em 0 0;max-width:38ch;font-size:clamp(15px,1.28vw,19px);line-height:1.42;text-wrap:balance}
+.v-acoes{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.5em;margin:1.3em 0 0;font-size:clamp(14px,1.1vw,16.5px);letter-spacing:.06em}
+.v-acoes a,.f-links a,.t-antiga a{color:#e4493b;text-decoration:none;white-space:nowrap}.v-acoes a:hover,.t-antiga a:hover{color:#ff8572}
+.v-play{display:block;width:clamp(58px,5.2vw,84px);margin:0 -.3em 0 -8px;transform:rotate(-6deg)}.v-play img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px #0008)}
+.v-nav{position:absolute;z-index:1;right:max(18px,4.2vw);bottom:clamp(40px,10%,120px);display:flex;align-items:center;gap:7px}
+.v-nav button{padding:0;border:0;background:none;cursor:pointer;color:#e9e0cb}
+.v-nav .pt{width:26px;height:26px;display:grid;place-items:center}.v-nav .pt::before{content:"";width:100%;height:3px;background:currentColor;opacity:.36;transition:opacity .3s}
+.v-nav .pt[aria-current]::before{opacity:1}
+.v-nav .pausa{width:40px;height:40px;margin-left:6px;display:grid;place-items:center;opacity:.85}.v-nav .pausa .mao{width:24px;height:26px;-webkit-mask-position:50%;mask-position:50%}
+/* fileiras */
+.fila{position:relative;margin:clamp(24px,3.2vw,50px) 0 0}
+.fila h2{margin:0 max(22px,4.2vw) .55em;font-size:clamp(15px,1.45vw,21px);font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+.fila h2 small{font-size:.72em;opacity:.55;margin-left:.9em;letter-spacing:.1em}
+.trilho-r{display:flex;gap:clamp(8px,1vw,15px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 max(22px,4.2vw);padding:8px max(22px,4.2vw) 12px;scrollbar-width:none}
+.trilho-r::-webkit-scrollbar{display:none}
+.cartao{position:relative;flex:0 0 clamp(214px,22.6vw,370px);scroll-snap-align:start;color:inherit;text-decoration:none}
+.cartao .qd{border-radius:2px;filter:saturate(.86) contrast(1.03);box-shadow:0 1px 0 #ffffff0d inset}
+.cartao .marca{position:absolute;left:-3%;top:-5%;width:106%;aspect-ratio:16/9.9;height:auto;opacity:0;pointer-events:none;object-fit:fill}
+.cartao b{display:block;margin:.6em 0 0;font-weight:400;font-size:clamp(13.5px,1.08vw,16px);line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
+.cartao small{display:block;margin-top:.2em;font-size:clamp(11.5px,.9vw,13.5px);letter-spacing:.08em;opacity:.58;text-transform:uppercase}
+.cartao:focus-visible .marca{opacity:1}
+.seta-r{position:absolute;z-index:2;top:calc(50% + .4em);width:max(22px,4.2vw);height:64px;margin-top:-52px;padding:0;border:0;background:none;cursor:pointer;color:#e9e0cb;display:none;place-items:center}
+.seta-r.ant{left:0}.seta-r.prox{right:0}
+.seta-r i{display:block;width:min(34px,70%);height:34px;background:currentColor;-webkit-mask:url(img/seta-dir.webp) 50%/contain no-repeat;mask:url(img/seta-dir.webp) 50%/contain no-repeat}
+.seta-r.ant i{-webkit-mask-image:url(img/seta-esq.webp);mask-image:url(img/seta-esq.webp)}
+.t-antiga{margin:clamp(40px,5vw,70px) max(22px,4.2vw) 0;font-size:13.5px;letter-spacing:.08em;opacity:.8}
+@media(hover:hover) and (pointer:fine){
+  .cartao .qd,.v-play,.seta-r i,#v-som{transition:scale .16s ease-out}
+  #v-som:hover{scale:1.12}
+  .cartao:hover .qd{scale:1.035}.cartao:hover .marca{opacity:1}.v-play:hover{scale:1.08}.seta-r:hover i{scale:1.15}
+  .fila.tem-mais .seta-r{display:grid}.seta-r[disabled]{opacity:0;pointer-events:none}}
+@media(max-width:700px){
+  #tela{padding-top:52px}
+  .vit{height:auto;overflow:visible;background:none}.vit::after{display:none}
+  .v-palco{position:relative;height:56.25vw;overflow:hidden}.v-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(29,22,19) 0,#1d161300 30%);pointer-events:none}
+  .v-txt{position:static;width:auto;padding:4px 22px 0;margin-top:-18px;position:relative}.v-tit{font-size:clamp(28px,8.4vw,40px)}.v-sin{font-size:15.5px}
+  .v-nav{position:static;padding:18px 16px 0;justify-content:flex-start}
+  #v-som,.vit.tem-logo #v-som{top:calc(56.25vw - 54px);bottom:auto;right:10px;margin:0}
+  .cartao{flex-basis:66vw}}
+@media(min-width:701px){.v-palco{position:absolute;inset:0}
+  .v-q.sobe{translate:0 -58%}
+  .vit.tem-logo .v-tit{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .vit.tem-logo .v-txt{bottom:clamp(8px,1.5%,60px)}.vit.tem-logo .v-meta{margin-bottom:.45em}.vit.tem-logo .v-nav{bottom:clamp(22px,3.5%,70px)}
+  .vit.tem-logo::after{background:linear-gradient(0deg,rgb(29,22,19) 0,#1d1613e6 16%,#1d161300 44%),linear-gradient(180deg,#0d0a09f0 0,#0d0a0900 130px)}}
+/* ficha: cartão de arquivo datilografado, em papel, por cima da tela */
+#ficha{position:fixed;inset:0;z-index:12;overflow:auto;background:#0a0807e0;padding:clamp(12px,3vh,40px) 0}
+.f-papel{position:relative;width:min(980px,94vw);margin:0 auto;padding:clamp(12px,1.6vw,20px);background:#e9dfc6 url(img/papel.jpg) 50% 0/cover;color:#24232f;box-shadow:0 8px 40px #000a}
+.f-tela{position:relative;aspect-ratio:16/9;background:#14100e;overflow:hidden}
+.f-tela .capa{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.f-tela .capa .qd{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}.f-tela .capa img{position:relative;width:clamp(70px,12%,130px);transform:rotate(-6deg);filter:drop-shadow(0 0 6px #0008)}
+.f-tela video,.f-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.f-info{display:grid;grid-template-columns:1fr minmax(200px,31%);gap:0 clamp(20px,4vw,56px);padding:clamp(16px,2.2vw,28px) clamp(4px,1vw,14px) clamp(8px,1.4vw,18px)}
+.f-meta{margin:0 0 .6em;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.f-info h2{margin:0;padding-top:.14em;font-size:clamp(24px,3.1vw,40px);font-weight:400;line-height:1.04;letter-spacing:.02em;text-transform:uppercase;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.f-sin{margin:.9em 0 0;font-size:clamp(15.5px,1.3vw,18px);line-height:1.5;max-width:52ch}
+.f-links{display:flex;flex-wrap:wrap;gap:.4em 1.6em;margin:1.2em 0 0;font-size:15px;letter-spacing:.06em}
+.f-links a{color:#c8382b}.f-links a:hover{color:#8f2219}
+.f-lado{font-size:14.5px;line-height:1.5}.f-lado p{margin:0 0 .8em}.f-lado b{display:block;font-weight:400;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.62}
+.f-selo{display:block;width:min(230px,100%);height:auto;margin:1.2em 0 0 -6px;transform:rotate(-4deg)}
+#f-fecha{position:absolute;z-index:2;right:clamp(12px,1.6vw,20px);top:clamp(12px,1.6vw,20px);padding:9px 12px 7px;border:0;background:#14100ecc;color:#e9e0cb;font:inherit;font-size:13px;letter-spacing:.14em;cursor:pointer}
+#f-fecha:hover{color:#ff8572}
+@media(max-width:700px){.f-info{grid-template-columns:1fr}.f-lado{margin-top:1.4em;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.f-selo{grid-column:1/-1}}
+</style>
+<main id="tela" hidden>
+  <h1 class="so-leitor">Filmes</h1>
+  <section class="vit" id="vit" aria-roledescription="carrossel" aria-label="Destaques">
+    <div class="v-palco" id="v-palco"></div>
+    <div class="v-txt"><p class="v-meta" id="v-meta"></p><h2 class="v-tit" id="v-tit"></h2><p class="v-sin" id="v-sin"></p>
+      <p class="v-acoes"><a class="v-play" id="v-play" href="#filmes"><img src="img/play.webp" width="460" height="460" alt=""></a><a id="v-ficha" href="#filmes">TRAILER E FICHA -&gt;</a><a id="v-onde" target="_blank" rel="noopener" hidden></a></p></div>
+    <div class="v-nav" id="v-nav"></div>
+    <button id="v-som" aria-pressed="true" aria-label="Desligar o som"><i class="mao" style="--v:url(img/som-1.webp)"></i></button>
+  </section>
+  <div id="filas"></div>
+  <p class="t-antiga"><a href="#cinema" data-antiga>PÁGINA DE FILMES ANTERIOR -&gt;</a></p>
+</main>
+<div id="ficha" role="dialog" aria-modal="true" aria-label="Ficha do filme" tabindex="-1" hidden></div>
+
 <!-- ============ FOTOGRAFIA: a folha de contato ============ -->
 <style>
 /* a página inteira é uma folha de contato: papel preto, duas tiras de 6 quadros. Os links ficam por cima de cada quadro, em medidas de 2000 de largura (--x --y --w --h) */
 #contato{background:rgb(29,22,19);min-height:100vh}
-.prova{position:relative;overflow:hidden;max-width:2400px;margin:0 auto;padding:60px 0 30px}
+.prova{position:relative;overflow:hidden;overflow:clip visible;max-width:2400px;margin:0 auto;--pt:60px;padding:var(--pt) 0 30px}
 .prova>picture{display:block}
 .prova>picture img{width:100%}
-.mapa{position:absolute;left:0;right:0;top:60px;aspect-ratio:3990/1840;--alt:922}
+.mapa{position:absolute;left:0;right:0;top:var(--pt);aspect-ratio:3990/1840;--alt:922}
+.selo-f{pointer-events:none}.selo-f img{position:absolute;max-width:none}
 .prova a{position:absolute;left:calc(var(--x)/2000*100%);top:calc(var(--y)/var(--alt)*100%);width:calc(var(--w)/2000*100%);height:calc(var(--h)/var(--alt)*100%);display:grid;place-items:center;container-type:inline-size;text-decoration:none;-webkit-tap-highlight-color:transparent}
 /* com o mouse em cima do quadro: a foto escurece um pouco, entra a moldura de lápis branco e o nome da galeria batido à máquina, em branco */
 .prova a::before{content:"";position:absolute;inset:0;background:rgba(16,12,10,.5);opacity:0}
@@ -317,8 +413,10 @@ h1{margin:0}
   .prova>picture{max-width:640px;margin:0 auto}
   .mapa{left:50%;right:auto;translate:-50% 0;width:min(100%,640px);aspect-ratio:1640/3884;--alt:4737}
   .mapa .d{display:none}
+  .prova{--mw:min(100vw,640px);--pt:calc(60px + 11vw)}
+  .selo-f img{left:37.6%;top:calc(5px - var(--mw)*.124);width:24.8%}
 }
-@media (min-width:701px) and (min-aspect-ratio:1/1){.mapa .v{display:none}#contato:not([hidden]){display:flex;flex-direction:column;justify-content:center}.prova{width:100%;padding-bottom:60px}}
+@media (min-width:701px) and (min-aspect-ratio:1/1){.mapa .v{display:none}#contato:not([hidden]){display:flex;flex-direction:column;justify-content:center}.prova{width:100%;--w:min(100vw,2400px);--pt:calc(60px + var(--w)*.05);padding-bottom:max(0px,calc(60px - var(--w)*.05))}.selo-f img{left:44.42%;top:calc(-6px - var(--w)*.0558);width:11.16%}}
 /* nesta página o cabeçalho fica sobre o preto */
 body.preta{background:rgb(29,22,19)}
 .preta .cab a{color:#e4493b}.preta .cab a:hover{color:#ff8572}.preta .cab a[aria-current]{color:#e9e0cb}
@@ -327,6 +425,7 @@ body.preta{background:rgb(29,22,19)}
   <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Fotos</h1>
   <picture><source media="(max-width:700px),(max-aspect-ratio:1/1)" srcset="img/folha-vertical.webp" width="1200" height="2842"><img id="folha" src="img/folha.webp" srcset="img/folha-m.webp 1800w,img/folha.webp 3000w" sizes="min(100vw,2400px)" width="3000" height="1383" loading="lazy" alt="Folha de contato preta com duas tiras de seis quadros 6x6; cada foto abre uma galeria"></picture>
   <div class="mapa" id="mapa"></div>
+  <div class="mapa selo-f" aria-hidden="true"><img src="img/selo-foto.webp" width="840" height="840" alt=""></div>
 </div></main>
 
 <!-- ============ POLAROIDS: a página antiga, guardada. Só abre pelo endereço #polaroids ============ -->
@@ -1445,6 +1544,146 @@ const JAN=[...document.querySelectorAll('.sec')].map(sec=>{const tr=sec.querySel
 function paraFilmes(){for(const q of document.querySelectorAll('.trilho-f iframe,.trilho-f video'))q.remove()}
 $('reel').addEventListener('play',paraFilmes);
 addEventListener('resize',()=>{for(const j of JAN)j.tr.scrollLeft=j.n*j.tr.clientWidth});
+/* ===== FILMES COMO TELA DE STREAMING (#filmes, em teste). Lógica de plataforma: vitrine de destaques, fileiras por gancho, ficha com trailer e link para assistir.
+   FX: o que a ficha diz de cada filme (t tipo, d duração, o onde ver, c créditos, s sinopse, h chamada da vitrine, selo carimbo, n nota). Textos a revisar pelo João. */
+const FX={
+ zico:{t:'Documentário',d:'103 min',o:'Apple TV',logo:1,sobe:1,c:[['Direção','João Wainer'],['Roteiro','Thiago Iacocca']],h:'De Quintino ao Japão: o homem por trás do maior ídolo do Flamengo.',s:'Do subúrbio de Quintino ao Japão, a vida de Arthur Antunes Coimbra, o Zico, maior ídolo da história do Flamengo.',n:'Documentário de maior bilheteria nos cinemas brasileiros em 2026.'},
+ bandida:{t:'Ficção',d:'82 min',o:'Netflix',c:[['Direção','João Wainer'],['Elenco','Maria Bomani, Jean Amorim e Milhem Cortaz']],h:'Vendida aos nove anos, ela cresceu dentro do crime e chegou ao comando da Rocinha.',s:'Rio de Janeiro, anos 1980. Vendida pela avó aos nove anos, Rebeca cresce dentro do crime e chega ao comando do tráfico na Rocinha. Baseado no livro A Número Um, de Raquel de Oliveira.',selo:'top2'},
+ larissa:{t:'Documentário',o:'Netflix',c:[['Direção','João Wainer e Pedro Cantelmo'],['Roteiro','Maria Ribeiro']],h:'Todo mundo conhece a Anitta. Este filme vai atrás da Larissa.',s:'Anitta todo mundo conhece. O filme vai atrás de Larissa, a garota de Honório Gurgel que inventou a estrela, e do preço de viver entre as duas.'},
+ doleira:{t:'Documentário',d:'95 min',o:'Netflix',c:[['Direção','João Wainer']],h:'A primeira mulher presa na Lava Jato conta a história do jeito dela.',s:'Nelma Kodama, a primeira mulher presa na Lava Jato, conta do jeito dela como foi parar no centro do maior escândalo de corrupção do país.'},
+ elistom:{t:'Documentário',c:[['Montagem','João Wainer']],s:'Los Angeles, 1974. As imagens guardadas por décadas da gravação do disco que juntou Elis Regina e Tom Jobim.'},
+ junho:{t:'Documentário',c:[['Direção','João Wainer']],s:'Junho de 2013 filmado de dentro das ruas, no mês em que as manifestações viraram o país do avesso.'},
+ pixo:{t:'Documentário',logo:1,c:[['Direção','João Wainer e Roberto T. Oliveira']],h:'A pichação de São Paulo vista de dentro, por quem sobe nos prédios.',s:'A pichação de São Paulo vista de dentro, ao lado de quem escala os prédios para escrever o próprio nome na cidade.',selo:'cartier'},
+ funkrave:{t:'Videoclipe',c:[['Direção','João Wainer'],['Artista','Anitta']],s:'Clipe de Anitta premiado no VMA de 2023.',selo:'vma'},
+ vozativa:{t:'Videoclipe',c:[['Direção','João Wainer'],['Artistas','Dexter, Djonga, Coruja BC1, KL Jay e DJ Will']],s:'Releitura de 2020 do clássico dos Racionais MC\'s, com três gerações do rap no mesmo clipe.'},
+ vidaquesegue:{t:'Videoclipe',c:[['Direção','João Wainer'],['Artista','Dexter']],s:'Dexter longe da pose de durão do rap, num clipe íntimo sobre a própria vida.'},
+ jaula:{t:'Ficção',d:'83 min',o:'Disney+',c:[['Direção','João Wainer'],['Elenco','Chay Suede e Alexandre Nero']],h:'Um ladrão entra num carro de luxo e não consegue mais sair.',s:'Um ladrão entra num carro de luxo parado numa rua de São Paulo e descobre que não consegue mais sair. Do lado de fora, o dono assiste. Refilmagem do argentino 4x4.'},
+ mundolouco:{t:'Ficção',c:[['Direção','João Wainer']],s:''},
+ arvore:{t:'Ficção',c:[['Direção','João Wainer'],['Elenco','Alessandra Negrini']],s:''},
+ reel:{t:'Reel',logo:1,c:[['Direção','João Wainer']],h:'Documentário, ficção e videoclipe em dois minutos.',s:'Um resumo do trabalho em documentário, ficção e videoclipe.'}};
+const T_REEL=['reel','reel','','Reel João Wainer','','','',''];
+/* títulos que só existem nesta página: [endereço, grupo, ano, título, extra, id do Vimeo, rótulo do link, link]. A capa de cada um é cinema/c/<endereço>.webp.
+   Em FX: yt = id do YouTube; hv = chave do Vimeo para vídeo não listado; arq = o arquivo está no site, em cinema/t/<endereço>.mp4 */
+const T_MAIS=[
+ ['reencontros','doc','','Reencontros','','','',''],
+ ['aceita','clipe','','Aceita','Anitta','1117135930','',''],
+ ['boaesperanca','clipe','2015','Boa Esperança','Emicida','','',''],
+ ['soldado','clipe','2000','Soldado do Morro','MV Bill','','',''],
+ ['manifestacao','clipe','','Manifestação','Vários','616463633','',''],
+ ['sindrome','clipe','','Síndrome do Pânico','Dexter','512982363','',''],
+ ['sant','clipe','','Nuvem Negra','Sant','1117145556','',''],
+ ['natal','clipe','','Natal no Gueto','Mano Brown','513009543','',''],
+ ['pcc','serie','','Primeiro Cartel da Capital','','526783086','',''],
+ ['espirito','serie','','Espírito da Luta','','','',''],
+ ['meuayrton','serie','2025','Meu Ayrton por Adriane Galisteu','','','',''],
+ ['linhastortas','serie','2018','Linhas Tortas','','380496037','',''],
+ ['outrostempos','serie','','Outros Tempos','','616415328','',''],
+ ['politica','tv','','Política: Modo de Usar','','','',''],
+ ['xpress','tv','','XPRESS','','','',''],
+ ['tvf-marighella','tvfolha','','Marighella','','1117178020','',''],
+ ['tvf-pereio','tvfolha','','Pereio','','1117177893','',''],
+ ['tvf-socialites','tvfolha','','Socialites','','1117177924','',''],
+ ['tvf-ira','tvfolha','','Ira','','1117177991','',''],
+ ['tvf-soja','tvfolha','','Escravos da Soja','','','',''],
+ ['tvf-venezuela','tvfolha','','Venezuela','','1117178562','',''],
+ ['tvf-ratao','tvfolha','','Dr. Ratão','','1117178294','',''],
+ ['tvf-moda','tvfolha','','Escravos da Moda','','1117178341','',''],
+ ['tvf-jesuton','tvfolha','','Jesuton','','1117178109','',''],
+ ['tvf-corinthians','tvfolha','','Corinthians','','1117178258','',''],
+ ['tvf-dilma','tvfolha','','Ex-Dilma','','1117178598','',''],
+ ['tvf-mineiraco','tvfolha','','O Dia do Massacre do Mineiraço','','1117178408','',''],
+ ['tvf-cracolandia','tvfolha','','As Regras da Cracolândia e a Visita Surpresa de Haddad','','1117178187','',''],
+ ['tvf-cafundo','tvfolha','','Cafundó no Sertão Cearense Vê a Copa pela Primeira Vez','','1117178231','',''],
+ ['tvf-toni','tvfolha','','Toni Rodrigues, da Seleta, o Maior Cachaceiro do Mundo','','1117178529','',''],
+ ['tvf-page','tvfolha','','Herdeiro da Galeria Pagé Deixa os Negócios para Ser Cantor','','1117178370','',''],
+ ['tvf-telhado','tvfolha','','Toca no Telhado: Ana Cañas e Chico Chico','','1117178476','',''],
+ ['tvf-copavip','tvfolha','','A Copa VIP dos Yellow Blocs','','616445660','','']];
+Object.assign(FX,{
+ reencontros:{t:'Documentário',yt:'jzl_6rgcJIQ',c:[],s:'Homenagem a Eduardo Coutinho.'},
+ aceita:{t:'Videoclipe',c:[['Artista','Anitta']],s:''},
+ boaesperanca:{t:'Videoclipe',yt:'AauVal4ODbE',c:[['Direção','Katia Lund e João Wainer'],['Artista','Emicida']],s:''},
+ soldado:{t:'Videoclipe',yt:'5dN3BdlYnTM',c:[['Artista','MV Bill']],s:''},
+ manifestacao:{t:'Videoclipe',c:[['Artistas','Vários']],s:''},
+ sindrome:{t:'Videoclipe',c:[['Artista','Dexter']],s:''},
+ sant:{t:'Videoclipe',hv:'c050179768',c:[['Artista','Sant']],s:''},
+ natal:{t:'Videoclipe',c:[['Artista','Mano Brown']],s:''},
+ pcc:{t:'Série',o:'UOL',d:'Parte 1: Origem',c:[['Direção','João Wainer']],s:''},
+ espirito:{t:'Série',yt:'CBRZw13yUNA',o:'Combate',c:[],s:''},
+ meuayrton:{t:'Série',yt:'BqQQUSuz1-o',o:'HBO Max',d:'Trailer',c:[['Direção','João Wainer'],['Produção','Magnífica Produções']],s:'Adriane Galisteu conta, mais de trinta anos depois, a sua versão da história que viveu com Ayrton Senna.'},
+ linhastortas:{t:'Série',d:'Trailer',c:[['Produção','Academia de Filmes']],s:''},
+ outrostempos:{t:'Série',o:'HBO',d:'60 min',c:[['Direção','João Wainer']],s:''},
+ politica:{t:'TV',yt:'kEmlLhM76AM',o:'GloboNews',c:[['Direção','João Wainer']],s:''},
+ xpress:{t:'TV',arq:1,o:'MTV',c:[],s:''},
+ 'tvf-soja':{yt:'BbHLJcC-TUw'},'tvf-marighella':{hv:'888a39b1e7'},'tvf-pereio':{hv:'93471c6105'},'tvf-socialites':{hv:'09d3e66d43'},'tvf-ira':{hv:'e05d0bc091'},'tvf-jesuton':{hv:'923b60d769'},
+ 'tvf-cracolandia':{hv:'90d1a919eb'},'tvf-cafundo':{hv:'c6baff4783'},'tvf-corinthians':{hv:'6a5eb1d5b8'},'tvf-ratao':{hv:'c17c7bb2f4'},'tvf-moda':{hv:'a2b3528568'},'tvf-page':{hv:'3efa32dccc'},
+ 'tvf-mineiraco':{hv:'82587e4b70'},'tvf-telhado':{hv:'2d7920f975'},'tvf-toni':{hv:'ecb0df0eed'},'tvf-venezuela':{hv:'eacc937703'},'tvf-dilma':{hv:'9c65d01f0e'},'tvf-copavip':{hv:'ae876e567c'}});
+for(const f of T_MAIS)if(f[1]==='tvfolha')Object.assign(FX[f[0]],{t:'TV Folha',c:[],s:''});
+Object.assign(FX.pixo,{d:'61 min',o:'Filme completo'});
+/* a vitrine abre sempre no reel; as fileiras seguem a lista de categorias do João, na ordem dela */
+const T_DEST=['reel','pixo','zico','bandida','larissa','doleira'];
+const T_FILAS=[['Documentários',['pixo','larissa','zico','doleira','junho','elistom','reencontros']],['Ficção',['jaula','bandida','arvore','mundolouco']],['TV Folha',T_MAIS.filter(f=>f[1]==='tvfolha').map(f=>f[0])],['Videoclipes',['funkrave','vozativa','aceita','boaesperanca','soldado','manifestacao','vidaquesegue','sindrome','sant','natal']],['Séries',['pcc','espirito','meuayrton','linhastortas','outrostempos']],['TV',['politica','xpress']]];
+const T_TODOS=[T_REEL,...FILMES,...T_MAIS],tF=s=>T_TODOS.find(f=>f[0]===s);
+const tQd=s=>{const k=FILMES.findIndex(f=>f[0]===s);return k>=0?qdF(k):`<i class="qd" style="background:#1f1b18 url(${s==='reel'?'cinema/cartaz.jpg':`cinema/c/${s}.webp`}) 50%/cover"></i>`};
+const tArq=s=>s==='reel'?'cinema/reel-h264.mp4':NO_SITE.includes(s)||FX[s].arq?`cinema/t/${s}.mp4`:'';
+const tMeta=s=>[FX[s].t,tF(s)[2],FX[s].d,FX[s].o].filter(Boolean).join(' · ');
+$('filas').innerHTML=T_FILAS.map(([n,l])=>`<section class="fila"><h2>${n}<small>${l.length}</small></h2><div class="trilho-r" tabindex="0" aria-label="${n}: passe para os lados">${l.map(s=>`<a class="cartao" href="#filmes-${s}">${tQd(s)}<img class="marca" src="img/marca-branca.webp" loading="lazy" alt=""><b>${tF(s)[3]}</b><small>${[tF(s)[1]==='clipe'&&tF(s)[4]||FX[s].t,tF(s)[2]].filter(Boolean).join(' · ')}</small></a>`).join('')}</div><button class="seta-r ant" aria-label="${n}: anteriores"><i></i></button><button class="seta-r prox" aria-label="${n}: próximos"><i></i></button></section>`).join('');
+for(const f of document.querySelectorAll('.fila')){const t=f.querySelector('.trilho-r'),[a,p]=f.querySelectorAll('.seta-r'),
+  ve=()=>{f.classList.toggle('tem-mais',t.scrollWidth>t.clientWidth+4);a.disabled=t.scrollLeft<4;p.disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-4};
+  a.onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'});p.onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'});
+  t.addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);f.ve=ve}
+/* vitrine: um vídeo só para todos os destaques (o mesmo elemento troca de arquivo), para o som liberado por um clique valer em todos.
+   Entra sempre com som; o navegador só deixa quando houve um clique antes, então quem chega por link direto começa mudo, com o ícone riscado à vista. */
+let vN=0,vT=0,vPara=false,vBloq=false,vVe=true;
+$('v-palco').innerHTML=T_DEST.map(s=>`<div class="v-q${FX[s].sobe?' sobe':''}">${tQd(s)}</div>`).join('')+'<video id="v-video" playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>';
+$('v-nav').innerHTML=T_DEST.map((s,i)=>`<button class="pt" aria-label="Destaque ${i+1}: ${tF(s)[3]}"></button>`).join('')+'<button class="pausa" id="v-pausa" aria-label="Pausar a troca de destaques" aria-pressed="false"><i class="mao" style="--v:url(img/lapis-pausa.webp)"></i></button>';
+[...$('v-nav').querySelectorAll('.pt')].forEach((b,i)=>b.onclick=()=>vMostra(i));
+$('v-pausa').onclick=()=>{vPara=!vPara;const b=$('v-pausa');b.setAttribute('aria-pressed',vPara);b.setAttribute('aria-label',vPara?'Retomar a troca de destaques':'Pausar a troca de destaques');b.firstChild.style.setProperty('--v',`url(img/lapis-${vPara?'play':'pausa'}.webp)`);vMostra(vN)};
+const VV=$('v-video'),vAtiva=()=>!$('tela').hidden&&$('ficha').hidden&&!document.hidden&&vVe;
+function vSomVe(){const b=$('v-som'),on=!VV.muted;b.hidden=!tArq(T_DEST[vN]);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Desligar o som':'Ligar o som');b.firstChild.style.setProperty('--v',`url(img/som-${on?1:0}.webp)`)}
+function vPoe(s){if(VV.dataset.s===s)return;VV.classList.remove('roda');VV.dataset.s=s;VV.loop=s!=='reel';VV.src=tArq(s)+(s==='reel'?'':'#t=6')}
+function vToca(){VV.muted=filmeMudo||vBloq;const p=VV.play();if(p)p.catch(()=>{if(VV.muted)return;vBloq=true;VV.muted=true;vSomVe();const q=VV.play();if(q)q.catch(()=>{})})}
+VV.onplaying=()=>VV.classList.add('roda');VV.onended=()=>{if(T_DEST[vN]==='reel'&&vAtiva()&&!vPara)vMostra(vN+1)};
+$('v-som').onclick=()=>{if(vBloq){vBloq=false;filmeMudo=false}else filmeMudo=!filmeMudo;VV.muted=filmeMudo;vSomVe()};
+function vMostra(i){
+  vN=(i+T_DEST.length)%T_DEST.length;const s=T_DEST[vN],f=tF(s),x=FX[s],arq=tArq(s);clearTimeout(vT);
+  [...$('v-palco').querySelectorAll('.v-q')].forEach((q,k)=>q.classList.toggle('ativo',k===vN));
+  if(!arq){VV.pause();VV.classList.remove('roda')}else if(vAtiva()&&!menosMov()){vPoe(s);vToca()}else VV.pause();
+  vSomVe();
+  [...$('v-nav').querySelectorAll('.pt')].forEach((b,k)=>k===vN?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  $('vit').classList.toggle('tem-logo',!!x.logo);$('v-meta').textContent=tMeta(s);$('v-tit').textContent=f[3];$('v-sin').textContent=x.h||x.s;
+  $('v-play').href=$('v-ficha').href='#filmes-'+s;$('v-ficha').textContent=s==='reel'?'ABRIR O REEL ->':'TRAILER E FICHA ->';$('v-play').setAttribute('aria-label',`Ver o trailer de ${f[3]}`);
+  const o=$('v-onde');o.hidden=!f[6];if(f[6]){o.href=f[7];o.textContent=f[6]+' ->'}
+  if(vAtiva()&&!vPara&&!menosMov())vT=setTimeout(()=>vMostra(vN+1),s==='reel'?150000:arq?15000:8000);
+}
+$('vit').addEventListener('pointerenter',()=>clearTimeout(vT));$('vit').addEventListener('pointerleave',()=>{if(vAtiva())vMostra(vN)});
+document.addEventListener('visibilitychange',()=>{if(!$('tela').hidden)vMostra(vN)});
+/* rolou para as fileiras: a vitrine se cala; voltou para cima: retoma */
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{const ve=e[0].intersectionRatio>.3;if(ve===vVe)return;vVe=ve;if(!$('tela').hidden&&$('ficha').hidden)vMostra(vN)},{threshold:[0,.3,.6]}).observe($('v-palco'));
+/* o clique que leva à página de filmes é o que libera o som: o vídeo começa a tocar já dentro dele */
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#filmes"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;vBloq=false;const s=T_DEST[vN];if(!tArq(s)||filmeMudo||menosMov())return;vPoe(s);VV.muted=false;const p=VV.play();if(p)p.catch(()=>{})},true);
+/* ficha */
+function fichaMostra(s){
+  const F=$('ficha');if(!s||!FX[s]){if(!F.hidden){F.hidden=true;F.innerHTML='';$('tela').inert=false;document.body.style.overflow='';vMostra(vN)}return}
+  const f=tF(s),x=FX[s],arq=tArq(s);
+  F.innerHTML=`<div class="f-papel"><button id="f-fecha" aria-label="Fechar a ficha">FECHAR X</button>
+    <div class="f-tela"><button class="capa" aria-label="Assistir ao trailer de ${f[3]}">${tQd(s)}<img src="img/play.webp" alt=""></button></div>
+    <div class="f-info"><div><p class="f-meta">${tMeta(s)}</p><h2>${f[3]}</h2>${x.s?`<p class="f-sin">${x.s}</p>`:''}
+      <p class="f-links">${f[6]?`<a href="${f[7]}" target="_blank" rel="noopener">${f[6]} -&gt;</a>`:''}${x.yt?`<a href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">YOUTUBE -&gt;</a>`:f[5]&&!arq?`<a href="https://vimeo.com/${f[5]}${x.hv?'/'+x.hv:''}" target="_blank" rel="noopener">VIMEO -&gt;</a>`:''}</p></div>
+      <div class="f-lado">${(x.c||[]).map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}${x.n?`<p><b>Destaque</b>${x.n}</p>`:''}${x.selo?`<img class="f-selo" src="img/carimbo-${x.selo}.webp" alt="">`:''}</div></div></div>`;
+  F.querySelector('.capa').onclick=e=>{const c=e.currentTarget,t=c.parentNode;c.remove();
+    t.innerHTML=arq?`<video src="${arq}" controls autoplay playsinline controlslist="nodownload" aria-label="${f[3]}"></video>`:`<iframe src="${x.yt?`https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0`:`https://player.vimeo.com/video/${f[5]}?${x.hv?`h=${x.hv}&`:''}autoplay=1&title=0&byline=0&portrait=0&dnt=1`}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${f[3]}"></iframe>`;t.firstChild.focus({preventScroll:true})};
+  $('f-fecha').onclick=()=>{location.hash='filmes'};
+  F.hidden=false;F.scrollTop=0;document.title=f[3]+' — João Wainer';$('tela').inert=true;document.body.style.overflow='hidden';clearTimeout(vT);VV.pause();F.focus({preventScroll:true});
+}
+$('ficha').addEventListener('click',e=>{if(e.target===$('ficha'))location.hash='filmes'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ficha').hidden)location.hash='filmes'});
+function telaRota(on,slug){
+  if(!on){clearTimeout(vT);VV.pause();fichaMostra(null);return}
+  for(const f of document.querySelectorAll('.fila'))f.ve();
+  if(slug&&FX[slug])fichaMostra(slug);else{fichaMostra(null);vMostra(vN)}
+}
+/* os links de "filmes" levam à página nova (no ar desde 01/01/2027); a anterior continua em #cinema, pelo link do rodapé */
+for(const a of document.querySelectorAll('a[href="#cinema"]:not([data-antiga])'))a.setAttribute('href','#filmes');
 let nF=-1,yF=0;
 function toca_filme(){$('s-quadro').innerHTML=`<iframe src="https://player.vimeo.com/video/${FILMES[nF][5]}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${FILMES[nF][3]}"></iframe>`}
 function mostra_filme(k,tocando){nF=(k+FILMES.length)%FILMES.length;const f=FILMES[nF];
@@ -1460,17 +1699,17 @@ for(const b of document.querySelectorAll('.abas button'))b.onclick=()=>{if(!b.ha
 addEventListener('keydown',e=>{if($('sessao').hidden)return;if(e.key==='Escape')location.hash='cinema';if(e.key==='ArrowRight')mostra_filme(nF+1);if(e.key==='ArrowLeft')mostra_filme(nF-1)});
 {let x0=null;$('sessao').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
  $('sessao').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)mostra_filme(nF+(d<0?1:-1))},{passive:true})}
-let eraCine=false;
+let eraCine=false,eraTela=false;
 function rota(){
   const [g,f]=location.hash.slice(1).split('-'),tem=Object.hasOwn(GALERIAS,g);
   const k=tem&&f?GALERIAS[g].fotos.findIndex(q=>q[0]===f):-1;
   const mesma=tem&&atual===g&&!$('galeria').hidden;
   if(tem)monta(g);
-  const bio=!tem&&(g==='infos'||g==='bio'),folha=!tem&&g==='fotografia',polas=!tem&&g==='polaroids',cine=!tem&&g==='cinema';
-  $('bio').hidden=!bio;$('capa').hidden=tem||bio||folha||polas||cine;$('contato').hidden=!folha;$('cinema').hidden=!cine;if(!cine){$('reel').pause();paraFilmes()}if(!bio)$('reel-bio').pause();$('home').hidden=!polas;$('galeria').hidden=!tem;
-  document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Infos — João Wainer':cine?'Filmes — João Wainer':'João Wainer';
-  document.body.classList.toggle('preta',folha);{const p=bio?'bio':folha||polas?'fotos':cine?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
-  if(!mesma&&!(cine&&eraCine))scrollTo(0,0);eraCine=cine;sessao(cine?f:null);
+  const bio=!tem&&(g==='infos'||g==='bio'),folha=!tem&&g==='fotografia',polas=!tem&&g==='polaroids',cine=!tem&&g==='cinema',tela=!tem&&g==='filmes';
+  $('bio').hidden=!bio;$('capa').hidden=tem||bio||folha||polas||cine||tela;$('tela').hidden=!tela;$('contato').hidden=!folha;$('cinema').hidden=!cine;if(!cine){$('reel').pause();paraFilmes()}if(!bio)$('reel-bio').pause();$('home').hidden=!polas;$('galeria').hidden=!tem;
+  document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Infos — João Wainer':cine||tela?'Filmes — João Wainer':'João Wainer';
+  document.body.classList.toggle('preta',folha||tela);{const p=bio?'bio':folha||polas?'fotos':cine||tela?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  if(!mesma&&!(cine&&eraCine)&&!(tela&&eraTela))scrollTo(0,0);eraCine=cine;eraTela=tela;sessao(cine?f:null);telaRota(tela,location.hash.slice(1).split('-').slice(1).join('-'));
   if(!tem||!GALERIAS[g].filme){FV.pause();filmeIa=false}
   else if(k>=0){if(!FV.paused&&!FV.ended){filmeIa=true;FV.pause()}}        // foto em tela cheia: o filme espera
   else if(!mesma)filmeAbre();
