@@ -35,6 +35,7 @@ h1{margin:0}
 <body>
 <!-- CABEÇALHO: as mesmas quatro palavras em todas as páginas. A página em que se está fica em tinta escura; as outras, em vermelho, são links. -->
 <nav class="cab" id="cab" aria-label="Seções"><a href="#capa-do-site" data-p="home">Home</a><a href="#cinema" data-p="filmes">Filmes</a><a href="#fotografia" data-p="fotos">Fotos</a><a href="#infos" data-p="bio">Infos</a></nav>
+<img class="selo-cab" id="selo-cab" src="img/selo-foto.webp" width="840" height="840" alt="" hidden>
 
 <!-- ============ CAPA: entrada do site ============ -->
 <style>
@@ -330,6 +331,8 @@ h1{margin:0}
 .trilho-r::-webkit-scrollbar{display:none}
 .cartao{position:relative;flex:0 0 clamp(214px,22.6vw,370px);scroll-snap-align:start;color:inherit;text-decoration:none}
 .cartao .qd{border-radius:2px;filter:saturate(.86) contrast(1.03);box-shadow:0 1px 0 #ffffff0d inset}
+.cq{position:relative;display:block;overflow:hidden;border-radius:2px;background:#14100e}
+.cq video,.cq iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .35s;background:#000}.cq .on{opacity:1}
 .cartao .marca{position:absolute;left:-3%;top:-5%;width:106%;aspect-ratio:16/9.9;height:auto;opacity:0;pointer-events:none;object-fit:fill}
 .cartao b{display:block;margin:.6em 0 0;font-weight:400;font-size:clamp(13.5px,1.08vw,16px);line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
 .cartao small{display:block;margin-top:.2em;font-size:clamp(11.5px,.9vw,13.5px);letter-spacing:.08em;opacity:.58;text-transform:uppercase}
@@ -340,9 +343,9 @@ h1{margin:0}
 .seta-r.ant i{-webkit-mask-image:url(img/seta-esq.webp);mask-image:url(img/seta-esq.webp)}
 .t-antiga{margin:clamp(40px,5vw,70px) max(22px,4.2vw) 0;font-size:13.5px;letter-spacing:.08em;opacity:.8}
 @media(hover:hover) and (pointer:fine){
-  .cartao .qd,.v-play,.seta-r i,#v-som{transition:scale .16s ease-out}
+  .cartao .cq,.v-play,.seta-r i,#v-som{transition:scale .16s ease-out}
   #v-som:hover{scale:1.12}
-  .cartao:hover .qd{scale:1.035}.cartao:hover .marca{opacity:1}.v-play:hover{scale:1.08}.seta-r:hover i{scale:1.15}
+  .cartao:hover .cq{scale:1.035}.cartao:hover .marca{opacity:1}.v-play:hover{scale:1.08}.seta-r:hover i{scale:1.15}
   .fila.tem-mais .seta-r{display:grid}.seta-r[disabled]{opacity:0;pointer-events:none}}
 @media(max-width:700px){
   #tela{padding-top:52px}
@@ -398,7 +401,8 @@ h1{margin:0}
 .prova>picture{display:block}
 .prova>picture img{width:100%}
 .mapa{position:absolute;left:0;right:0;top:var(--pt);aspect-ratio:3990/1840;--alt:922}
-.selo-f{pointer-events:none}.selo-f img{position:absolute;max-width:none}
+/* carimbo branco JOAO WAINER / ARQUIVO / FOTO: preso ao cabeçalho, por baixo dele, ao lado do HOME; não anda com a folha de contato (a posição sai de seloCab) */
+.selo-cab{position:absolute;z-index:4;left:0;top:0;width:calc(clamp(88px,8.2vw,150px)*1.24);height:auto;pointer-events:none}.selo-cab[hidden]{display:none}
 .prova a{position:absolute;left:calc(var(--x)/2000*100%);top:calc(var(--y)/var(--alt)*100%);width:calc(var(--w)/2000*100%);height:calc(var(--h)/var(--alt)*100%);display:grid;place-items:center;container-type:inline-size;text-decoration:none;-webkit-tap-highlight-color:transparent}
 /* com o mouse em cima do quadro: a foto escurece um pouco, entra a moldura de lápis branco e o nome da galeria batido à máquina, em branco */
 .prova a::before{content:"";position:absolute;inset:0;background:rgba(16,12,10,.5);opacity:0}
@@ -413,19 +417,16 @@ h1{margin:0}
   .prova>picture{max-width:640px;margin:0 auto}
   .mapa{left:50%;right:auto;translate:-50% 0;width:min(100%,640px);aspect-ratio:1640/3884;--alt:4737}
   .mapa .d{display:none}
-  .prova{--mw:min(100vw,640px);--pt:calc(60px + 11vw)}
-  .selo-f img{left:37.6%;top:calc(5px - var(--mw)*.124);width:24.8%}
 }
-@media (min-width:701px) and (min-aspect-ratio:1/1){.mapa .v{display:none}#contato:not([hidden]){display:flex;flex-direction:column;justify-content:center}.prova{width:100%;--w:min(100vw,2400px);--pt:calc(60px + var(--w)*.05);padding-bottom:max(0px,calc(60px - var(--w)*.05))}.selo-f img{left:44.42%;top:calc(-6px - var(--w)*.0558);width:11.16%}}
+@media (min-width:701px) and (min-aspect-ratio:1/1){.mapa .v{display:none}#contato:not([hidden]){display:flex;flex-direction:column;justify-content:center}.prova{width:100%;padding-bottom:60px}}
 /* nesta página o cabeçalho fica sobre o preto */
 body.preta{background:rgb(29,22,19)}
 .preta .cab a{color:#e4493b}.preta .cab a:hover{color:#ff8572}.preta .cab a[aria-current]{color:#e9e0cb}
 </style>
 <main id="contato" hidden><div class="prova" id="prova">
   <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Fotos</h1>
-  <picture><source media="(max-width:700px),(max-aspect-ratio:1/1)" srcset="img/folha-vertical.webp" width="1200" height="2842"><img id="folha" src="img/folha.webp" srcset="img/folha-m.webp 1800w,img/folha.webp 3000w" sizes="min(100vw,2400px)" width="3000" height="1383" loading="lazy" alt="Folha de contato preta com duas tiras de seis quadros 6x6; cada foto abre uma galeria"></picture>
+  <picture><source media="(max-width:700px),(max-aspect-ratio:1/1)" srcset="img/folha-3-vertical.webp" width="1200" height="2842"><img id="folha" src="img/folha-3.webp" srcset="img/folha-3-m.webp 1800w,img/folha-3.webp 3000w" sizes="min(100vw,2400px)" width="3000" height="1383" loading="lazy" alt="Folha de contato preta com duas tiras de seis quadros 6x6; cada foto abre uma galeria"></picture>
   <div class="mapa" id="mapa"></div>
-  <div class="mapa selo-f" aria-hidden="true"><img src="img/selo-foto.webp" width="840" height="840" alt=""></div>
 </div></main>
 
 <!-- ============ POLAROIDS: a página antiga, guardada. Só abre pelo endereço #polaroids ============ -->
@@ -777,7 +778,7 @@ const GALERIAS={
     ["45", 34.56, 97.124, 31.2, 0.18, 1.6948, "Homens no pátio diante do pavilhão"],
     ["46", -0.16, 97.14, 31.2, -0.11, 1.6948, "Pássaros em voo diante dos prédios"]
   ]},
-  rap:{nome:"Rap 90",carimbo:"img/carimbo-rap.webp",larg:19.97,alt:11.4485,gesto:[80, 14.2, 8.5],fotos:[
+  rap:{nome:"Rap 90",carimbo:"img/carimbo-rap.webp",larg:19.97,alt:11.4485,gesto:[80, 14.2, 8.5],pacote:[67, 12],filme:["rap/filme.mp4", "rap/filme-capa.webp", "Filme com as fotos da galeria Rap 90, 24 segundos", "rap/filme-m.mp4"],fotos:[
     ["00", -0.12, 0.011, 31.2, 0.17, 1.5418, "Público de braços erguidos sob luz amarela"],
     ["01", 34.38, 0.021, 65.6, -0.21, 1.5418, "Homem de boné sob luz azul"],
     ["02", -0.19, 2.072, 31.2, 0.37, 1.5418, "Sinalizador vermelho na multidão"],
@@ -858,7 +859,7 @@ const GALERIAS={
     ["85", 68.7, 95.988, 31.2, 0.02, 1.4547, "Homem sentado no centro de um estúdio de televisão"],
     ["86", 69.02, 98.138, 31.2, -0.29, 1.4547, "Homens em rua à noite, com a imagem tremida"]
   ]},
-  retratos:{nome:"Retratos",carimbo:"img/carimbo-retratos.webp",larg:26.82,alt:8.9834,gesto:[72.5, 13.6, 2.2],fotos:[
+  retratos:{nome:"Retratos",carimbo:"img/carimbo-retratos.webp",larg:26.82,alt:8.9834,gesto:[72.5, 13.6, 2.2],filme:["retratos/filme.mp4", "retratos/filme-capa.webp", "Filme com as fotos da galeria Retratos, 20 segundos", "retratos/filme-m.mp4"],fotos:[
     ["01", -0.31, -0.005, 31.2, -0.33, 1.4547, "Homem grisalho sorri, de camiseta azul"],
     ["02", 34.11, 0.031, 65.6, -0.07, 1.4547, "Mulher de cabelo vermelho ri dentro de um carro"],
     ["03", -0.13, 2.726, 31.2, 0.4, 1.4547, "Homem de black power e óculos escuros"],
@@ -914,7 +915,7 @@ const GALERIAS={
     ["53", 0.3, 94.978, 65.6, -0.1, 1.4547, "Pessoa de chapéu branco e camiseta preta"],
     ["54", 69.04, 94.978, 31.2, 0.05, 0.6874, "Homem careca ajusta a gravata"]
   ]},
-  chico:{nome:"Chico Buarque",carimbo:"img/carimbo-chico.webp",larg:36.83,alt:3.8517,gesto:[75.5, 11.2, 4.6],fotos:[
+  chico:{nome:"Chico Buarque",carimbo:"img/carimbo-chico.webp",larg:36.83,alt:3.8517,gesto:[75.5, 11.2, 4.6],filme:["chico/filme.mp4", "chico/filme-capa.webp", "Filme com as fotos da galeria Chico Buarque, 15 segundos", "chico/filme-m.mp4"],fotos:[
     ["00", 0.02, 0.064, 31.2, 0.43, 1.4501, "Chico Buarque abre a camisa em um estádio vazio"],
     ["01", 34.64, -0.076, 31.2, 0.37, 1.4501, "Chico Buarque lê em um quarto cercado de livros"],
     ["02", 68.54, 0.029, 31.2, 0.27, 1.4501, "Chico Buarque por trás da vitrine de uma livraria"],
@@ -940,7 +941,7 @@ const GALERIAS={
     ["21", 34.64, 82.852, 65.6, -0.35, 1.4501, "Chico Buarque sorri em um jardim"],
     ["22", -0.3, 88.201, 31.2, -0.12, 0.6874, "Chico Buarque sorri com um chapéu na mão"]
   ]},
-  africa:{nome:"\u00c1frica",carimbo:"img/carimbo-africa.webp",larg:20.47,alt:24.5206,gesto:[84.5, 15.0, -9.5],pacote:[25, 12],capitulos:[[0, "Soweto", "África do Sul", "img/carimbo-soweto.webp", 40, 0.347, 24.76, -3.1, "Joanesburgo, África do Sul, 2002"], [18, "Maputo", "Moçambique", "img/carimbo-maputo.webp", 70, 14.286, 24.14, 4.1, "Moçambique, 2008"], [38, "Lagos", "Nigéria", "img/carimbo-lagos.webp", 50, 29.173, 20.15, 2.6, "Nigéria, 2008"], [72, "Luanda", "Angola", "img/carimbo-luanda.webp", 80, 51.002, 23.07, -5.2, "Angola, 2009"], [110, "Nollywood", "Nigéria", "img/carimbo-nollywood.webp", 60, 75.835, 32.86, -2.2, "Nigéria, 2008"]],fotos:[
+  africa:{nome:"\u00c1frica",carimbo:"img/carimbo-africa.webp",larg:20.47,alt:24.5206,gesto:[84.5, 15.0, -9.5],pacote:[25, 12],filme:["africa/filme.mp4", "africa/filme-capa.webp", "Filme com as fotos da galeria África, 34 segundos", "africa/filme-m.mp4"],capitulos:[[0, "Soweto", "África do Sul", "img/carimbo-soweto.webp", 40, 0.347, 24.76, -3.1, "Joanesburgo, África do Sul, 2002"], [18, "Maputo", "Moçambique", "img/carimbo-maputo.webp", 70, 14.286, 24.14, 4.1, "Moçambique, 2008"], [38, "Lagos", "Nigéria", "img/carimbo-lagos.webp", 50, 29.173, 20.15, 2.6, "Nigéria, 2008"], [72, "Luanda", "Angola", "img/carimbo-luanda.webp", 80, 51.002, 23.07, -5.2, "Angola, 2009"], [110, "Nollywood", "Nigéria", "img/carimbo-nollywood.webp", 60, 75.835, 32.86, -2.2, "Nigéria, 2008"]],fotos:[
     ["64", 0.18, 0.808, 31.2, -0.14, 1.4547, "Placa do apartheid \"Blacks, coloureds & asians\" em uma parede e pessoa com criança no colo ao fundo"],
     ["65", 34.15, 0.824, 31.2, 0.01, 0.6874, "Pessoa de boné claro e camisa listrada olha para a câmera"],
     ["66", 69.04, 0.818, 31.2, 0.26, 1.4547, "Menino diante de um cobertor florido vermelho"],
@@ -1090,7 +1091,7 @@ const GALERIAS={
     ["236", 34.72, 98.24, 31.2, -0.26, 1.4547, "Moto passa em velocidade diante de uma banca de filmes"],
     ["237", -0.21, 99.114, 31.2, 0.04, 1.4547, "Mulher com bacia na cabeça passa por um cartaz de filme na rua"]
   ]},
-  saopaulo:{nome:"S\u00e3o Paulo",carimbo:"img/carimbo-saopaulo.webp",larg:27.98,alt:6.8255,gesto:[74, 9.4, -4.2],fotos:[
+  saopaulo:{nome:"S\u00e3o Paulo",carimbo:"img/carimbo-saopaulo.webp",larg:27.98,alt:6.8255,gesto:[74, 9.4, -4.2],filme:["saopaulo/filme.mp4", "saopaulo/filme-capa.webp", "Filme com as fotos da galeria São Paulo, 18 segundos", "saopaulo/filme-m.mp4"],fotos:[
     ["00", 0.14, -0.039, 31.2, -0.31, 1.4672, "Vale do Anhangabaú e prédios do centro vistos do alto"],
     ["01", 34.64, -0.043, 65.6, 0.34, 1.4547, "Multidão de motoboys parados"],
     ["02", -0.21, 3.6, 31.2, -0.3, 0.6896, "Homem picha uma fachada de pé na marquise"],
@@ -1135,7 +1136,7 @@ const GALERIAS={
     ["42", -0.33, 93.111, 31.2, -0.33, 0.6874, "Marginal congestionada ao lado do rio, vista do alto"],
     ["43", 68.78, 96.458, 31.2, 0.41, 1.3059, "Calçada de São Paulo com manchas de tinta vermelha"]
   ]},
-  lula:{nome:"Lula 2002",carimbo:"img/carimbo-lula.webp",larg:25.41,alt:3.6647,gesto:[83.5, 12.6, 5.9],fotos:[
+  lula:{nome:"Lula 2002",carimbo:"img/carimbo-lula.webp",larg:25.41,alt:3.6647,gesto:[83.5, 12.6, 5.9],filme:["lula/filme.mp4", "lula/filme-capa.webp", "Filme com as fotos da galeria Lula 2002, 15 segundos", "lula/filme-m.mp4"],fotos:[
     ["00", -0.34, 0.052, 31.2, 0.23, 0.6874, "Lula ri, de camiseta vermelha"],
     ["01", 34.32, 0.06, 65.6, -0.29, 1.4547, "Lula e uma mulher vistos pela janela de um carro, à noite"],
     ["02", 34.14, 13.214, 31.2, -0.39, 1.4547, "Lula de costas, com o nome na cadeira, acena para um plenário"],
@@ -1160,7 +1161,7 @@ const GALERIAS={
     ["22", 34.18, 87.716, 65.6, -0.37, 1.4516, "Homem de boné vermelho com o número 13 no meio do público"],
     ["23", 0.11, 94.055, 31.2, 0.16, 1.4547, "Lula sob chuva de papel picado"]
   ]},
-  mundo:{nome:"Mundo",carimbo:"img/carimbo-mundo.webp",larg:21.12,alt:23.7739,gesto:[72, 9.2, 3.4],pacote:[25, 12],capitulos:[[0, "Polo Sul", "Antártida", "img/carimbo-polosul.webp", 34, 0.358, 25.47, -4.3, "Antártida, 2011"], [58, "Terremoto", "Chile", "img/carimbo-terremoto.webp", 58, 39.195, 31.25, 3.4, "Chile, 2010"], [104, "Japão", "2006", "img/carimbo-japao.webp", 40, 70.999, 20.62, -2.6]],fotos:[
+  mundo:{nome:"Mundo",carimbo:"img/carimbo-mundo.webp",larg:21.12,alt:23.7739,gesto:[72, 9.2, 3.4],pacote:[25, 12],filme:["mundo/filme.mp4", "mundo/filme-capa.webp", "Filme com as fotos da galeria Mundo, 34 segundos", "mundo/filme-m.mp4"],capitulos:[[0, "Polo Sul", "Antártida", "img/carimbo-polosul.webp", 34, 0.358, 25.47, -4.3, "Antártida, 2011"], [58, "Terremoto", "Chile", "img/carimbo-terremoto.webp", 58, 39.195, 31.25, 3.4, "Chile, 2010"], [104, "Japão", "2006", "img/carimbo-japao.webp", 40, 70.999, 20.62, -2.6]],fotos:[
     ["100", 0.05, 0.836, 31.2, -0.43, 1.4547, "Planície de neve sob o céu azul"],
     ["101", 34.61, 0.853, 31.2, 0.11, 0.6874, "Pegada de bota na neve"],
     ["102", 68.78, 0.845, 31.2, 0.15, 1.4547, "Neve revolvida, com nuvem baixa ao fundo"],
@@ -1621,12 +1622,22 @@ for(const f of T_MAIS)if(f[1]==='tvfolha')Object.assign(FX[f[0]],{t:'TV Folha',c
 Object.assign(FX.pixo,{d:'61 min',o:'Filme completo'});
 /* a vitrine abre sempre no reel; as fileiras seguem a lista de categorias do João, na ordem dela */
 const T_DEST=['reel','pixo','zico','bandida','larissa','doleira'];
-const T_FILAS=[['Documentários',['pixo','larissa','zico','doleira','junho','elistom','reencontros']],['Ficção',['jaula','bandida','arvore','mundolouco']],['TV Folha',T_MAIS.filter(f=>f[1]==='tvfolha').map(f=>f[0])],['Videoclipes',['funkrave','vozativa','aceita','boaesperanca','soldado','manifestacao','vidaquesegue','sindrome','sant','natal']],['Séries',['pcc','espirito','meuayrton','linhastortas','outrostempos']],['TV',['politica','xpress']]];
+const T_FILAS=[['Documentários',['pixo','larissa','zico','doleira','junho','elistom','reencontros']],['Ficção',['jaula','bandida','arvore','mundolouco']],['Séries',['pcc','espirito','meuayrton','linhastortas','outrostempos']],['Videoclipes',['funkrave','vozativa','aceita','boaesperanca','soldado','manifestacao','vidaquesegue','sindrome','sant','natal']],['TV Folha',T_MAIS.filter(f=>f[1]==='tvfolha').map(f=>f[0])],['TV',['politica','xpress']]];
 const T_TODOS=[T_REEL,...FILMES,...T_MAIS],tF=s=>T_TODOS.find(f=>f[0]===s);
 const tQd=s=>{const k=FILMES.findIndex(f=>f[0]===s);return k>=0?qdF(k):`<i class="qd" style="background:#1f1b18 url(${s==='reel'?'cinema/cartaz.jpg':`cinema/c/${s}.webp`}) 50%/cover"></i>`};
 const tArq=s=>s==='reel'?'cinema/reel-h264.mp4':NO_SITE.includes(s)||FX[s].arq?`cinema/t/${s}.mp4`:'';
 const tMeta=s=>[FX[s].t,tF(s)[2],FX[s].d,FX[s].o].filter(Boolean).join(' · ');
-$('filas').innerHTML=T_FILAS.map(([n,l])=>`<section class="fila"><h2>${n}<small>${l.length}</small></h2><div class="trilho-r" tabindex="0" aria-label="${n}: passe para os lados">${l.map(s=>`<a class="cartao" href="#filmes-${s}">${tQd(s)}<img class="marca" src="img/marca-branca.webp" loading="lazy" alt=""><b>${tF(s)[3]}</b><small>${[tF(s)[1]==='clipe'&&tF(s)[4]||FX[s].t,tF(s)[2]].filter(Boolean).join(' · ')}</small></a>`).join('')}</div><button class="seta-r ant" aria-label="${n}: anteriores"><i></i></button><button class="seta-r prox" aria-label="${n}: próximos"><i></i></button></section>`).join('');
+$('filas').innerHTML=T_FILAS.map(([n,l])=>`<section class="fila"><h2>${n}<small>${l.length}</small></h2><div class="trilho-r" tabindex="0" aria-label="${n}: passe para os lados">${l.map(s=>`<a class="cartao" href="#filmes-${s}"><span class="cq">${tQd(s)}</span><img class="marca" src="img/marca-branca.webp" loading="lazy" alt=""><b>${tF(s)[3]}</b><small>${[tF(s)[1]==='clipe'&&tF(s)[4]||FX[s].t,tF(s)[2]].filter(Boolean).join(' · ')}</small></a>`).join('')}</div><button class="seta-r ant" aria-label="${n}: anteriores"><i></i></button><button class="seta-r prox" aria-label="${n}: próximos"><i></i></button></section>`).join('');
+/* prévia: o mouse parado em cima de um cartão faz o vídeo tocar ali mesmo, sem som; saiu de cima, some */
+let pvT=0,pvEl=null;
+function pvFim(){clearTimeout(pvT);if(pvEl){pvEl.remove();pvEl=null}}
+const pvDe=s=>{const f=tF(s),x=FX[s],arq=tArq(s);return arq?['v',arq+'#t=8']:x.yt?['i',`https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&start=12`]:['i',`https://player.vimeo.com/video/${f[5]}?${x.hv?`h=${x.hv}&`:''}autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1#t=12s`]};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)for(const c of document.querySelectorAll('.cartao')){
+  c.addEventListener('pointerenter',()=>{pvFim();if(menosMov())return;pvT=setTimeout(()=>{const [k,u]=pvDe(c.getAttribute('href').slice(8)),e=document.createElement(k==='v'?'video':'iframe');pvEl=e;
+    if(k==='v'){e.muted=true;e.loop=true;e.playsInline=true;e.src=u;e.onplaying=()=>e.classList.add('on');const p=e.play();if(p)p.catch(()=>{})}
+    else{e.allow='autoplay; encrypted-media';e.tabIndex=-1;e.setAttribute('aria-hidden','true');e.onload=()=>setTimeout(()=>e.classList.add('on'),900);e.src=u}
+    c.querySelector('.cq').appendChild(e)},420)});
+  c.addEventListener('pointerleave',pvFim)}
 for(const f of document.querySelectorAll('.fila')){const t=f.querySelector('.trilho-r'),[a,p]=f.querySelectorAll('.seta-r'),
   ve=()=>{f.classList.toggle('tem-mais',t.scrollWidth>t.clientWidth+4);a.disabled=t.scrollLeft<4;p.disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-4};
   a.onclick=()=>t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'});p.onclick=()=>t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'});
@@ -1663,7 +1674,8 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{const ve=e[0].i
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#filmes"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;vBloq=false;const s=T_DEST[vN];if(!tArq(s)||filmeMudo||menosMov())return;vPoe(s);VV.muted=false;const p=VV.play();if(p)p.catch(()=>{})},true);
 /* ficha */
 function fichaMostra(s){
-  const F=$('ficha');if(!s||!FX[s]){if(!F.hidden){F.hidden=true;F.innerHTML='';$('tela').inert=false;document.body.style.overflow='';vMostra(vN)}return}
+  const F=$('ficha');if(!s||!FX[s]){if(!F.hidden){F.hidden=true;F.innerHTML='';F.dataset.s='';$('tela').inert=false;document.body.style.overflow='';vMostra(vN)}return}
+  if(!F.hidden&&F.dataset.s===s)return;F.dataset.s=s;      // já aberta nesse filme (o clique abre na hora; a troca de endereço vem logo depois)
   const f=tF(s),x=FX[s],arq=tArq(s);
   F.innerHTML=`<div class="f-papel"><button id="f-fecha" aria-label="Fechar a ficha">FECHAR X</button>
     <div class="f-tela"><button class="capa" aria-label="Assistir ao trailer de ${f[3]}">${tQd(s)}<img src="img/play.webp" alt=""></button></div>
@@ -1671,11 +1683,13 @@ function fichaMostra(s){
       <p class="f-links">${f[6]?`<a href="${f[7]}" target="_blank" rel="noopener">${f[6]} -&gt;</a>`:''}${x.yt?`<a href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">YOUTUBE -&gt;</a>`:f[5]&&!arq?`<a href="https://vimeo.com/${f[5]}${x.hv?'/'+x.hv:''}" target="_blank" rel="noopener">VIMEO -&gt;</a>`:''}</p></div>
       <div class="f-lado">${(x.c||[]).map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('')}${x.n?`<p><b>Destaque</b>${x.n}</p>`:''}${x.selo?`<img class="f-selo" src="img/carimbo-${x.selo}.webp" alt="">`:''}</div></div></div>`;
   F.querySelector('.capa').onclick=e=>{const c=e.currentTarget,t=c.parentNode;c.remove();
-    t.innerHTML=arq?`<video src="${arq}" controls autoplay playsinline controlslist="nodownload" aria-label="${f[3]}"></video>`:`<iframe src="${x.yt?`https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0`:`https://player.vimeo.com/video/${f[5]}?${x.hv?`h=${x.hv}&`:''}autoplay=1&title=0&byline=0&portrait=0&dnt=1`}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${f[3]}"></iframe>`;t.firstChild.focus({preventScroll:true})};
+    t.innerHTML=arq?`<video src="${arq}" controls autoplay playsinline controlslist="nodownload" aria-label="${f[3]}"></video>`:`<iframe src="${x.yt?`https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0`:`https://player.vimeo.com/video/${f[5]}?${x.hv?`h=${x.hv}&`:''}autoplay=1&title=0&byline=0&portrait=0&dnt=1`}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${f[3]}"></iframe>`;};
   $('f-fecha').onclick=()=>{location.hash='filmes'};
   F.hidden=false;F.scrollTop=0;document.title=f[3]+' — João Wainer';$('tela').inert=true;document.body.style.overflow='hidden';clearTimeout(vT);VV.pause();F.focus({preventScroll:true});
+  if(!menosMov())F.querySelector('.capa').click();      // toca na hora, sem segundo clique
 }
 $('ficha').addEventListener('click',e=>{if(e.target===$('ficha'))location.hash='filmes'});
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tela a[href^="#filmes-"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;pvFim();fichaMostra(a.getAttribute('href').slice(8))},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ficha').hidden)location.hash='filmes'});
 function telaRota(on,slug){
   if(!on){clearTimeout(vT);VV.pause();fichaMostra(null);return}
@@ -1700,6 +1714,9 @@ addEventListener('keydown',e=>{if($('sessao').hidden)return;if(e.key==='Escape')
 {let x0=null;$('sessao').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
  $('sessao').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)mostra_filme(nF+(d<0?1:-1))},{passive:true})}
 let eraCine=false,eraTela=false;
+/* o carimbo branco fica por baixo do cabeçalho, com o HOME caindo no alto do anel */
+function seloCab(){const e=$('selo-cab');if(e.hidden)return;const r=$('cab').firstElementChild.getBoundingClientRect(),w=e.offsetWidth,d=w/1.24;e.style.left=Math.round(r.left+scrollX+r.width/2-d*.16-w/2)+'px';e.style.top=Math.round(r.top+scrollY+r.height/2+d*.27-w/2)+'px'}
+addEventListener('resize',seloCab);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(seloCab);
 function rota(){
   const [g,f]=location.hash.slice(1).split('-'),tem=Object.hasOwn(GALERIAS,g);
   const k=tem&&f?GALERIAS[g].fotos.findIndex(q=>q[0]===f):-1;
@@ -1708,7 +1725,7 @@ function rota(){
   const bio=!tem&&(g==='infos'||g==='bio'),folha=!tem&&g==='fotografia',polas=!tem&&g==='polaroids',cine=!tem&&g==='cinema',tela=!tem&&g==='filmes';
   $('bio').hidden=!bio;$('capa').hidden=tem||bio||folha||polas||cine||tela;$('tela').hidden=!tela;$('contato').hidden=!folha;$('cinema').hidden=!cine;if(!cine){$('reel').pause();paraFilmes()}if(!bio)$('reel-bio').pause();$('home').hidden=!polas;$('galeria').hidden=!tem;
   document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Infos — João Wainer':cine||tela?'Filmes — João Wainer':'João Wainer';
-  document.body.classList.toggle('preta',folha||tela);{const p=bio?'bio':folha||polas?'fotos':cine||tela?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  document.body.classList.toggle('preta',folha||tela);$('selo-cab').hidden=!folha;seloCab();{const p=bio?'bio':folha||polas?'fotos':cine||tela?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   if(!mesma&&!(cine&&eraCine)&&!(tela&&eraTela))scrollTo(0,0);eraCine=cine;eraTela=tela;sessao(cine?f:null);telaRota(tela,location.hash.slice(1).split('-').slice(1).join('-'));
   if(!tem||!GALERIAS[g].filme){FV.pause();filmeIa=false}
   else if(k>=0){if(!FV.paused&&!FV.ended){filmeIa=true;FV.pause()}}        // foto em tela cheia: o filme espera
