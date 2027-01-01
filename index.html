@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>João Wainer</title>
+<meta name="claude:search" content="Site de João Wainer, com cara de verso de foto de arquivo: papel gasto, carimbos em tinta rosa e máquina de escrever. A capa leva ao cinema, uma página com o vídeo reel impresso como foto, e ao fotojornalismo, uma folha de contato 6x6 preta com duas tiras de seis quadros; cada foto do contato abre uma galeria de fotos com aparência impressa, que abrem em tela cheia num carrossel com setas. Portfólio de fotografia.">
+<style>
+/* tipografia do site: máquina de escrever gasta, feita a partir do verso "SAMUEL WAINER e Mário Filho" */
+@font-face{font-family:"JW Maquina";src:url(fontes/jw-maquina.woff2) format("woff2");font-display:block}
+:root{color-scheme:light;--tinta:#3b342b;--rosa:#b02a68}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--tinta);font:17px/1.4 "JW Maquina","Courier Prime","Courier New",monospace;font-feature-settings:"calt";overflow-x:clip;
+  background:url(img/papel-topo.webp) 50% 0/max(100%,760px) auto no-repeat,#efe6cd url(img/papel.jpg) 50% 0/max(100%,760px) auto repeat-y}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
+.folha{position:relative;max-width:1180px;margin:0 auto;container-type:inline-size}
+/* carimbos: o centro e a largura seguem o layout original; a inclinação é a da mão */
+.carimbo{position:absolute;z-index:3;transform:translate(-50%,-50%) rotate(var(--g))}
+.carimbo img{width:100%}
+.jw{left:12.9%;top:12.3cqw;width:17.6%;--g:-9.5deg}
+h1{margin:0}
+/* letra e traço do João como máscara; --v é o desenho (voltar-1 a voltar-4), a cor é a do texto */
+.mao{display:block;background:currentColor;-webkit-mask:var(--v) 0 50%/contain no-repeat;mask:var(--v) 0 50%/contain no-repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* cabeçalho padrão, à máquina */
+.cab{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(16px,2.1vw,32px);padding-top:16px;font-size:clamp(14px,1.15vw,17px);letter-spacing:.14em;text-transform:uppercase;pointer-events:none;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+@media(max-width:700px){#galeria{margin-top:46px}}
+.cab a{pointer-events:auto;padding:6px 2px;color:#c8382b;text-decoration:none}.cab a:hover{color:#8f2219}.cab a[aria-current]{color:#24232f;cursor:default}
+</style>
+</head>
+<body>
+<!-- CABEÇALHO: as mesmas quatro palavras em todas as páginas. A página em que se está fica em tinta escura; as outras, em vermelho, são links. -->
+<nav class="cab" id="cab" aria-label="Seções"><a href="#capa-do-site" data-p="home">Home</a><a href="#cinema" data-p="filmes">Filmes</a><a href="#fotografia" data-p="fotos">Fotos</a><a href="#infos" data-p="bio">Infos</a></nav>
+
+<!-- ============ CAPA: entrada do site ============ -->
+<style>
+/* CAPA: nome no meio, carimbos encostando nele, e três polaroids iguais em linha (filmes, fotos, infos) com o nome escrito a canetão. No celular as polaroids descem uma embaixo da outra. Posições em % da largura da folha (cqw). Gerado por capa2/opcoes.py. */
+#capa{position:relative;width:min(100%,1180px,max(760px,116vh));margin:0 auto;container-type:inline-size}
+#capa .mesa{position:relative}
+#capa .mesa>*{position:absolute;margin:0}
+#capa a img,#capa div img,#capa h1 img{width:100%}
+/* as três anotações a lápis moram lado a lado em capa-lapis.webp (1302 x 388); cada uma é um recorte: --x início, --w largura, --h altura, em px da imagem */
+.lp{aspect-ratio:var(--w)/var(--h);background:url(img/capa-lapis.webp) calc(var(--x)/(1302 - var(--w))*100%) 0/calc(1302/var(--w)*100%) auto no-repeat;pointer-events:none}
+.lp1{--x:0;--w:358;--h:360}.lp2{--x:358;--w:526;--h:388}.lp3{--x:884;--w:418;--h:340}
+.eu-capa{width:var(--l)}
+.eu-filmes>img{scale:-1 1}
+/* o nome de cada polaroid, na letra do João: três palavras empilhadas em capa-mao.webp (cada célula 736 x 404); --n escolhe a palavra. Traço fino, de caneta nanquim, e a palavra cabe inteira na margem branca. */
+.eu-capa .mao-p{position:absolute;left:50%;bottom:2.7%;width:33%;aspect-ratio:736/404;translate:-50% 0;rotate:var(--g,0deg);background:#17161b;-webkit-mask:url(img/capa-mao.webp) 0 calc(var(--n)*50%)/100% 300% no-repeat;mask:url(img/capa-mao.webp) 0 calc(var(--n)*50%)/100% 300% no-repeat}
+#capa .eu-capa:hover .mao-p{background:#b02a68}
+.retrato .qd{position:absolute;top:0;left:50%;height:100%;translate:-50% 0}
+@media(min-width:701px){
+  #capa .mesa{height:65cqw}#capa .nome{left:32%;top:8.2cqw;width:36%}#capa .mesa>.c-selo{left:15%;top:3.8cqw;width:19%;rotate:-8deg}#capa .mesa>.c-pub{left:63%;top:5.2cqw;width:25%;rotate:4deg}#capa .lp1{left:1%;top:5.5cqw;width:12%}#capa .lp2{left:29%;top:47.5cqw;width:20%}#capa .lp3{left:87%;top:7.5cqw;width:13%}#capa .eu-filmes{--l:26cqw;left:6.5%;top:21.8cqw;rotate:-1.8deg}#capa .eu-fotos{--l:26cqw;left:37%;top:23cqw;rotate:0.8deg}#capa .eu-bio{--l:26cqw;left:67.5%;top:22cqw;rotate:1.6deg}
+}
+@media(max-width:700px){
+  #capa .mesa{height:273cqw}#capa .nome{left:7%;top:13.5cqw;width:64%}#capa .mesa>.c-selo{left:57%;top:9cqw;width:34%;rotate:-8deg}#capa .mesa>.c-pub{left:50%;top:31cqw;width:46%;rotate:4deg}#capa .lp1{left:77%;top:63cqw;width:22%}#capa .lp2{left:52%;top:226cqw;width:46%}#capa .lp3{left:0%;top:141cqw;width:30%}#capa .eu-filmes{--l:70cqw;left:7%;top:48cqw;rotate:-1.5deg}#capa .eu-fotos{--l:70cqw;left:23%;top:130cqw;rotate:1.8deg}#capa .eu-bio{--l:46cqw;left:8%;top:209cqw;rotate:-0.8deg}
+}
+</style>
+<main id="capa"><div class="mesa">
+  <i class="lp lp1"></i><i class="lp lp2"></i><i class="lp lp3"></i>
+  <img class="c-selo" src="img/capa-selo.webp" alt="">
+  <img class="c-pub" src="img/capa-publicada.webp" alt="">
+  <!-- as fotos destas duas polaroids são provisórias, até chegarem as definitivas -->
+  <a class="eu eu-capa eu-filmes" href="#cinema" aria-label="Filmes"><div class="retrato"><i class="qd" style="--c:1;--r:2"></i></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:0;--g:-3deg"></i></a>
+  <a class="eu eu-capa eu-fotos" href="#fotografia" aria-label="Fotos"><div class="retrato"><img src="rua/capa.jpg" alt=""></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:1;--g:2deg"></i></a>
+  <a class="eu eu-capa eu-bio" href="#infos" aria-label="Infos"><div class="retrato"><img src="img/joao-set.webp" width="760" height="697" alt="João Wainer sentado no chão de um set de filmagem, ao lado da câmera"></div><img src="img/polaroid-retrato.webp" width="672" height="809" alt=""><i class="mao-p" style="--n:2;--g:-2deg"></i></a>
+  <h1 class="nome"><img src="img/capa-nome.webp" alt="João Wainer"></h1>
+</div></main>
+
+<!-- ============ INFOS (antiga bio): o quadro de contato 35 mm, o nome, o texto e o reel ============ -->
+<style>
+#bio{position:relative;min-height:100vh;container-type:inline-size;color:#24232f;overflow:hidden}
+.verso{position:relative;width:min(80cqw,1180px);margin:0 auto;padding:max(68px,5.4cqw) 0 max(70px,6cqw)}
+/* FILMES x FOTOS: pequeno no alto, grande no fim; --a é a altura da letra */
+.par{display:flex;align-items:center;justify-content:center;gap:calc(var(--a)*.75);--a:clamp(25px,2.5cqw,36px)}
+.par a{display:block;padding:8px 6px}.par img{display:block;width:auto;height:var(--a)}.par .f2 img{height:calc(var(--a)*1.2)}.par .xis{height:calc(var(--a)*.62)}
+.par a:hover{filter:brightness(.72)}
+.par.fim{--a:clamp(46px,6.4cqw,88px);margin-top:max(44px,4.6cqw)}
+.tira{position:relative;width:64%;margin:0 auto}
+.tira>img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #3d2f1870)}
+.assina{position:relative;margin:2.6cqw 0 3cqw;text-align:center}
+.verso h1{margin:0}.verso h1 img{display:block;width:min(43%,480px);margin:0 auto}
+.jw-bio{position:absolute;right:1.5%;top:-1.7cqw;width:max(12.5%,76px);transform:rotate(-9deg)}.jw-bio img{display:block;width:100%}
+.nota{position:absolute;opacity:.85}.n1{left:3%;top:.4cqw;width:9.5%}
+.verso p{margin:0;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.lead{font-size:clamp(15.5px,1.32cqw,18.5px);line-height:1.6;max-width:46em}
+.verso i{font-style:normal;padding-bottom:.16em;background:url(img/lapis-traco.webp) 0 100%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ficha{columns:2;column-gap:6%;margin-top:2.4cqw;font-size:clamp(14px,1.04cqw,15.5px);line-height:1.55}
+.ficha>div{break-inside:avoid;margin:0 0 1.5em}.ficha p{margin:0 0 .5em}
+.ficha h2{margin:0 0 .45em;font:inherit;text-transform:uppercase;letter-spacing:.14em;color:#6b655a}
+.ficha h2::after{content:" ____"}
+/* vermelho é o que clica */
+.verso .obra{color:#c8382b;text-decoration:none}.verso .obra:hover{color:#8f2219}
+.fim-ficha{break-inside:avoid}
+.ficha .ano{font-weight:700;color:#24232f;letter-spacing:.02em}
+.verso .copia-filme{width:100%;margin:2.6cqw 0 0;transform:none}
+/* a partir de 900 px de largura: foto à esquerda, um pouco torta; nome, carimbo e texto à direita */
+@media(min-width:900px){
+  .alto{display:grid;grid-template-columns:47% 1fr;column-gap:5.5%;align-items:center}
+  .alto .tira{width:100%;margin:0;rotate:-1.2deg}
+  .alto .assina{margin:0 0 2.2cqw;text-align:left}
+  .alto h1 img{width:82%;margin:0}
+  .alto .jw-bio{right:-2%;top:-6.2cqw;width:23%}
+  .alto .n1{left:auto;right:27%;top:-5cqw;width:15%}
+  .alto .lead{max-width:none}
+  .alto+.ficha{margin-top:4.2cqw}
+}
+@media(max-width:700px){
+  .verso{width:88cqw;padding-top:62px}
+  .tira{width:100cqw;margin:0 0 0 -6cqw}
+  .assina{margin:22px 0 26px;text-align:left}.verso h1 img{width:66%;margin:0}.jw-bio{right:-1%;top:-14px;width:22%}.n1{display:none}
+  .lead{font-size:16px}.ficha{columns:1;margin-top:24px;font-size:15px}
+  .verso .copia-filme{width:97cqw;margin:22px 0 0 -4.5cqw}
+}
+</style>
+<main id="bio" hidden>
+  <div class="verso">
+    <!-- ALTO: a foto de um lado; do outro, o nome e o texto. No celular e em tela estreita, um embaixo do outro. -->
+    <div class="alto">
+      <div class="tira"><img src="img/tira-bio.webp" srcset="img/tira-bio-m.webp 1100w, img/tira-bio.webp 1782w" sizes="(max-width:700px) 100vw, min(52vw,760px)" width="1782" height="1458" alt="Quadro de filme 35 mm em folha de contato: João Wainer no set, no meio da equipe, em preto e branco"></div>
+      <div class="apres">
+        <div class="assina"><img class="nota n1" src="img/lapis-15x.webp" alt=""><h1><img src="img/capa-nome.webp" width="729" height="162" alt="João Wainer"></h1><span class="jw-bio"><img src="img/selo-jw.webp" width="760" height="764" alt=""></span></div>
+        <p class="lead">João Wainer é diretor de cinema, de documentário e de ficção. Veio da fotografia e do jornalismo, e é dessa origem a sua direção: forte, direta e comprometida com a realidade.</p>
+      </div>
+    </div>
+    <!-- FICHA: cada bloco é um <div>, com o rótulo no <h2>. Obra com link: <a class="obra">. Obra sem link: <i>. -->
+    <div class="ficha">
+      <div><h2>Documentário</h2>
+        <p><b class="ano">2026</b> <a class="obra" href="https://tv.apple.com/br/movie/zico-o-samurai-de-quintino/umc.cmc.6lj917zit3tyrb5cs82cxffqf" target="_blank" rel="noopener">ZICO: O Samurai de Quintino</a> (Globo Filmes), documentário brasileiro de maior bilheteria do ano, terceiro mais visto nos cinemas em cinco anos e único do gênero entre os 20 filmes nacionais mais vistos de 2026.</p>
+        <p><b class="ano">2025</b> <a class="obra" href="https://www.hbomax.com/br/pt/shows/meu-ayrton-por-adriane-galisteu/c669cc42-5dce-4727-b962-db07580330cd" target="_blank" rel="noopener">Meu Ayrton</a> (HBO Max).</p>
+        <p><b class="ano">2025</b> <a class="obra" href="https://www.netflix.com/title/81728000" target="_blank" rel="noopener">Larissa: O Outro Lado de Anitta</a> (Netflix).</p>
+        <p><b class="ano">2024</b> <a class="obra" href="https://www.netflix.com/title/81641767" target="_blank" rel="noopener">Doleira: A História de Nelma Kodama</a> (Netflix).</p>
+        <p><b class="ano">2014</b> <a class="obra" href="https://www.youtube.com/watch?v=j_VIiAffwBQ" target="_blank" rel="noopener">JUNHO</a> (O2 Play), sobre os protestos de rua de 2013.</p>
+        <p><b class="ano">2010</b> <a class="obra" href="https://vimeo.com/29691112" target="_blank" rel="noopener">PIXO</a>, exibido pela Fondation Cartier, referência internacional sobre pichação e espaço urbano.</p></div>
+      <div><h2>Ficção</h2>
+        <p><b class="ano">2024</b> <a class="obra" href="https://www.netflix.com/title/81641273" target="_blank" rel="noopener">Bandida</a>, Top 2 global da Netflix e Top 10 em 53 países.</p>
+        <p><b class="ano">2022</b> <a class="obra" href="https://www.disneyplus.com/pt-br/movies/a-jaula/7Xrn7uxgcczH" target="_blank" rel="noopener">A Jaula</a>, com Chay Suede e Alexandre Nero.</p></div>
+      <div><h2>Séries</h2>
+        <p><i>Primeiro Cartel da Capital</i> (UOL), Grande Prêmio UOL de Reportagem. <a class="obra" href="https://www.imdb.com/title/tt7144746/" target="_blank" rel="noopener">Outros Tempos</a> (HBO). <a class="obra" href="https://mff.com.br/filmes/politica-modo-de-usar/" target="_blank" rel="noopener">Política Modo de Usar</a> (GloboNews). <a class="obra" href="https://www.youtube.com/watch?v=sJlh7ech6m0" target="_blank" rel="noopener">Cigarro do Crime</a> (VICE).</p></div>
+      <div><h2>Clipe</h2>
+        <p><b class="ano">2023</b> <a class="obra" href="https://www.youtube.com/watch?v=SmpNmsuNA2E" target="_blank" rel="noopener">Funk Rave</a>, de Anitta: primeiro brasileiro a vencer o VMA.</p></div>
+      <div><h2>Jornalismo</h2>
+        <p>Folha de S.Paulo: repórter fotográfico, editor de fotografia, repórter especial e colunista. Criador da TV Folha, vencedora do Prêmio Esso. Fotos e textos para Vice, Trip, Rolling Stone e Marie Claire.</p></div>
+      <div><h2>Fotografia</h2>
+        <p>Coleção Pirelli/MASP. Exposições no Musée du Quai Branly e na Fondation Cartier, em Paris. Livros: <i>Aqui Dentro, Páginas de Uma Memória</i> (<b class="ano">2002</b>) e <i>Últimas Praias</i> (<b class="ano">2006</b>).</p></div>
+      <p class="fim-ficha"><a class="obra" href="https://www.imdb.com/name/nm5892372/" target="_blank" rel="noopener">IMDB -&gt;</a></p>
+    </div>
+    <!-- o mesmo reel da página de filmes: ao trocar o arquivo lá, troca aqui -->
+    <div class="copia-filme">
+      <video id="reel-bio" preload="none" playsinline controls controlslist="nodownload" aria-label="Reel de cinema de João Wainer">
+        <source src="cinema/reel-h264.mp4" type="video/mp4">
+      </video>
+      <button class="cartaz" id="cartaz-bio" aria-label="Assistir ao vídeo"><img class="quadro" src="cinema/cartaz.jpg" alt=""><img class="play" src="img/play.webp" width="460" height="460" alt=""></button>
+      <img class="moldura" src="img/moldura-video.webp" alt="">
+    </div>
+    <nav class="par fim" aria-label="Filmes e fotos"><a class="f1" href="#cinema"><img src="img/nome-filmes.webp" width="494" height="166" alt="Filmes"></a><img class="xis" src="img/sinal-x.webp" width="349" height="451" alt=""><a class="f2" href="#fotografia"><img src="img/nome-fotos.webp" width="527" height="230" alt="Fotos"></a></nav>
+  </div>
+</main>
+
+<!-- ============ CINEMA: o reel, impresso como uma foto ============ -->
+<style>
+#cinema{position:relative;min-height:100vh;background:url(img/papel-cinema-topo.webp) 50% 0/max(100vw,126.4vh) auto no-repeat,#efe6cd url(img/papel.jpg) 50% 0/max(100%,760px) auto repeat-y;overflow:hidden}
+#cinema .folha{width:min(100%,max(620px,142vh));max-width:1500px;padding-bottom:16px}
+.cine-h{left:35.6%;top:8.4cqw;width:18%;--g:-3deg}
+.vai-fotos{left:83%;top:8cqw;width:23%;--g:-1deg}.vai-fotos:hover{filter:brightness(.72)}
+#cinema .jw{left:16.8%;top:8.6cqw;width:13.6%;--g:7deg}
+.copia-filme{position:relative;width:94%;margin:14.2cqw auto 0;aspect-ratio:2000/966;transform:rotate(-.35deg);filter:drop-shadow(0 2px 3px #3d2f1866)}
+.copia-filme video,.copia-filme .cartaz{position:absolute;left:2.85%;top:5.9%;width:94.3%;height:88.2%;object-fit:cover;background:#1f1b18}
+.moldura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cartaz{padding:0;border:0;cursor:pointer;display:grid;place-items:center;background:none}
+.cartaz img{grid-area:1/1}
+.cartaz .quadro{width:100%;height:100%;object-fit:cover}
+.cartaz .play{width:clamp(76px,13%,170px);margin-left:58%;transform:rotate(-6deg);filter:drop-shadow(0 0 6px #0008)}
+.cartaz:hover .play{filter:drop-shadow(0 0 6px #0008) brightness(1.12)}
+.cartaz:focus-visible{outline-offset:-8px}
+.pe{position:relative;width:94%;min-height:112px;margin:0 auto}
+.volta-c{position:absolute;z-index:4;left:12px;top:12px;padding:0 6px 6px 0;color:#c8382b;transform:rotate(-1.5deg)}
+.volta-c .mao{width:clamp(60px,6vw,92px);aspect-ratio:452/342}
+.volta-c:hover{color:#8f2219}
+/* texto batido à máquina, embaixo do vídeo */
+.sobre{display:flex;align-items:flex-start;gap:3.4%;padding:2.4cqw 0 max(110px,10cqw);transform:rotate(-.35deg)}
+/* polaroid do retrato, na capa: a foto entra em .retrato, atrás da moldura */
+.eu{margin:0;filter:drop-shadow(0 2px 4px #3d2f1880)}
+.eu>img{position:relative;width:100%}
+.retrato{position:absolute;left:5.90%;top:12.85%;width:88.20%;height:67.38%;background:radial-gradient(120% 110% at 40% 35%,#35302b,#1c1917);overflow:hidden}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.datilo{flex:1;font-size:2.1cqw;line-height:1.58;text-align:justify;hyphens:none;color:#24232f;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.datilo h2{margin:0 0 .7em;font-size:1.6em;font-weight:400;line-height:1.2;text-transform:uppercase}
+.datilo p{margin:0 0 1.62em}.datilo p:last-child{margin:0}
+.l1,.l15{position:absolute;mix-blend-mode:multiply}
+.l1{right:1%;bottom:2.4cqw;width:max(6.4%,48px)}
+.l15{right:11%;bottom:2.8cqw;width:max(10.5%,76px)}
+@media(max-width:700px){
+  #cinema .jw{left:32%;top:13.5cqw;width:21%}.volta-c{left:8px;top:14px}.cine-h{left:24%;top:35cqw;width:36%}.vai-fotos{left:77.5%;top:14cqw;width:37%}
+  .copia-filme{width:97%;margin-top:45cqw}.sobre{display:block;width:97cqw;margin-left:-1.5cqw;padding:26px 0 110px}.datilo{font-size:16px;padding:0 6px;text-align:left;line-height:1.55}.l1,.l15{bottom:26px}.l15{right:17%}.l1{right:4%}
+}
+</style>
+<style>
+#cinema{position:relative;min-height:100vh;container-type:inline-size;color:#2b2a2e;overflow:hidden}
+.fl{position:relative;width:min(80cqw,1180px);margin:0 auto;padding:max(68px,5.4cqw) 0 max(80px,7cqw)}
+.fl .selo{position:absolute;left:-7.5%;top:max(6px,.4cqw);width:max(11%,70px);transform:rotate(-9deg);z-index:2}.fl .selo img{width:100%;display:block}
+.fl .topo{display:flex;align-items:center;justify-content:center;gap:calc(var(--a)*.7);--a:clamp(30px,3.4cqw,50px);margin-bottom:max(18px,1.8cqw)}
+.fl .topo h1{margin:0;height:var(--a);color:#2b2a2e}.fl .topo h1 .mao{height:100%}
+.fl .topo .xis{height:calc(var(--a)*.62);color:#2b2a2e}.fl .topo .vai img{height:calc(var(--a)*1.2);width:auto;display:block}.fl .topo .vai:hover{filter:brightness(.72)}
+.fl .copia-filme{width:100%;margin:0;transform:none}
+/* JANELAS: uma por categoria, do tamanho do reel; dentro, os filmes passam para os lados */
+.sec{margin-top:max(44px,4.6cqw)}
+.sec h2{margin:0 0 max(10px,1cqw);font:inherit;font-size:clamp(17px,1.7cqw,23px);text-transform:uppercase;letter-spacing:.16em;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.jan{position:relative}
+.sec .copia-filme{aspect-ratio:2000/1178}
+.trilho-f{position:absolute;left:2.85%;top:4.95%;width:94.3%;height:90.1%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;background:#1f1b18}
+.trilho-f::-webkit-scrollbar{display:none}.trilho-f:focus-visible{outline:2px solid #c8382b;outline-offset:2px}
+.qf{font:inherit;position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;padding:0;border:0;background:#000;cursor:pointer;display:grid;place-items:center}
+/* os quadros vêm de uma imagem só, cinema/filmes.webp, em 4 colunas: --c é a coluna e --r a linha */
+.qd{display:block;aspect-ratio:16/9;background:#1f1b18 url(cinema/filmes.webp) calc(var(--c)/3*100%) calc(var(--r)/3*100%)/400% 400%}
+.qf .qd{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);filter:saturate(.85) contrast(1.02)}
+.qf .play{position:relative;width:clamp(76px,13%,170px);margin-left:58%;transform:rotate(-6deg);filter:drop-shadow(0 0 6px #0008)}.qf:hover .play{filter:drop-shadow(0 0 6px #0008) brightness(1.12)}
+.qf iframe,.qf video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.qf iframe.esp{opacity:0;pointer-events:none}.qf.carrega .play{opacity:.45}
+.aviso{position:absolute;left:0;right:0;bottom:0;padding:.75em 1.1em;background:#0b0908d9;color:#eee6d3;font-size:clamp(12.5px,1.05cqw,15px);line-height:1.4;text-align:left}
+.seta-f{position:absolute;top:50%;width:min(76px,7cqw);height:64px;margin-top:-32px;padding:0;border:0;background:none;cursor:pointer;color:#c8382b;display:grid;place-items:center}
+.seta-f:hover{color:#8f2219}.seta-f.ant{right:calc(100% + 12px)}.seta-f.prox{left:calc(100% + 12px)}
+.seta-f i{display:block;width:100%;height:44px;background:currentColor;-webkit-mask:url(img/seta-dir.webp) 50%/contain no-repeat;mask:url(img/seta-dir.webp) 50%/contain no-repeat;transform:rotate(-2deg)}
+.seta-f.ant i{-webkit-mask-image:url(img/seta-esq.webp);mask-image:url(img/seta-esq.webp);transform:rotate(1.5deg)}
+.seta-f[hidden]{display:none}
+.leg-f{display:flex;justify-content:space-between;gap:1.5em;margin:max(10px,1cqw) 0 0;font-size:clamp(14.5px,1.2cqw,17px);line-height:1.45}
+.leg-f b{font-weight:700;margin-right:.4em}.leg-f small{font-size:inherit;color:#6b655a}.leg-f .conta{color:#6b655a;white-space:nowrap}
+.leg-f a{color:#c8382b;text-decoration:none;white-space:nowrap;margin-left:1.1em}.leg-f a:hover{color:#8f2219}
+@media(max-width:700px){.fl{width:88cqw;padding-top:64px}.fl .selo{left:-3%;top:4px;width:15%}
+  .fl .copia-filme{width:97cqw;margin-left:-4.5cqw}.sec{margin-top:40px}.sec h2{font-size:19px;margin-bottom:12px}
+  .seta-f{top:-47px;margin:0;width:50px;height:40px}.seta-f.prox{left:auto;right:0}.seta-f.ant{right:62px}.seta-f i{height:30px}
+  .leg-f{font-size:15px}.leg-f a{display:block;margin:.3em 0 0}}
+/* SESSÃO: o filme em tela cheia, com os outros para os lados */
+#sessao{position:fixed;inset:0;z-index:10;background:#e9dfc6 url(img/verso-limpo.jpg) 50% 0/cover;--pelicula:.9;color:#eee6d3;--topo:64px;--lado:92px}
+#sessao button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#s-fecha{position:absolute;left:14px;top:4px;width:160px;height:54px}#s-fecha .mao{width:100%;height:100%}#s-fecha:hover{color:#ff6a50}
+.abas{position:absolute;right:26px;top:20px;display:flex;align-items:center;gap:26px}
+.abas button{font-size:15px!important;text-transform:uppercase;letter-spacing:.14em;color:#e2402c!important}.abas button:hover{color:#ff6a50!important}.abas button[aria-current]{color:#eee6d3!important;cursor:default}
+.tela{position:absolute;inset:var(--topo) var(--lado) 18px;display:grid;place-content:center;justify-items:start}
+#s-quadro{position:relative;width:min(100vw - 2*var(--lado),(100vh - var(--topo) - 104px)*16/9);aspect-ratio:16/9;background:#000;box-shadow:0 6px 18px #000a}
+#s-quadro iframe,#s-quadro .capa{position:absolute;inset:0;width:100%;height:100%;border:0}
+#s-quadro .capa{display:grid!important;place-items:center}#s-quadro .capa .qd{position:absolute;inset:0;aspect-ratio:auto}
+#s-quadro .capa img{position:relative;width:clamp(70px,11%,150px);transform:rotate(-6deg);filter:drop-shadow(0 0 6px #0008)}#s-quadro .capa:hover img{filter:drop-shadow(0 0 6px #0008) brightness(1.12)}
+.s-leg{margin:16px 0 0;font-size:clamp(15px,1.25vw,18px);line-height:1.5}.s-leg b{font-weight:700;margin-right:.4em}.s-leg small{font-size:inherit;opacity:.6}
+.s-leg a{color:#e2402c;text-decoration:none;white-space:nowrap;margin-left:1.2em}.s-leg a:hover{color:#ff6a50}
+#s-ant i{-webkit-mask-image:url(img/seta-esq.webp);mask-image:url(img/seta-esq.webp);transform:rotate(1.5deg)}#s-ant{left:0}#s-prox{right:0}
+#sessao:focus{outline:none}
+@media(max-width:700px){#sessao{--topo:62px;--lado:0px}#s-fecha{width:120px;left:8px}.abas{right:10px;top:24px;gap:10px}.abas button{font-size:10.5px!important;letter-spacing:.06em}
+  .tela{inset:var(--topo) 0 84px;align-content:center}#s-quadro{width:100vw}.s-leg{padding:0 14px;font-size:15px}.s-leg a{display:block;margin:.35em 0 0}
+  #sessao .seta{top:auto;bottom:8px;width:50%;height:68px}#sessao .seta i{width:64px}#s-ant{padding-right:60px!important}#s-prox{padding-left:60px!important}}
+</style>
+<main id="cinema" hidden><div class="fl">
+  <a class="selo" href="#capa-do-site" aria-label="João Wainer, voltar para a capa"><img src="img/selo-jw.webp" alt=""></a>
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Filmes</h1>
+  <div class="copia-filme">
+    <video id="reel" preload="none" playsinline controls controlslist="nodownload" aria-label="Reel de cinema de João Wainer">
+      <source src="cinema/reel-h264.mp4" type="video/mp4">
+    </video>
+    <button class="cartaz" id="cartaz" aria-label="Assistir ao vídeo"><img class="quadro" src="cinema/cartaz.jpg" alt=""><img class="play" src="img/play.webp" width="460" height="460" alt=""></button>
+    <img class="moldura" src="img/moldura-video.webp" alt="">
+  </div>
+  <section class="sec" data-c="doc">
+    <h2>Documentário</h2>
+    <div class="jan">
+      <div class="copia-filme"><div class="trilho-f" tabindex="0" aria-label="Documentário: passe para os lados"></div><img class="moldura" src="img/moldura-169.webp" alt=""></div>
+      <button class="seta-f ant" aria-label="Documentário: anterior"><i></i></button><button class="seta-f prox" aria-label="Documentário: próximo"><i></i></button>
+    </div>
+    <p class="leg-f"><span class="txt" aria-live="polite"></span><span class="conta"></span></p>
+  </section>
+  <section class="sec" data-c="ficcao">
+    <h2>Ficção</h2>
+    <div class="jan">
+      <div class="copia-filme"><div class="trilho-f" tabindex="0" aria-label="Ficção: passe para os lados"></div><img class="moldura" src="img/moldura-169.webp" alt=""></div>
+      <button class="seta-f ant" aria-label="Ficção: anterior"><i></i></button><button class="seta-f prox" aria-label="Ficção: próximo"><i></i></button>
+    </div>
+    <p class="leg-f"><span class="txt" aria-live="polite"></span><span class="conta"></span></p>
+  </section>
+  <section class="sec" data-c="clipe">
+    <h2>Videoclipe</h2>
+    <div class="jan">
+      <div class="copia-filme"><div class="trilho-f" tabindex="0" aria-label="Videoclipe: passe para os lados"></div><img class="moldura" src="img/moldura-169.webp" alt=""></div>
+      <button class="seta-f ant" aria-label="Videoclipe: anterior"><i></i></button><button class="seta-f prox" aria-label="Videoclipe: próximo"><i></i></button>
+    </div>
+    <p class="leg-f"><span class="txt" aria-live="polite"></span><span class="conta"></span></p>
+  </section>
+</div></main>
+<div id="sessao" tabindex="-1" role="dialog" aria-modal="true" aria-label="Filme em tela cheia" hidden>
+  <div class="pelicula"></div>
+  <div class="tela"><div id="s-quadro"></div><p class="s-leg" id="s-leg" aria-live="polite"></p></div>
+  <button id="s-ant" class="seta" aria-label="Filme anterior"><i></i></button>
+  <button id="s-prox" class="seta" aria-label="Próximo filme"><i></i></button>
+  <button id="s-fecha" aria-label="Voltar para Filmes"><i class="mao" style="--v:url(img/voltar-1.webp)"></i></button>
+  <nav class="abas" aria-label="Categorias"><button data-c="doc">Documentário</button><button data-c="clipe">Videoclipe</button><button data-c="ficcao">Ficção</button></nav>
+</div>
+
+<!-- ============ FOTOGRAFIA: a folha de contato ============ -->
+<style>
+/* a página inteira é uma folha de contato: papel preto, duas tiras de 6 quadros. Os links ficam por cima de cada quadro, em medidas de 2000 de largura (--x --y --w --h) */
+#contato{background:rgb(29,22,19);min-height:100vh}
+.prova{position:relative;overflow:hidden;max-width:2400px;margin:0 auto;padding:60px 0 30px}
+.prova>picture{display:block}
+.prova>picture img{width:100%}
+.mapa{position:absolute;left:0;right:0;top:60px;aspect-ratio:3990/1840;--alt:922}
+.prova a{position:absolute;left:calc(var(--x)/2000*100%);top:calc(var(--y)/var(--alt)*100%);width:calc(var(--w)/2000*100%);height:calc(var(--h)/var(--alt)*100%);display:grid;place-items:center;container-type:inline-size;text-decoration:none;-webkit-tap-highlight-color:transparent}
+/* com o mouse em cima do quadro: a foto escurece um pouco, entra a moldura de lápis branco e o nome da galeria batido à máquina, em branco */
+.prova a::before{content:"";position:absolute;inset:0;background:rgba(16,12,10,.5);opacity:0}
+.prova a .marca{position:absolute;left:-13.5%;top:-13.5%;width:127%;height:127%;max-width:none;pointer-events:none;opacity:0}
+.prova a span{position:relative;font:12.5cqw/1.15 "JW Maquina",monospace;letter-spacing:.1em;text-indent:.1em;white-space:nowrap;color:#f3ecda;text-shadow:0 0 .45em rgba(0,0,0,.55);-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png);opacity:0}
+.prova a::before,.prova a .marca,.prova a span{transition:opacity .12s}
+.prova a:focus-visible{outline:none}
+.prova a:active::before,.prova a:active .marca,.prova a:active span,.prova a:focus-visible::before,.prova a:focus-visible .marca,.prova a:focus-visible span{opacity:1}
+@media (hover:hover){.prova a:hover::before,.prova a:hover .marca,.prova a:hover span{opacity:1}}
+/* celular e tablet em pé: as duas tiras ficam em pé, lado a lado */
+@media (max-width:700px),(max-aspect-ratio:1/1){
+  .prova>picture{max-width:640px;margin:0 auto}
+  .mapa{left:50%;right:auto;translate:-50% 0;width:min(100%,640px);aspect-ratio:1640/3884;--alt:4737}
+  .mapa .d{display:none}
+}
+@media (min-width:701px) and (min-aspect-ratio:1/1){.mapa .v{display:none}#contato:not([hidden]){display:flex;flex-direction:column;justify-content:center}.prova{width:100%;padding-bottom:60px}}
+/* nesta página o cabeçalho fica sobre o preto */
+body.preta{background:rgb(29,22,19)}
+.preta .cab a{color:#e4493b}.preta .cab a:hover{color:#ff8572}.preta .cab a[aria-current]{color:#e9e0cb}
+</style>
+<main id="contato" hidden><div class="prova" id="prova">
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Fotos</h1>
+  <picture><source media="(max-width:700px),(max-aspect-ratio:1/1)" srcset="img/folha-vertical.webp" width="1200" height="2842"><img id="folha" src="img/folha.webp" srcset="img/folha-m.webp 1800w,img/folha.webp 3000w" sizes="min(100vw,2400px)" width="3000" height="1383" loading="lazy" alt="Folha de contato preta com duas tiras de seis quadros 6x6; cada foto abre uma galeria"></picture>
+  <div class="mapa" id="mapa"></div>
+</div></main>
+
+<!-- ============ POLAROIDS: a página antiga, guardada. Só abre pelo endereço #polaroids ============ -->
+<style>
+.foto-h{left:78.1%;top:12.3cqw;width:28.9%;--g:3.1deg}
+
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.45cqw .95cqw;padding:16.3cqw 6% 14cqw}
+.pola{position:relative;display:block}
+.pola>img{width:100%}
+.janela{position:absolute;display:grid;place-items:center;overflow:hidden}
+.janela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pola .janela{box-shadow:inset 0 0 6px #000}
+/* nome batido à máquina na parte branca */
+.legenda{position:absolute;transform:translateY(-50%) rotate(var(--r));transform-origin:0 50%;white-space:pre;color:#24272c;font-size:clamp(8.5px,2.15cqw,26px);line-height:1.3;
+  -webkit-mask-image:url(img/desgaste.png);mask-image:url(img/desgaste.png)}
+</style>
+<main id="home" class="folha" hidden>
+  <a class="carimbo jw" href="#capa-do-site"><img src="img/selo-jw.webp" width="760" height="764" alt="João Wainer, voltar para a capa"></a>
+  <h1 class="carimbo foto-h"><img src="img/carimbo-fotografia.webp" width="1100" height="301" alt="Fotografia"></h1>
+  <nav class="polas" id="polas" aria-label="Galerias"></nav>
+</main>
+
+<!-- ============ GALERIA ============ -->
+<style>
+/* mesma grade da home; as cópias ficam soltas sobre o papel, paradas */
+.titulo{left:var(--x);top:calc(var(--y)*1cqw);width:var(--w)}
+.copias{position:relative;margin:17.2cqw 6% 0}
+.copia{position:absolute;padding:0;border:0;background:none;cursor:zoom-in;transform:rotate(var(--r))}
+.capitulo{position:absolute;margin:0;transform:translate(-50%,-50%) rotate(var(--g));font-weight:400}
+.capitulo img{width:100%;display:block}
+.capitulo span,.titulo span{display:block;width:max-content;margin:.1em 0 0 10%;font-size:clamp(15px,2.3cqw,27px);line-height:1.2;text-transform:uppercase;color:#24272c;opacity:.88;transform:rotate(calc(var(--g)*-.7));transform-origin:0 0;-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.copia img{width:100%;height:100%;filter:drop-shadow(0 1px 1.5px #3d2f1859)}
+/* filme no topo da galeria: sangrado, de lado a lado da página, sem moldura; os carimbos e as fotos vêm logo abaixo */
+.resto{position:relative;display:flow-root}
+.filme-g{position:relative;width:100vw;margin:58px 0 0 calc(50% - 50vw);aspect-ratio:1920/816;background:#1f1b18}
+.filme-g video,.filme-g .cartaz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.filme-g video{cursor:pointer}
+.filme-g .cartaz,.filme-g .cartaz img{transition:opacity .45s}
+.filme-g[data-e=espera] .play{opacity:0}.filme-g[data-e=toca] .cartaz{opacity:0;pointer-events:none}.filme-g[data-e=pausa] .quadro{opacity:0}
+#filme-som{position:absolute;right:max(4px,1.2vw);bottom:max(2px,.8vw);width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:#efe6cd;opacity:.86;display:grid;place-items:center;filter:drop-shadow(0 0 4px #000a)}
+#filme-som:hover{opacity:1}#filme-som .mao{width:clamp(24px,2vw,32px);aspect-ratio:162/107;-webkit-mask-position:50%;mask-position:50%}
+@media(max-width:700px){.filme-g{margin-top:10px}}
+.volta{display:block;width:min(250px,50%);margin:clamp(48px,7cqw,88px) auto 0;padding-bottom:clamp(48px,7cqw,88px)}
+.volta{color:#c8382b}.volta:hover{color:#8f2219}.volta .mao{width:min(190px,100%);margin:0 auto;aspect-ratio:432/317;transform:rotate(-2deg)}
+@media(max-width:600px){.copias{display:grid;gap:16px;margin-top:24cqw;height:auto!important;aspect-ratio:auto!important}.copia{position:static;width:100%!important}.capitulo{position:static;width:46%!important;justify-self:end;margin:30px 5% 12px;transform:rotate(var(--g))}.capitulo span{width:auto}.titulo span{font-size:13px;margin-left:0}
+  #galeria .jw{width:23%;left:15%;top:14cqw}.titulo{left:calc(var(--x) - 3%);top:calc(var(--y)*1.22cqw);width:calc(var(--w)*1.25)}}
+</style>
+<main id="galeria" class="folha" hidden>
+  <!-- FILME NO TOPO (opcional): a galeria que tiver "filme:[arquivo, foto, legenda, arquivo leve para celular]" ganha este bloco, sangrado de lado a lado. Toca sozinho e sem som ao abrir, uma vez; no fim volta para a foto, com o play. -->
+  <div class="filme-g" id="filme-g" data-e="fim" hidden>
+    <video id="filme-v" muted playsinline preload="none" tabindex="0" disablepictureinpicture disableremoteplayback></video>
+    <button class="cartaz" id="filme-c" aria-label="Ver o filme"><img class="quadro" id="filme-q" alt=""><img class="play" src="img/play.webp" width="460" height="460" alt=""></button>
+    <button id="filme-som" aria-pressed="false" aria-label="Ativar o som" title="Ativar o som"><i class="mao" style="--v:url(img/som-0.webp)"></i></button>
+  </div>
+  <div class="resto">
+  <a class="carimbo jw" href="#fotografia"><img src="img/selo-jw.webp" width="760" height="764" alt="João Wainer, voltar para Fotos"></a>
+  <h1 class="carimbo titulo"><img id="titulo" alt=""><span id="sub"></span></h1>
+  <div class="copias" id="copias"></div>
+  <a class="volta" href="#fotografia" aria-label="Voltar para Fotos"><i class="mao" style="--v:url(img/voltar-3.webp)"></i></a>
+  </div>
+</main>
+
+<!-- ============ FOTO EM TELA CHEIA: vale para todas as galerias, sem nada a configurar ============ -->
+<style>
+#ampliada{position:fixed;inset:0;z-index:10;background:#e9dfc6 url(img/verso-limpo.jpg) 50% 0/cover;--topo:60px;--lado:92px;--pelicula:.82}
+/* película preta translúcida sobre o papel e as anotações, atrás da foto; --pelicula é a densidade (0 = papel claro, 1 = preto) */
+.pelicula{position:absolute;inset:0;background:#0b0908;opacity:var(--pelicula);pointer-events:none}
+/* nome da galeria batido à máquina no papel, no lugar onde o verso original trazia o nome do fotografado */
+#batido{position:absolute;top:31px;left:max(178px,calc(50% - max(4.7vw,5.73vh)));transform:translateY(-50%) rotate(-.4deg);transform-origin:0 50%;white-space:pre;text-transform:uppercase;color:#dccfb2;opacity:.62;line-height:1.3;
+  font-size:min(38px,max(3vw,3.65vh),calc((50vw - 250px)/var(--n,8)));-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.trilho{position:relative;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho div{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:var(--topo) var(--lado) 24px}
+.trilho img{width:100%;height:100%;max-width:1900px;object-fit:contain;filter:drop-shadow(0 6px 18px #000a)}
+#ampliada button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+/* VOLTAR, Play e Pausa à mão, em lápis branco: a cor é a da linha de baixo */
+#ampliada{color:#eee6d3}
+#ampliada #fecha{position:absolute;left:14px;top:4px;width:160px;height:54px;padding:3px 0}
+#fecha .mao{width:100%;height:100%}
+#ampliada #toca{position:absolute;right:128px;top:6px;width:48px;height:48px;display:grid;place-items:center}
+#toca .mao{width:28px;height:30px;-webkit-mask-position:50%;mask-position:50%}
+#conta{position:absolute;right:16px;top:30px;transform:translateY(-50%) rotate(.6deg);white-space:pre;pointer-events:none}
+#conta span{-webkit-mask:url(img/desgaste.png);mask:url(img/desgaste.png)}
+.seta{position:absolute;top:var(--topo);bottom:24px;width:var(--lado);display:grid;place-items:center;color:#e2402c!important}
+/* setas a lápis tiradas do próprio verso ("<- 8 cms ->"), pintadas de vermelho; a cor é a linha de cima */
+.seta i{display:block;width:76px;height:44px;background:currentColor;-webkit-mask:url(img/seta-dir.webp) 50%/contain no-repeat;mask:url(img/seta-dir.webp) 50%/contain no-repeat;transform:rotate(-2deg)}
+#ant i{-webkit-mask-image:url(img/seta-esq.webp);mask-image:url(img/seta-esq.webp);transform:rotate(1.5deg)}
+#ant{left:0}#prox{right:0}
+.seta:hover{color:#ff6a50!important}
+#ampliada #fecha:hover,#ampliada #toca:hover{color:#ff6a50}
+#ampliada:focus,.seta:focus-visible{outline:none}.seta:focus-visible i{outline:2px solid;outline-offset:4px}
+@media(min-width:701px) and (max-width:1200px){#batido{left:178px;font-size:min(34px,calc((100vw - 490px)/var(--n,8)))}}
+@media(max-width:700px){
+  #ampliada{--topo:56px;--lado:12px}
+  .trilho div{padding-bottom:88px}
+  #batido{font-size:min(30px,calc((100vw - 190px)/var(--n,8)))}
+  #ampliada #fecha{width:142px}
+  #ampliada #toca{top:auto;right:auto;bottom:18px;left:calc(50% - 74px);z-index:1}
+  #conta{top:auto;right:auto;bottom:42px;left:calc(50% - 16px);transform:translateY(50%);z-index:1}
+  .seta{top:auto;bottom:8px;width:50%;height:68px}
+  #ant{padding-right:102px!important}#prox{padding-left:102px!important}.seta i{width:64px}
+}
+/* O QUE CLICA CRESCE: um micro movimento ao passar o mouse, só onde há mouse. As fotos das galerias continuam paradas. */
+@media(hover:hover){
+  .porta img,.eu-capa,.cab a,.par a,.leg-f a,.seta-f i,.seta i,.qf .play,.cartaz .play,.selo,.carimbo.jw,.volta .mao,#fecha,#toca,#filme-som,.imdb,.fim-ficha .obra{transition:scale .16s ease-out}
+  .leg-f a,.fim-ficha .obra{display:inline-block}
+  .porta:hover img{scale:1.06}.eu-capa:hover{scale:1.035}.cab a:not([aria-current]):hover{scale:1.1}.par a:hover{scale:1.05}
+  .leg-f a:hover,.fim-ficha .obra:hover{scale:1.05}.seta-f:hover i,.seta:hover i{scale:1.14}.qf:hover .play,.cartaz:hover .play{scale:1.08}
+  .selo:hover,.carimbo.jw:hover{scale:1.05}.volta:hover .mao{scale:1.06}#fecha:hover,#toca:hover{scale:1.06}#filme-som:hover{scale:1.12}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id="ampliada" tabindex="-1" role="dialog" aria-modal="true" aria-label="Foto em tela cheia" hidden>
+  <div class="pelicula"></div>
+  <div id="batido" aria-hidden="true"></div>
+  <div class="trilho" id="trilho"></div>
+  <button id="ant" class="seta" aria-label="Foto anterior"><i></i></button>
+  <button id="prox" class="seta" aria-label="Próxima foto"><i></i></button>
+  <button id="fecha" aria-label="Voltar para a galeria"><i class="mao"></i></button>
+  <button id="toca" aria-label="Passar as fotos sozinhas" aria-pressed="false"><i class="mao" style="--v:url(img/lapis-play.webp)"></i></button>
+  <div id="conta" aria-live="polite"><span></span></div>
+</div>
+
+<script>
+{
+/* FOLHA DE CONTATO: onde fica o quadro de cada galeria (x, y, largura, altura, com a folha em 2000 de largura). D: tiras deitadas, no computador. V: tiras em pé, no celular. */
+const FOLHA_D={"rua":[213,128,261,261],"retratos":[490,127,261,261],"carandiru":[768,126,261,261],"rap":[1046,125,261,261],"chico":[1323,124,261,261],"africa":[1601,123,261,261],"saopaulo":[163,495,261,261],"lula":[440,501,261,261],"mundo":[718,508,261,261],"polosul":[1273,521,261,261]};
+const FOLHA_V={"rua":[172,341,634,634],"retratos":[168,1017,634,634],"carandiru":[165,1693,634,634],"rap":[162,2368,634,634],"chico":[158,3044,634,634],"africa":[155,3719,634,634],"saopaulo":[1076,428,634,634],"lula":[1098,1103,634,634],"mundo":[1121,1778,634,634],"polosul":[1165,3129,634,634]};
+/* POLAROIDS: nome (datilografado, com o número, na parte branca), posição da janela em % (x, y, largura, altura), galeria,
+   e o jeito da batida: [começo x %, centro y %, inclinação em graus, força da tinta]. Cada uma tem o seu. */
+const POLAROIDS=[
+  ['RUA',[5.4,6.1,88.6,74.6],'rua',[9,89.4,-1.1,.92]],
+  ['RETRATOS',[5.17,6.22,88.75,73.88],'retratos',[11.5,88.3,.7,.84]],
+  ['CARANDIRU',[4.88,6.22,90.24,73.88],'carandiru',[8,90,-.4,.95]],
+  ['RAP 90',[5.3,5.6,88.2,73.9],'rap',[12.5,88.8,1.3,.87]],
+  ['CHICO BUARQUE',[5.6,5.6,88.4,73.9],'chico',[7.5,88.2,-.8,.9]],
+  ['ÁFRICA',[4.4,6.1,89.7,74.4],'africa',[10,89.8,.5,.82]],
+  ['SÃO PAULO',[2.42,5.94,93.94,74.01],'saopaulo',[8.5,89,-.6,.9]],
+  ['LULA 2002',[2.43,5.94,94.22,74.01],'lula',[11,88.4,.9,.86]],
+  ['MUNDO',[3.05,5.94,93.9,73.27],'mundo',[9.5,89.2,-.7,.9]],
+  ['POLO SUL',[5.9,6.1,89.7,74.4],'polosul',[10.5,88.6,1,.86]]
+];
+/* A imagem segue a posição na lista: a 10ª usa img/polaroid-10.webp (a 6 espelhada e amarelada). Para a 11ª, faça uma polaroid-11. */
+/* GALERIAS: "gesto" é como o nome foi carimbado: [centro x %, centro y, inclinação]; cada galeria tem o seu, sempre à direita.
+   Cada foto é [número do arquivo, x %, y %, largura %, inclinação em graus, proporção, descrição]. */
+const GALERIAS={
+  rua:{nome:"Rua",carimbo:"img/carimbo-rua.webp",larg:14.82,alt:23.8164,gesto:[87.5, 10.2, -6.5],pacote:[25, 12],fotos:[
+    ["00", 0.07, 0.009, 31.2, 0.11, 0.6486, "Policiais a cavalo descem uma rua de favela"],
+    ["01", 34.39, 0.002, 31.2, 0.09, 1.5418, "Motoboys à frente do trânsito parado"],
+    ["02", 68.5, 0.012, 31.2, 0.33, 0.6486, "Homem pendurado do lado de fora do trem"],
+    ["03", 34.39, 0.979, 31.2, 0.21, 1.5418, "Homens dentro de uma cela"],
+    ["04", 34.62, 1.968, 31.2, -0.06, 0.6486, "Escada e cortina na fachada de uma casa"],
+    ["05", 69.03, 2.149, 31.2, 0.04, 1.5418, "Cano de arma apontado para a câmera, à noite"],
+    ["08", 0.26, 2.148, 31.2, -0.29, 1.5418, "Grupo de homens encostado em um muro"],
+    ["09", 68.96, 3.135, 31.2, 0.43, 0.6486, "Menino de camiseta vermelha"],
+    ["10", 0.1, 3.139, 31.2, -0.03, 0.6486, "Mão segura um saco plástico"],
+    ["11", 34.61, 4.115, 31.2, -0.16, 1.5418, "Antenas sobre os telhados ao anoitecer"],
+    ["12", 34.37, 5.114, 31.2, -0.29, 0.6486, "Pessoa caída na calçada do Hotel Jacuri"],
+    ["13", 68.54, 5.289, 31.2, 0.43, 0.6486, "Carro em chamas"],
+    ["14", 0.33, 5.302, 31.2, 0.29, 1.5418, "Sinalizador vermelho aceso na multidão"],
+    ["15", 0.06, 6.275, 31.2, -0.25, 0.6486, "Faróis na neblina"],
+    ["16", 34.62, 7.256, 31.2, -0.25, 1.5418, "Homens armados com lenços vermelhos no rosto"],
+    ["17", 68.68, 7.457, 31.2, -0.36, 1.5418, "Salto mortal contra o céu do fim da tarde"],
+    ["19", -0.08, 8.421, 65.6, -0.37, 1.5418, "Parede coberta de retratos ovais"],
+    ["21", 68.66, 8.421, 31.2, 0.34, 0.6486, "Água sai de um cano"],
+    ["22", 34.67, 10.349, 31.2, -0.37, 1.5418, "Duas pessoas de guarda-chuva sob um emaranhado de fios"],
+    ["101", -0.26, 10.357, 31.2, -0.28, 1.4547, "Bola oito sobre o pano verde da sinuca"],
+    ["102", 0.19, 11.395, 65.6, -0.14, 1.4547, "Torcedores em arquibancada verde e branca"],
+    ["104", 69.01, 10.595, 31.2, 0.12, 1.4547, "Mãos em volta de uma chama no escuro"],
+    ["106", 68.88, 11.621, 31.2, -0.05, 1.4547, "Homem acende um cigarro no escuro"],
+    ["109", -0.2, 13.407, 65.6, -0.29, 1.4501, "Ciclista e menino na beira da água"],
+    ["110", 69.14, 12.645, 31.2, -0.21, 1.4547, "Barracos e silo ao anoitecer"],
+    ["111", 69.0, 13.689, 31.2, 0.21, 1.4547, "Barracos com luzes acesas ao anoitecer"],
+    ["112", -0.04, 15.442, 65.6, -0.17, 1.4547, "Favela iluminada à noite, com prédios ao fundo"],
+    ["113", 68.89, 14.715, 31.2, -0.17, 1.4547, "Pessoas dançam no escuro"],
+    ["114", 69.0, 15.756, 31.2, -0.42, 1.4547, "Mulher de saia branca dança no escuro"],
+    ["115", -0.06, 17.472, 65.6, 0.03, 1.4547, "Braços e ombros iluminados no escuro"],
+    ["116", 69.12, 16.781, 31.2, 0.39, 1.4547, "Mulher de blusa branca dança à noite"],
+    ["117", 68.95, 17.838, 31.2, 0.32, 0.6874, "Mulher de saia curta sorri na penumbra"],
+    ["118", -0.28, 19.501, 31.2, 0.01, 1.4547, "Pessoa curvada, iluminada no escuro"],
+    ["119", 34.66, 19.492, 31.2, 0.38, 1.4547, "Jovens em volta de um narguilé sob luz azul"],
+    ["120", -0.05, 20.537, 65.6, 0.09, 1.4547, "Homem de perfil e um risco de luz"],
+    ["121", 69.14, 19.857, 31.2, 0.23, 1.4547, "Bandeira preta e amarela da Vila Fundão"],
+    ["122", 69.03, 20.914, 31.2, -0.04, 1.4547, "Festa de rua à noite vista do alto"],
+    ["123", 68.61, 21.943, 31.2, 0.27, 0.6874, "Multidão em festa de rua, com a cidade ao fundo"],
+    ["124", -0.18, 22.566, 65.6, -0.0, 1.4547, "Homem puxa carroça com sacos de lixo entre os carros"],
+    ["125", 68.52, 23.971, 31.2, 0.02, 1.4547, "Operários no meio da demolição de um prédio"],
+    ["126", -0.18, 24.588, 31.2, 0.04, 1.4547, "Torcedor sopra um sinalizador vermelho"],
+    ["127", 34.51, 24.584, 31.2, -0.33, 1.4532, "Palmeiras contra o céu roxo"],
+    ["128", 0.31, 25.63, 65.6, 0.32, 1.4501, "Policiais diante de uma porta iluminada, à noite"],
+    ["129", 68.74, 25.012, 31.2, -0.22, 1.461, "Avenidas da cidade à noite, vistas do alto"],
+    ["133", 68.97, 26.047, 31.2, 0.34, 0.6794, "Imagem de mulher e flores vermelhas no escuro"],
+    ["138", 0.34, 27.673, 65.6, 0.23, 1.4547, "Mãos preparam um cigarro"],
+    ["141", 68.65, 28.111, 31.2, 0.38, 1.4594, "Pessoa solta fumaça, com metade do rosto na sombra"],
+    ["144", 69.01, 29.141, 31.2, -0.32, 1.4547, "Família grafitada em um muro branco"],
+    ["148", 0.14, 29.684, 65.6, 0.3, 1.4409, "Homem na porta de um quarto amarelo alagado"],
+    ["149", 68.55, 30.17, 31.2, -0.4, 1.4501, "Torcida sob a luz de um sinalizador"],
+    ["150", 69.12, 31.221, 31.2, 0.35, 0.6347, "Homem ergue a camisa e mostra tatuagens"],
+    ["152", 0.25, 31.745, 65.6, -0.11, 1.4547, "Pessoas de mãos erguidas na multidão"],
+    ["153", 68.85, 33.405, 31.2, 0.45, 1.4486, "Homem sem camisa na rua, à noite"],
+    ["154", 34.23, 33.759, 31.2, 0.43, 1.4547, "Homem passa diante de grafite com armas e a palavra Justiça"],
+    ["156", 0.29, 33.771, 31.2, -0.3, 1.5558, "Casas no morro com postes acesos à noite"],
+    ["162", -0.33, 34.811, 65.6, 0.33, 1.3784, "Homens gritam na janela de um ônibus"],
+    ["163", 68.54, 34.46, 31.2, -0.19, 1.4501, "Seguranças e homens em confronto na rua"],
+    ["165", 68.6, 35.486, 31.2, 0.01, 1.4736, "Corpo coberto por um lençol diante de um bar"],
+    ["166", 68.92, 36.503, 31.2, -0.04, 0.6881, "Pessoa deitada na calçada, com policiais ao fundo"],
+    ["167", -0.35, 36.933, 65.6, 0.25, 1.4289, "Imagem de santa e vela em parede azul"],
+    ["172", 68.83, 38.558, 31.2, -0.07, 1.5044, "Marmita com arroz e salsichas"],
+    ["173", 0.15, 38.995, 31.2, 0.4, 1.4547, "Mulher atrás de grades, com piso alaranjado ao fundo"],
+    ["180", 34.24, 38.989, 31.2, -0.41, 1.4547, "Pessoa diante de um muro pichado e a cidade ao fundo"],
+    ["184", 68.65, 39.549, 31.2, 0.0, 1.5297, "Emaranhado de fios e postes"],
+    ["185", 0.1, 40.041, 65.6, -0.43, 1.4547, "Pés descalços e bola em campo de terra"],
+    ["191", 68.72, 40.553, 31.2, 0.28, 1.4547, "Casal se beija"],
+    ["192", 69.06, 41.572, 31.2, -0.22, 1.4547, "Homem no fim de um corredor de celas"],
+    ["193", 0.15, 42.068, 65.6, -0.2, 1.4547, "Panela sobre um fogareiro"],
+    ["194", 69.14, 42.622, 31.2, -0.19, 1.4547, "Fios emendados em uma parede"],
+    ["195", 69.08, 43.646, 31.2, 0.33, 1.4547, "Quadro de santa entre fotos"],
+    ["196", -0.2, 44.09, 31.2, -0.17, 1.4547, "Panela fechada com um peso na tampa"],
+    ["197", 34.15, 44.095, 31.2, -0.03, 1.4547, "Rádio antigo sobre uma mesa azul"],
+    ["198", -0.07, 45.124, 65.6, -0.4, 1.4547, "Roupas e bandeira na janela do pavilhão"],
+    ["204", 68.95, 44.689, 31.2, 0.21, 1.4409, "Camiseta com a frase \"100% favela\""],
+    ["206", 69.06, 45.739, 31.2, 0.23, 1.4625, "Campo de terra cercado de casas, visto do alto"],
+    ["209", -0.29, 47.156, 65.6, 0.02, 1.4547, "Sinalizador vermelho em festa de rua"],
+    ["211", 68.6, 46.749, 31.2, -0.37, 1.3059, "Vulto de pessoa dentro da água"],
+    ["212", 68.99, 47.901, 31.2, -0.26, 0.6874, "Silhueta com bola no ar e menino de calção vermelho"],
+    ["213", -0.29, 49.172, 65.6, -0.34, 1.4289, "Homem se curva diante de uma fogueira na rua"],
+    ["214", 68.72, 49.945, 31.2, -0.16, 1.4486, "Jovens gesticulam para a câmera"],
+    ["216", 68.97, 50.986, 31.2, 0.39, 0.6786, "Homem sorri, de camisa estampada"],
+    ["218", -0.17, 51.242, 65.6, -0.27, 1.4547, "Lajes e casas de tijolo"],
+    ["220", 69.07, 53.031, 31.2, -0.31, 1.4532, "Pessoa na cozinha, vista pela porta"],
+    ["221", -0.03, 53.271, 31.2, 0.18, 1.4547, "Rapaz de braços abertos atrás de grades"],
+    ["222", 34.71, 53.256, 31.2, 0.14, 1.4848, "Telhados de uma favela até o horizonte"],
+    ["223", 68.81, 54.063, 31.2, -0.37, 1.4501, "Conjunto de prédios sob luz alaranjada"],
+    ["224", 0.22, 54.309, 65.6, 0.42, 1.4289, "Homem entre objetos empilhados, visto do alto"],
+    ["227", 69.05, 55.106, 31.2, -0.11, 1.4532, "Sala vazia com luz amarela"],
+    ["228", 68.62, 56.159, 31.2, 0.06, 0.6874, "Encosta coberta de casas"],
+    ["229", 34.71, 56.37, 31.2, 0.15, 1.4547, "Pessoa coberta dorme no asfalto"],
+    ["230", 0.02, 56.361, 31.2, -0.45, 1.4563, "Multidão vista do alto sob luz vermelha"],
+    ["233", 0.12, 57.4, 65.6, 0.43, 1.4501, "Grupo de homens armados com lenços vermelhos"],
+    ["234", 69.13, 58.191, 31.2, 0.16, 1.4501, "Grupo com lenços vermelhos diante de um muro"],
+    ["235", 69.09, 59.216, 31.2, -0.41, 1.4501, "Pessoas de branco com velas"],
+    ["236", -0.27, 59.441, 65.6, 0.08, 1.4547, "Mulher caminha diante de um muro de retratos"],
+    ["237", 69.15, 60.26, 31.2, -0.23, 1.4547, "Funcionário limpa o brasão do Poder Judiciário"],
+    ["242", 68.89, 61.307, 31.2, -0.17, 1.4547, "Pessoa caminha diante de muro pichado, ao lado da linha do trem"],
+    ["243", 0.23, 61.467, 65.6, -0.23, 1.4547, "Público e palco sob luz vermelha"],
+    ["244", 68.85, 62.328, 31.2, 0.25, 1.4547, "Mulher sorri de olhos fechados"],
+    ["245", 68.66, 63.356, 31.2, -0.31, 1.4547, "Pessoas em uma calçada à noite"],
+    ["246", -0.23, 63.489, 31.2, 0.01, 1.4547, "Abordagem policial à noite"],
+    ["247", 34.61, 63.485, 31.2, -0.26, 1.4547, "Homem caído no chão, junto ao mato"],
+    ["248", -0.12, 64.532, 65.6, 0.04, 1.3715, "Pessoa deitada na calçada de um túnel"],
+    ["249", 68.51, 64.406, 31.2, -0.32, 1.4274, "Avenida alagada à noite"],
+    ["250", 68.77, 65.457, 31.2, 0.24, 1.8385, "Prédios da cidade à noite"],
+    ["251", 0.33, 66.657, 65.6, -0.37, 1.4688, "Boneca quebrada na lama"],
+    ["252", 69.11, 66.294, 31.2, 0.38, 0.6874, "Mão segura um revólver sobre a perna"],
+    ["253", 68.81, 68.352, 31.2, -0.15, 1.4547, "Mulher de turbante branco em cerimônia"],
+    ["254", -0.06, 68.685, 31.2, 0.15, 0.7247, "Braço com letras marcadas na pele"],
+    ["255", 34.33, 68.665, 31.2, 0.26, 1.4501, "Homens armados com lenços vermelhos no rosto"],
+    ["256", 68.46, 69.369, 31.2, 0.02, 1.6223, "Casa e palmeiras ao anoitecer"],
+    ["257", 34.2, 69.7, 31.2, 0.23, 1.6033, "Rosto de homem com um olho vermelho"],
+    ["258", 0.06, 70.652, 65.6, -0.25, 1.4578, "Homens jogam basquete em uma quadra"],
+    ["259", 68.52, 70.313, 31.2, -0.04, 1.3742, "Frangos assando em uma vitrine"],
+    ["260", 68.51, 71.415, 31.2, 0.25, 1.4547, "Homens de braços abertos sobre um muro"],
+    ["261", -0.08, 72.692, 65.6, -0.21, 1.4547, "Grupo de pessoas diante de um prédio, na penumbra"],
+    ["262", 68.95, 72.451, 31.2, 0.22, 1.4547, "Homem de quepe mostra um livro azul a outro"],
+    ["263", 68.68, 73.47, 31.2, -0.0, 0.6859, "Duas pessoas sentadas na rua, entre bicicletas"],
+    ["264", 34.23, 74.725, 31.2, 0.23, 0.6874, "Pessoa puxa uma carroça, vista de trás"],
+    ["265", -0.06, 74.709, 31.2, -0.23, 1.4547, "Pessoa com o rosto pintado de branco e coroa dourada"],
+    ["266", 68.86, 75.513, 31.2, 0.03, 1.5594, "Crianças olham pela janela de uma perua cheia de caixas"],
+    ["267", 0.24, 75.74, 31.2, 0.16, 1.4784, "Pessoa tatuada atrás de velas acesas"],
+    ["268", -0.03, 76.782, 65.6, 0.38, 1.4532, "Pessoa segura um plástico diante dos olhos"],
+    ["270", 68.98, 76.505, 31.2, 0.02, 1.4547, "Criança brinca entre caixas de papelão"],
+    ["271", 68.62, 77.539, 31.2, 0.42, 1.3784, "Homem ao telefone atrás de imagens de santos"],
+    ["272", 0.3, 78.804, 65.6, -0.39, 1.4848, "Carroceria cheia de carne e ossos"],
+    ["273", 68.83, 78.605, 31.2, 0.42, 1.4501, "Prédios e rua molhada à noite"],
+    ["277", 69.09, 79.656, 31.2, -0.26, 1.4657, "Segurança armado ao lado de um carro-forte"],
+    ["278", 69.04, 80.674, 31.2, -0.17, 0.6772, "Homem com papéis na mão e outro armado em um veículo"],
+    ["279", 0.28, 80.78, 65.6, 0.44, 1.48, "Notas de real espalhadas"],
+    ["281", 68.85, 82.745, 31.2, -0.07, 1.4547, "Barraca de barbeiro com espelhos"],
+    ["283", 34.42, 82.796, 31.2, 0.04, 0.6874, "Imagem com colares diante de um pano vermelho"],
+    ["284", 0.32, 82.787, 31.2, 0.12, 1.4547, "Mãos no guidão da moto em movimento"],
+    ["285", 68.55, 83.78, 31.2, -0.12, 0.6874, "Moto vermelha em rua vazia"],
+    ["286", 0.1, 83.826, 31.2, -0.13, 0.6874, "Moto vermelha entre os carros"],
+    ["287", 34.74, 84.815, 31.2, -0.1, 0.6874, "Saída de túnel vista da moto"],
+    ["288", 0.03, 85.866, 31.2, -0.17, 0.6874, "Trânsito à noite visto da moto"],
+    ["290", 68.76, 85.817, 31.2, -0.42, 0.6874, "Pessoa segura uma carta na penumbra"],
+    ["291", 34.43, 86.87, 31.2, 0.31, 1.4547, "Bar visto por fora, à noite"],
+    ["292", 68.7, 87.857, 31.2, -0.39, 0.6874, "Mulheres dançam sob luzes coloridas"],
+    ["293", -0.08, 87.908, 65.6, 0.09, 1.4547, "Rapazes em roda, sob luz amarela"],
+    ["294", 68.66, 89.906, 31.2, -0.01, 1.4547, "Rapazes dançam em uma sala escura"],
+    ["296", -0.27, 89.927, 31.2, -0.44, 1.4547, "Marcas de chuteira na terra"],
+    ["297", 34.33, 89.919, 31.2, -0.1, 0.6874, "Dois jogadores disputam a bola de cabeça"],
+    ["298", -0.33, 90.953, 31.2, -0.08, 1.4547, "Pés de jogador e bola na terra"],
+    ["299", 68.75, 90.942, 31.2, 0.24, 1.4547, "Jogador chuta diante do gol"],
+    ["300", 34.24, 91.972, 65.6, -0.37, 1.4547, "Jogador salta para chutar"],
+    ["301", -0.32, 92.003, 31.2, -0.34, 0.6874, "Jogadores no ar disputam a bola"],
+    ["302", -0.17, 94.025, 31.2, 0.07, 1.4547, "Pernas de jogadores e bola na poeira"],
+    ["303", 34.12, 93.994, 65.6, -0.03, 1.4547, "Jogador corre atrás da bola na terra"],
+    ["304", -0.18, 95.076, 31.2, 0.32, 1.4547, "Jogador prepara o chute na terra"],
+    ["305", 34.46, 96.04, 31.2, -0.15, 1.4547, "Pés e bola em campo de terra"],
+    ["307", 68.72, 96.042, 31.2, 0.11, 0.6896, "Marginal e viaduto com trânsito"],
+    ["308", 0.22, 96.099, 31.2, -0.39, 0.7152, "Homem de punho erguido grita"],
+    ["309", 34.65, 97.072, 31.2, -0.26, 1.4547, "Rosto iluminado por uma chama"],
+    ["310", 0.02, 98.087, 65.6, -0.24, 1.4547, "Homem de óculos acende um cigarro"],
+    ["311", 68.67, 98.07, 31.2, 0.39, 1.4547, "Torcida com sinalizadores laranja"],
+    ["312", 68.6, 99.09, 31.2, 0.09, 1.4532, "Avenida com carros vista do alto"]
+  ]},
+  carandiru:{nome:"Carandiru",carimbo:"img/carimbo-carandiru.webp",larg:28.72,alt:6.4149,gesto:[77.5, 8.6, -2.8],filme:["carandiru/filme.mp4", "carandiru/filme-capa.webp", "Filme com as fotos do Carandiru, 23 segundos", "carandiru/filme-m.mp4"],fotos:[
+    ["00", -0.19, -0.029, 31.2, 0.11, 1.6948, "Preso toca guitarra no pátio"],
+    ["01", 34.73, 0.034, 65.6, -0.42, 1.6948, "Fachada do pavilhão à noite"],
+    ["02", -0.17, 3.331, 31.2, 0.33, 1.6948, "Corredor de celas vazio"],
+    ["03", 34.53, 6.566, 31.2, -0.18, 1.6948, "Homem sentado na cela 509-E, vista da porta"],
+    ["04", 69.14, 6.489, 31.2, -0.1, 0.59, "Homem com camisa \"Morra de inveja, eu sou favela\" assiste ao jogo no pátio"],
+    ["05", 0.21, 6.725, 31.2, 0.19, 1.6948, "Dois homens em um banheiro"],
+    ["06", 34.34, 9.924, 31.2, 0.04, 1.6948, "Homem treina boxe na cela"],
+    ["07", 0.05, 10.149, 31.2, 0.34, 1.6948, "Jogo de futebol diante do pavilhão"],
+    ["08", -0.04, 13.493, 65.6, -0.08, 1.6948, "Duas pessoas encostadas na parede do corredor"],
+    ["09", 68.76, 15.245, 31.2, -0.25, 1.6948, "Homem deitado em uma rede na cela"],
+    ["10", 69.13, 18.612, 31.2, -0.31, 0.59, "Tatuagem de santa no peito"],
+    ["11", 0.07, 20.003, 31.2, 0.09, 0.59, "Homem tatuado de bandana, sem camisa"],
+    ["12", 34.09, 19.997, 31.2, -0.02, 1.6948, "Silhueta de gato entre os pavilhões"],
+    ["13", 34.5, 23.384, 31.2, -0.41, 1.6948, "Torcida comemora no pátio"],
+    ["14", 34.24, 27.419, 65.6, -0.03, 1.6948, "Silhueta de homem junto ao portão de grade"],
+    ["15", 0.1, 28.791, 31.2, -0.12, 1.6948, "Corredor do pavilhão"],
+    ["16", 0.02, 32.13, 31.2, 0.32, 1.6948, "Braço segura um espelho para fora da portinhola"],
+    ["18", 34.75, 33.948, 31.2, -0.03, 0.59, "Homem de braços cruzados, sem camisa"],
+    ["19", 68.52, 33.9, 31.2, 0.01, 0.59, "Silhueta de homem sentado na janela gradeada"],
+    ["20", 0.29, 35.446, 31.2, -0.12, 0.59, "Homem deitado de bruços sob uma lanterna"],
+    ["21", 34.71, 42.627, 65.6, -0.19, 1.6948, "Vultos diante de janelas com grade"],
+    ["22", 0.32, 44.212, 31.2, -0.43, 1.6948, "Silhueta junto à janela"],
+    ["23", 0.19, 47.617, 31.2, 0.2, 1.6948, "Homem dorme coberto por um lençol"],
+    ["24", 34.25, 49.21, 65.6, -0.13, 1.6948, "Pavilhões à noite com roupas nas janelas"],
+    ["25", -0.24, 50.922, 31.2, 0.05, 1.6948, "Conjunto de pavilhões sob céu amarelo"],
+    ["26", 0.13, 54.359, 31.2, 0.21, 1.6948, "Fileira de janelas acesas"],
+    ["27", 34.72, 55.682, 65.6, 0.2, 1.6948, "Homem de barba branca sentado, em conversa"],
+    ["28", 0.1, 57.674, 31.2, -0.25, 1.6948, "Corredor esverdeado com porta aberta"],
+    ["29", 0.06, 61.032, 31.2, -0.06, 1.6948, "Movimento no corredor de celas"],
+    ["30", 34.65, 62.218, 65.6, 0.22, 1.6948, "Mãos tatuadas de homens sentados no chão"],
+    ["31", 0.04, 64.478, 31.2, -0.13, 1.6948, "Futebol no pátio de terra ao entardecer"],
+    ["32", -0.21, 67.783, 31.2, 0.12, 1.6948, "Rodo no chão molhado"],
+    ["33", 34.06, 68.798, 65.6, 0.3, 1.6948, "Injeção no braço de um homem"],
+    ["34", -0.16, 71.203, 31.2, -0.13, 0.59, "Homem escreve à máquina"],
+    ["35", 34.31, 75.304, 31.2, -0.15, 0.59, "Homem escreve em uma mesa diante de um cobertor xadrez"],
+    ["36", 69.06, 75.367, 31.2, -0.29, 0.59, "Altar com imagens e enfeites"],
+    ["37", -0.33, 79.911, 31.2, 0.05, 1.6948, "Televisão antiga ligada"],
+    ["38", -0.16, 84.055, 65.6, -0.31, 1.6948, "Pássaros sobre a muralha e o guarda"],
+    ["39", 68.86, 84.027, 31.2, 0.01, 1.6948, "Disputa de bola diante do pavilhão"],
+    ["40", 68.78, 87.456, 31.2, -0.09, 0.59, "Antebraço com textos tatuados"],
+    ["42", 0.19, 90.601, 65.6, -0.29, 1.6948, "Homem deitado ao lado da geladeira"],
+    ["43", 68.72, 96.175, 31.2, 0.44, 1.6948, "Cela cheia, com roupas penduradas"],
+    ["45", 34.56, 97.124, 31.2, 0.18, 1.6948, "Homens no pátio diante do pavilhão"],
+    ["46", -0.16, 97.14, 31.2, -0.11, 1.6948, "Pássaros em voo diante dos prédios"]
+  ]},
+  rap:{nome:"Rap 90",carimbo:"img/carimbo-rap.webp",larg:19.97,alt:11.4485,gesto:[80, 14.2, 8.5],fotos:[
+    ["00", -0.12, 0.011, 31.2, 0.17, 1.5418, "Público de braços erguidos sob luz amarela"],
+    ["01", 34.38, 0.021, 65.6, -0.21, 1.5418, "Homem de boné sob luz azul"],
+    ["02", -0.19, 2.072, 31.2, 0.37, 1.5418, "Sinalizador vermelho na multidão"],
+    ["03", 68.83, 3.97, 31.2, -0.37, 1.5418, "Homem de boné vermelho em uma sala"],
+    ["04", 34.23, 3.991, 31.2, 0.34, 0.6486, "Homem de braços cruzados, sem camisa"],
+    ["05", 0.03, 4.069, 31.2, -0.22, 0.6486, "Silhueta de homem sentado na janela gradeada"],
+    ["06", 69.04, 6.031, 31.2, 0.1, 1.5418, "Homem de óculos atrás de grade amarela"],
+    ["07", 68.87, 8.105, 31.2, 0.27, 1.5418, "Homem aponta para a câmera no meio do público"],
+    ["08", 0.22, 8.556, 65.6, 0.41, 1.5418, "Muro azul diante do pavilhão"],
+    ["09", 68.63, 10.12, 31.2, -0.1, 1.5418, "Três homens à noite"],
+    ["10", 69.03, 12.175, 31.2, -0.19, 0.6486, "Homem sem camisa com arma na cintura"],
+    ["11", -0.29, 12.554, 31.2, 0.38, 0.6874, "Homem de avental de couro em oficina"],
+    ["12", 34.25, 12.554, 31.2, 0.2, 1.4501, "Homens em estúdio de rádio"],
+    ["13", 34.07, 14.743, 31.2, -0.17, 1.5418, "Gravação de cena à noite"],
+    ["14", 34.62, 16.774, 65.6, 0.19, 1.5418, "Homem de regata vermelha com o braço erguido"],
+    ["15", 0.35, 16.829, 31.2, -0.32, 1.5418, "Quatro homens agachados na beira do palco"],
+    ["16", 0.32, 18.881, 31.2, -0.27, 1.5418, "Quatro mulheres sentadas no sofá"],
+    ["17", -0.28, 20.918, 31.2, -0.44, 0.6486, "Retrato desfocado de mulher"],
+    ["18", 34.6, 20.78, 65.6, -0.21, 1.4641, "Grupo segura bandeira na sala de aula"],
+    ["20", 34.19, 24.941, 31.2, -0.39, 0.6874, "Retrato de mulher de gorro"],
+    ["21", 68.78, 24.959, 31.2, -0.02, 1.4501, "Trabalhadores em uma oficina"],
+    ["22", 0.13, 25.368, 31.2, -0.13, 0.6486, "Menino com asas de anjo na viela"],
+    ["23", 68.94, 27.123, 31.2, 0.29, 1.5418, "Traseira de carro com placa \"Vida Loka\""],
+    ["24", 34.16, 29.227, 65.6, -0.4, 1.5418, "DJ sob luzes verdes"],
+    ["25", 0.05, 29.852, 31.2, 0.21, 1.5418, "Silhuetas de dois cantores com microfone"],
+    ["26", -0.17, 31.913, 31.2, 0.07, 1.5418, "Cantor de boné branco no palco"],
+    ["27", 34.25, 33.202, 65.6, -0.13, 1.5418, "Homem de camiseta branca e corrente"],
+    ["28", 0.04, 33.959, 31.2, 0.26, 1.5418, "Silhueta de cabelo black power contra a luz"],
+    ["29", -0.14, 36.032, 31.2, -0.27, 0.6486, "Homem de boina com o punho erguido ao lado de uma mulher"],
+    ["30", 34.19, 37.178, 31.2, -0.31, 0.6486, "Homem agachado com uma garrafa à frente"],
+    ["31", 68.62, 37.189, 31.2, -0.14, 1.5418, "Artista joga água no público"],
+    ["32", 68.59, 39.239, 31.2, -0.07, 1.5418, "Cantor salta sobre o público"],
+    ["33", 34.44, 41.699, 65.6, 0.44, 1.5418, "Cantor cai sobre o público"],
+    ["34", -0.28, 40.486, 31.2, 0.41, 1.5418, "Público carrega o cantor"],
+    ["35", -0.07, 42.542, 31.2, -0.37, 1.5418, "Dois homens com correntes, à noite"],
+    ["36", 34.55, 45.701, 65.6, -0.24, 1.5418, "Homem de capuz branco ri"],
+    ["37", -0.05, 44.605, 31.2, -0.13, 1.5418, "Público de braços erguidos sob luz vermelha"],
+    ["38", -0.31, 46.627, 31.2, -0.05, 1.5418, "Vulto na névoa azul"],
+    ["39", 34.21, 49.686, 65.6, -0.37, 1.5418, "Homem sentado sob luz vermelha"],
+    ["40", -0.12, 48.66, 31.2, 0.21, 1.5418, "Homem e menino sob luz vermelha"],
+    ["41", 0.29, 50.708, 31.2, 0.4, 1.5418, "DJ sob facho de luz azul"],
+    ["42", 34.46, 53.666, 65.6, 0.02, 1.5418, "Mão erguida diante do letreiro \"Vida Loka\""],
+    ["43", -0.29, 52.804, 31.2, -0.27, 1.5418, "Retrato de homem de olhos baixos"],
+    ["44", -0.27, 54.802, 31.2, 0.41, 1.5418, "DJ nos toca-discos durante a festa"],
+    ["45", -0.06, 56.866, 31.2, 0.28, 0.6486, "Homem de capuz sorri na rua"],
+    ["46", 34.45, 57.658, 65.6, 0.27, 1.5418, "Homem de boné ri"],
+    ["47", 0.15, 61.342, 31.2, 0.1, 1.5418, "Homem sem camisa entre barracos"],
+    ["48", 68.54, 61.648, 31.2, -0.18, 1.5418, "Perfil de homem de boné"],
+    ["49", 34.33, 61.672, 31.2, 0.06, 1.5418, "Roda no meio do público"],
+    ["50", -0.18, 63.389, 31.2, 0.31, 0.6874, "Homem de boina com um isqueiro aceso e uma garrafa"],
+    ["51", 69.13, 63.706, 31.2, -0.4, 1.4547, "Homem de boné abraça uma mulher diante de parede amarela"],
+    ["52", 34.71, 63.723, 31.2, -0.01, 0.4817, "Metade do rosto de um homem"],
+    ["53", 68.47, 65.846, 31.2, -0.29, 1.4688, "Dois cantores abraçados no palco"],
+    ["54", 0.14, 67.626, 31.2, 0.39, 1.417, "Cantor sem camisa com microfone"],
+    ["55", 68.94, 68.016, 31.2, -0.26, 1.3034, "Homem agarrado a uma grade de arame"],
+    ["56", -0.31, 69.825, 65.6, -0.27, 1.4688, "Cantor de chapéu preto, de perfil"],
+    ["57", 68.93, 70.381, 31.2, -0.01, 1.4516, "Cantor de boné e regata vermelha aponta para a câmera"],
+    ["58", 68.92, 72.536, 31.2, 0.18, 0.6874, "Mulher de vestido vermelho ri, em estúdio"],
+    ["60", 0.01, 74.022, 31.2, 0.22, 0.6801, "Cantor de boné verde canta de perto"],
+    ["61", 34.3, 74.026, 31.2, -0.36, 1.4501, "Perfil de criança na penumbra"],
+    ["62", 34.18, 76.169, 31.2, -0.43, 0.6896, "Homem de tranças e corrente"],
+    ["63", 68.82, 76.749, 31.2, -0.4, 1.4578, "Cantor de boné branco sozinho no palco"],
+    ["64", -0.35, 78.32, 31.2, -0.06, 1.4752, "Grupo no palco com luz azul e laranja"],
+    ["65", 0.03, 80.427, 65.6, -0.17, 1.4768, "Três homens dentro de um carro antigo"],
+    ["66", 68.47, 78.911, 31.2, -0.28, 1.447, "Cantor de jaqueta jeans com microfone"],
+    ["67", 68.53, 81.105, 31.2, -0.06, 1.4832, "Dois homens de cabeça erguida sob luz vermelha"],
+    ["68", -0.11, 84.576, 65.6, 0.08, 1.4752, "Cantor deitado no chão do palco"],
+    ["69", 69.07, 83.205, 31.2, -0.29, 0.7013, "Cantor em pé na penumbra, junto a uma grade"],
+    ["70", 69.03, 87.375, 31.2, -0.08, 1.4736, "Cantor de braço erguido no meio do público"],
+    ["71", -0.06, 88.747, 31.2, -0.43, 0.6808, "Cantor de jaqueta vermelha com a mão no peito"],
+    ["72", 34.64, 88.777, 31.2, 0.01, 1.4364, "Silhueta de homem aponta diante de fundo verde"],
+    ["74", 68.56, 89.505, 31.2, -0.36, 1.4547, "Homem de chapéu branco chega entre fãs e câmera"],
+    ["76", 34.3, 90.964, 31.2, 0.33, 1.4688, "Cantor de boné e jaqueta vermelha gesticula"],
+    ["80", 0.05, 93.054, 65.6, -0.2, 2.3471, "Palco visto de longe, com cenário de favela"],
+    ["81", 68.59, 91.647, 31.2, -0.19, 1.4334, "Cantor aponta diante de cenário verde"],
+    ["82", 69.14, 93.835, 31.2, 0.34, 1.4594, "Cantor de black power e óculos sob luz vermelha"],
+    ["83", -0.17, 95.793, 65.6, -0.03, 1.461, "Homem de boné claro com rastro de luz rosa"],
+    ["85", 68.7, 95.988, 31.2, 0.02, 1.4547, "Homem sentado no centro de um estúdio de televisão"],
+    ["86", 69.02, 98.138, 31.2, -0.29, 1.4547, "Homens em rua à noite, com a imagem tremida"]
+  ]},
+  retratos:{nome:"Retratos",carimbo:"img/carimbo-retratos.webp",larg:26.82,alt:8.9834,gesto:[72.5, 13.6, 2.2],fotos:[
+    ["01", -0.31, -0.005, 31.2, -0.33, 1.4547, "Homem grisalho sorri, de camiseta azul"],
+    ["02", 34.11, 0.031, 65.6, -0.07, 1.4547, "Mulher de cabelo vermelho ri dentro de um carro"],
+    ["03", -0.13, 2.726, 31.2, 0.4, 1.4547, "Homem de black power e óculos escuros"],
+    ["04", 68.59, 5.36, 31.2, 0.09, 1.3059, "Homem de barba e mulher vistos pelo vidro de um carro"],
+    ["05", 0.33, 5.512, 65.6, 0.01, 1.4547, "Monge de manto vermelho olha a cidade e o rio"],
+    ["06", 68.8, 8.373, 31.2, -0.42, 0.6874, "Homem de casaco preto em fundo escuro"],
+    ["07", 34.66, 10.873, 31.2, -0.15, 0.6925, "Noiva reclinada no banco de um carro"],
+    ["08", 0.27, 10.835, 31.2, -0.04, 0.6896, "Mulher de cabelo cacheado cobre os seios com as mãos"],
+    ["09", 68.58, 13.773, 31.2, -0.1, 0.6874, "Silhueta de homem de perfil"],
+    ["10", -0.23, 16.242, 65.6, -0.41, 1.4547, "Homem em pé atrás de uma mesa de gabinete"],
+    ["11", 68.55, 19.188, 31.2, 0.18, 1.4547, "Perfil de homem de óculos contra fundo preto"],
+    ["12", 34.35, 21.665, 31.2, -0.28, 1.3059, "Homem sob chuva de papel picado"],
+    ["13", 0.01, 21.622, 31.2, -0.18, 0.6837, "Religioso de batina preta e faixa vermelha"],
+    ["14", 68.5, 21.961, 31.2, 0.37, 0.6874, "Homem de olhos claros com o rosto coberto e gorro amarelo"],
+    ["15", 34.22, 24.644, 31.2, -0.04, 0.6874, "Mulher sentada em um banco, em estúdio"],
+    ["16", 0.33, 27.044, 31.2, -0.08, 0.672, "Homem de braços cruzados, sem camisa"],
+    ["17", 69.09, 27.354, 31.2, 0.25, 0.6896, "Homem de capuz sorri na rua"],
+    ["18", 34.46, 30.042, 31.2, 0.06, 0.6881, "Mulher de vestido longo, em estúdio"],
+    ["19", 0.1, 32.569, 31.2, 0.43, 0.6874, "Homem de chapéu, desfocado"],
+    ["20", 68.97, 32.763, 31.2, 0.42, 0.6874, "Mulher de colares sorri"],
+    ["21", 34.42, 35.48, 31.2, 0.42, 0.6991, "Homem de terno com a mão na testa"],
+    ["22", 68.92, 38.195, 31.2, -0.28, 1.4547, "Homem sentado diante de uma estante de livros"],
+    ["23", -0.34, 37.977, 31.2, 0.43, 0.6874, "Homem de boina com o punho erguido ao lado de uma mulher"],
+    ["24", 34.11, 40.894, 65.6, -0.35, 1.4547, "Mulher de óculos sob luz roxa"],
+    ["25", -0.07, 43.421, 31.2, 0.17, 0.6874, "Mulher de cabelo preso sorri"],
+    ["26", 34.55, 46.3, 31.2, -0.18, 0.6874, "Mulher de boné com as mãos na cintura"],
+    ["27", 68.55, 46.276, 31.2, -0.16, 0.6874, "Mulher de cabelo curto claro, de olhos fechados"],
+    ["28", -0.15, 48.794, 31.2, 0.36, 0.6874, "Homem de boné vermelho e óculos"],
+    ["29", 34.16, 51.66, 65.6, 0.4, 1.4547, "Pessoa de gorro à luz de velas"],
+    ["30", 0.03, 54.2, 31.2, 0.31, 1.4547, "Homem de barba e chapéu na penumbra"],
+    ["31", 34.68, 57.059, 31.2, 0.31, 1.4547, "Três pessoas diante de uma bandeira do Brasil"],
+    ["32", 0.32, 56.937, 31.2, -0.25, 0.6874, "Homem de rosto coberto diante de parede pichada"],
+    ["33", 68.9, 57.07, 31.2, -0.02, 0.6874, "Rosto de homem desfocado"],
+    ["34", 34.54, 59.789, 31.2, 0.23, 0.6896, "Mulher de vestido dourado ri"],
+    ["35", -0.03, 62.387, 31.2, 0.09, 0.6874, "Homem de boné e óculos escuros ri"],
+    ["36", 68.78, 62.458, 31.2, 0.18, 0.6874, "Homem sem camisa, com o rosto suado"],
+    ["37", 34.74, 65.223, 31.2, -0.44, 0.6896, "Homem ao pé de uma grande árvore"],
+    ["38", 68.73, 67.878, 31.2, -0.27, 1.4501, "Mulher de cabelo loiro longo, em estúdio"],
+    ["39", -0.11, 67.757, 31.2, 0.33, 0.6874, "Jogador de futebol de perfil"],
+    ["40", 34.57, 70.603, 65.6, -0.02, 1.4547, "Mulher sentada diante de muro pichado"],
+    ["41", -0.1, 73.163, 31.2, -0.17, 0.6874, "Homem sem camisa em fundo escuro"],
+    ["42", 34.62, 75.996, 31.2, 0.1, 0.6874, "Homem de chapéu e óculos olha para baixo"],
+    ["43", 69.1, 75.982, 31.2, -0.15, 0.6881, "Pessoa de óculos escuros e macacão estampado"],
+    ["44", -0.23, 78.577, 31.2, 0.43, 0.6874, "Rosto cortado por uma linha de luz sob luz vermelha"],
+    ["45", 34.19, 81.402, 65.6, -0.22, 1.4547, "Homem de casaco escuro olha para o lado"],
+    ["46", -0.19, 83.999, 31.2, 0.39, 1.4547, "Homem de perfil diante de parede laranja"],
+    ["47", 68.95, 86.813, 31.2, 0.13, 0.6874, "Pessoa de saia rosa em uma poltrona vermelha"],
+    ["48", 0.07, 86.774, 31.2, 0.08, 0.6874, "Mulher com a cabeça coberta por um tecido estampado"],
+    ["49", 34.13, 86.8, 31.2, 0.35, 1.4547, "Rosto de mulher de cabelo cacheado"],
+    ["50", 34.54, 89.515, 31.2, 0.12, 0.6874, "Rapaz de boné virado"],
+    ["51", 0.1, 92.188, 31.2, 0.32, 1.4547, "Homem carrega uma mulher no colo em uma boate"],
+    ["52", 68.81, 92.174, 31.2, 0.19, 1.4547, "Homem de óculos sorri, inclinado"],
+    ["53", 0.3, 94.978, 65.6, -0.1, 1.4547, "Pessoa de chapéu branco e camiseta preta"],
+    ["54", 69.04, 94.978, 31.2, 0.05, 0.6874, "Homem careca ajusta a gravata"]
+  ]},
+  chico:{nome:"Chico Buarque",carimbo:"img/carimbo-chico.webp",larg:36.83,alt:3.8517,gesto:[75.5, 11.2, 4.6],fotos:[
+    ["00", 0.02, 0.064, 31.2, 0.43, 1.4501, "Chico Buarque abre a camisa em um estádio vazio"],
+    ["01", 34.64, -0.076, 31.2, 0.37, 1.4501, "Chico Buarque lê em um quarto cercado de livros"],
+    ["02", 68.54, 0.029, 31.2, 0.27, 1.4501, "Chico Buarque por trás da vitrine de uma livraria"],
+    ["03", 0.33, 6.347, 65.6, 0.37, 1.4547, "Chico Buarque em pista de aeroporto à noite, diante de um avião"],
+    ["04", 69.13, 6.363, 31.2, -0.42, 1.4547, "Chico Buarque lê junto à janela do avião"],
+    ["05", 68.58, 12.771, 31.2, -0.04, 1.4547, "Chico Buarque sentado entre poltronas de avião vazias"],
+    ["06", 0.24, 18.945, 65.6, -0.09, 1.4501, "Chico Buarque diante de uma fonte com estátuas à noite"],
+    ["07", 68.49, 19.143, 31.2, -0.31, 1.4501, "Chico Buarque ao lado de um muro com desenhos"],
+    ["08", 68.52, 25.616, 31.2, 0.04, 1.4501, "Chico Buarque diante de uma banca de gravuras na rua"],
+    ["09", -0.33, 31.553, 65.6, 0.1, 1.4547, "Chico Buarque de casaco marrom sorri em um parque"],
+    ["10", 69.07, 32.033, 31.2, 0.3, 0.6896, "Chico Buarque à mesa, com pratos de comida"],
+    ["11", 34.56, 44.104, 31.2, 0.02, 1.4501, "Chico Buarque ri, de suéter claro"],
+    ["12", -0.1, 44.106, 31.2, -0.29, 1.4547, "Chico Buarque caminha por uma galeria de pedra inclinada"],
+    ["13", 68.82, 44.624, 31.2, -0.19, 1.4501, "Chico Buarque usa fones em uma cabine de trem"],
+    ["14", -0.01, 50.431, 65.6, 0.2, 1.4547, "Chico Buarque caminha atrás de uma fonte"],
+    ["15", 68.49, 51.092, 31.2, 0.21, 1.4501, "Chico Buarque olha para a câmera de baixo, só metade do rosto"],
+    ["16", 68.73, 57.521, 31.2, -0.02, 1.4501, "Chico Buarque diante de uma fachada monumental branca"],
+    ["17", -0.07, 63.023, 65.6, -0.05, 1.4501, "Chico Buarque diante de um bar em uma rua de Roma"],
+    ["18", 68.46, 63.809, 31.2, -0.39, 1.4501, "Chico Buarque em uma rua estreita de paredes laranja"],
+    ["19", 68.68, 70.352, 31.2, -0.41, 0.6889, "Chico Buarque de chapéu claro e casaco cinza"],
+    ["23", 0.1, 75.556, 31.2, -0.24, 0.6874, "Chico Buarque com capuz, gorro amarelo e o rosto coberto"],
+    ["20", 34.05, 75.545, 31.2, 0.07, 1.4547, "Chico Buarque de casaco e cachecol em uma praça"],
+    ["21", 34.64, 82.852, 65.6, -0.35, 1.4501, "Chico Buarque sorri em um jardim"],
+    ["22", -0.3, 88.201, 31.2, -0.12, 0.6874, "Chico Buarque sorri com um chapéu na mão"]
+  ]},
+  africa:{nome:"\u00c1frica",carimbo:"img/carimbo-africa.webp",larg:20.47,alt:24.5206,gesto:[84.5, 15.0, -9.5],pacote:[25, 12],capitulos:[[0, "Soweto", "África do Sul", "img/carimbo-soweto.webp", 40, 0.347, 24.76, -3.1, "Joanesburgo, África do Sul, 2002"], [18, "Maputo", "Moçambique", "img/carimbo-maputo.webp", 70, 14.286, 24.14, 4.1, "Moçambique, 2008"], [38, "Lagos", "Nigéria", "img/carimbo-lagos.webp", 50, 29.173, 20.15, 2.6, "Nigéria, 2008"], [72, "Luanda", "Angola", "img/carimbo-luanda.webp", 80, 51.002, 23.07, -5.2, "Angola, 2009"], [110, "Nollywood", "Nigéria", "img/carimbo-nollywood.webp", 60, 75.835, 32.86, -2.2, "Nigéria, 2008"]],fotos:[
+    ["64", 0.18, 0.808, 31.2, -0.14, 1.4547, "Placa do apartheid \"Blacks, coloureds & asians\" em uma parede e pessoa com criança no colo ao fundo"],
+    ["65", 34.15, 0.824, 31.2, 0.01, 0.6874, "Pessoa de boné claro e camisa listrada olha para a câmera"],
+    ["66", 69.04, 0.818, 31.2, 0.26, 1.4547, "Menino diante de um cobertor florido vermelho"],
+    ["67", 68.78, 1.814, 31.2, -0.24, 1.4547, "Duas crianças abraçadas diante de uma parede de zinco verde"],
+    ["68", -0.02, 1.821, 31.2, -0.4, 0.6874, "Menino ergue uma arma de brinquedo em uma rua de barracos"],
+    ["69", 34.07, 2.831, 65.6, 0.33, 1.4547, "Quatro meninos vistos pela porta aberta de um carro"],
+    ["70", 0.22, 3.801, 31.2, -0.18, 0.6874, "Homem de jaqueta azul raspa a cabeça de outro"],
+    ["71", 68.83, 4.805, 31.2, 0.03, 0.6874, "Mulher leva um galão amarelo na cabeça e um bebê nas costas"],
+    ["72", 34.33, 4.802, 31.2, -0.27, 0.6874, "Mulher de vestido florido sentada atrás de uma tela de arame"],
+    ["73", -0.06, 5.777, 31.2, 0.22, 1.4547, "Rua de terra entre barracos e pessoa com guarda-chuva azul"],
+    ["74", 34.54, 6.788, 65.6, -0.28, 1.4547, "Menino de braços cruzados entre casas de zinco"],
+    ["75", -0.25, 6.795, 31.2, -0.21, 1.4547, "Menino encostado em uma porta com o número C224"],
+    ["76", -0.23, 7.787, 31.2, -0.42, 0.6874, "Três crianças abraçadas"],
+    ["77", 34.69, 8.748, 65.6, 0.15, 1.4547, "Homem e menino sentados ao lado de um carro com pintura geométrica"],
+    ["78", -0.25, 9.779, 31.2, -0.19, 1.4547, "Grupo de crianças ri e aponta para a câmera"],
+    ["79", 68.48, 10.724, 31.2, 0.04, 1.4547, "Menino de gola alta preta sorri"],
+    ["80", -0.06, 10.78, 65.6, -0.22, 1.4547, "Menino de capuz preto encostado em uma parede de tábuas"],
+    ["81", 68.7, 11.716, 31.2, -0.39, 0.6874, "Menino de camisa listrada com as mãos na cintura"],
+    ["42", -0.02, 14.744, 31.2, -0.42, 0.6874, "Pessoa coberta de areia esconde o rosto"],
+    ["43", 34.33, 14.767, 65.6, 0.34, 1.4547, "Menino segura um peixe sobre a boca"],
+    ["44", 34.26, 16.735, 31.2, -0.2, 0.6874, "Menino mostra um cartão da Frelimo"],
+    ["45", -0.22, 16.729, 31.2, -0.11, 1.4547, "Cortejo de casamento na praia"],
+    ["46", 68.73, 16.731, 31.2, 0.22, 0.6874, "Menina de vestido branco em festa na praia"],
+    ["47", -0.24, 17.748, 31.2, -0.45, 1.4547, "Cinco moças abraçadas na praia"],
+    ["48", -0.33, 18.736, 31.2, 0.09, 1.4547, "Convidados caminham sobre um quebra-mar"],
+    ["49", 34.24, 18.701, 65.6, 0.12, 1.4547, "Noivos se beijam em um quebra-mar"],
+    ["50", 0.25, 19.759, 31.2, 0.23, 1.4547, "Mulheres cantam e batem palmas"],
+    ["51", 68.85, 20.675, 31.2, -0.23, 0.6874, "Mulher de azul ri"],
+    ["52", 34.68, 20.667, 31.2, -0.34, 0.6874, "Homem de terno e gravata vermelha na praia"],
+    ["53", 0.18, 20.751, 31.2, 0.33, 0.6874, "Mulher idosa de capa azul e homem com tambor"],
+    ["54", 34.16, 22.661, 31.2, 0.4, 0.6874, "Pessoa sentada sob uma árvore alta"],
+    ["55", 69.12, 22.669, 31.2, 0.19, 0.6874, "Mulher com criança no colo entre as ondas"],
+    ["56", -0.32, 22.737, 31.2, 0.27, 0.6874, "Mulher de lenço florido e manta xadrez, de perfil"],
+    ["57", 34.13, 24.63, 65.6, -0.38, 1.4547, "Grupo em cerimônia à beira do mar"],
+    ["58", -0.15, 24.729, 31.2, 0.45, 0.6874, "Mulher de turbante verde enrolada em um pano"],
+    ["59", 68.62, 26.61, 31.2, -0.02, 1.4547, "Três pessoas em cerimônia na praia"],
+    ["60", 34.57, 26.615, 31.2, -0.31, 0.6874, "Duas meninas enroladas em um pano listrado"],
+    ["61", -0.35, 26.706, 31.2, 0.3, 1.4547, "Lampião aceso entre mercadorias"],
+    ["00", -0.02, 29.65, 31.2, -0.3, 1.4547, "Rebanho de cabras e homem com guarda-chuva sob um viaduto"],
+    ["01", 34.16, 29.64, 65.6, 0.09, 1.4547, "Fachada de prédio coberta por panos"],
+    ["02", 0.15, 30.648, 31.2, 0.21, 1.4547, "Três homens em uma moto"],
+    ["03", 68.82, 31.619, 31.2, 0.17, 1.4547, "Moto parada em rua à noite"],
+    ["04", 34.07, 31.607, 31.2, -0.02, 0.6874, "Pessoas com guarda-chuvas caminham na chuva"],
+    ["05", -0.31, 31.657, 31.2, 0.28, 1.4547, "Rua de comércio entre prédios"],
+    ["06", -0.02, 32.646, 31.2, -0.16, 1.4547, "Táxi amarelo na chuva"],
+    ["07", 68.65, 32.62, 31.2, -0.24, 1.4547, "Mulher na janela de um ônibus amarelo"],
+    ["08", 34.44, 33.626, 65.6, 0.29, 1.4547, "Avenida congestionada vista do alto"],
+    ["09", -0.11, 33.666, 31.2, 0.3, 1.4547, "Barracos ao longo de uma linha de trem"],
+    ["10", 0.16, 34.667, 31.2, -0.03, 1.4547, "Mulher à luz de lampião"],
+    ["11", 34.2, 35.583, 65.6, -0.11, 1.4547, "Rua cheia à noite com faróis"],
+    ["12", -0.34, 35.683, 31.2, 0.33, 1.4547, "Pessoas e bicicleta em rua à noite"],
+    ["13", -0.2, 36.689, 31.2, 0.44, 1.4547, "Mulher de costas com celular na mão"],
+    ["14", 34.25, 37.561, 65.6, -0.08, 1.4547, "Dois homens em uma moto com guarda-chuva"],
+    ["15", -0.13, 37.677, 31.2, 0.03, 0.6874, "Homem com camiseta \"Brasil 10\""],
+    ["16", 34.6, 39.519, 31.2, 0.39, 0.6874, "Homem sem camisa e calça estampada"],
+    ["17", 68.87, 39.521, 31.2, -0.18, 0.6874, "Homens refletidos em um vidro"],
+    ["18", 0.2, 39.668, 31.2, 0.05, 0.6874, "Homem de macacão azul diante de carros"],
+    ["19", 34.26, 41.514, 31.2, 0.18, 0.6874, "Menino com camiseta de Burkina Faso"],
+    ["20", 69.11, 41.501, 31.2, -0.41, 1.4547, "Meninos correm em jogo de bola na rua"],
+    ["21", -0.02, 41.642, 31.2, -0.27, 1.4547, "Duas mulheres diante de uma casa amarela"],
+    ["22", 68.96, 42.524, 31.2, -0.11, 0.6874, "Meninos jogam bola na rua molhada"],
+    ["23", -0.27, 42.659, 31.2, 0.01, 1.4547, "Homem de túnica passa pelo jogo de bola"],
+    ["24", 34.65, 43.505, 31.2, -0.04, 1.4547, "Placa \"Oseme Photo\" com retratos"],
+    ["25", 0.1, 43.667, 31.2, 0.07, 1.4547, "Grupo de homens diante de um carro"],
+    ["26", 34.73, 44.489, 31.2, 0.17, 0.6874, "Rapaz ergue a aba do chapéu"],
+    ["27", 68.96, 44.492, 31.2, 0.41, 0.6874, "Homem joga água no rosto"],
+    ["28", -0.25, 44.66, 31.2, -0.07, 1.4547, "Menino de colete em uma varanda azul"],
+    ["29", 34.49, 46.469, 65.6, 0.21, 1.4547, "Homem fuma em um bar"],
+    ["30", 0.17, 45.674, 31.2, -0.31, 0.6874, "Homem de boina e camisa amarela"],
+    ["31", 0.21, 47.651, 31.2, -0.1, 1.4547, "Homem carrega bacia com carnes na cabeça"],
+    ["32", 34.55, 48.454, 65.6, 0.09, 1.4547, "Parede com aviso \"Don't urinate here\""],
+    ["33", 0.02, 48.663, 31.2, 0.22, 1.4547, "Ônibus amarelo com a frase \"No story, no history\""],
+    ["34", -0.15, 51.472, 31.2, -0.06, 1.4547, "Janelas acesas de um prédio à noite"],
+    ["101", 34.54, 51.474, 65.6, 0.04, 1.4547, "Silhueta de homem remando em uma canoa na baía, com prédios ao fundo"],
+    ["102", 0.35, 52.477, 31.2, 0.13, 1.4547, "Pessoas na areia ao pé de um morro verde com uma muralha no alto"],
+    ["103", 0.05, 53.475, 31.2, -0.18, 1.4547, "Prédios refletidos na água da baía"],
+    ["104", 34.45, 53.443, 65.6, 0.19, 1.4547, "Homem de costas rema agachado sobre uma prancha"],
+    ["41", -0.03, 54.499, 31.2, -0.23, 0.6874, "Prédio alto no centro da cidade"],
+    ["105", 68.85, 55.403, 31.2, -0.05, 1.4547, "Bandeira em um mastro sobre os telhados de um mercado"],
+    ["106", 34.62, 55.422, 31.2, 0.17, 1.4547, "Fachada pintada da Barbearia Don Óscar sob um mar de telhados de zinco"],
+    ["36", 34.21, 56.408, 65.6, -0.06, 1.4547, "Telhados de zinco até o horizonte"],
+    ["108", -0.24, 56.479, 31.2, 0.02, 0.6874, "Mulher com roupas equilibradas na cabeça atrás de um braço em primeiro plano"],
+    ["109", 34.35, 58.381, 31.2, 0.21, 1.4547, "Mulher entre sutiãs pendurados em uma banca, vista por uma fresta"],
+    ["37", 0.19, 58.439, 31.2, -0.15, 0.6874, "Mulher com caixa de biscoitos na cabeça"],
+    ["110", 68.68, 58.376, 31.2, 0.24, 1.4547, "Movimento entre as bancas de roupa do mercado"],
+    ["111", 34.51, 59.391, 65.6, 0.01, 1.4547, "Homem de camisa vermelha olha para a câmera com a mão na boca"],
+    ["112", 0.1, 60.426, 31.2, 0.09, 1.4547, "Mulher sentada entre sacos abraça outra pessoa no mercado"],
+    ["113", 68.56, 61.371, 31.2, 0.3, 0.6874, "Mulher sentada atrás de uma grelha com peixes"],
+    ["114", 34.24, 61.359, 31.2, -0.01, 0.6874, "Mulher sorri com uma bacia verde na cabeça e bananas na mão"],
+    ["115", 0.06, 61.434, 31.2, -0.32, 1.4547, "Garrafas e latas de bebida sobre um banco"],
+    ["39", -0.27, 62.441, 31.2, 0.27, 1.4547, "Barraca com placa \"Faz-se chamada\""],
+    ["116", 34.5, 63.347, 31.2, -0.21, 0.6874, "Duas pessoas, uma com bacia na cabeça, refletidas em um espelho à venda"],
+    ["117", 69.07, 63.351, 31.2, -0.28, 1.4547, "Camisa vermelha de Zé Kalanga, número 17, pendurada em uma banca"],
+    ["118", 0.07, 63.437, 31.2, 0.41, 1.4547, "Mulheres com bananas e bacia azul na cabeça diante de uma bandeira de Angola"],
+    ["119", 69.02, 64.349, 31.2, -0.08, 1.4547, "Homem de moto atravessa o mercado cheio"],
+    ["120", -0.17, 64.453, 31.2, -0.04, 1.4547, "Rua de terra do mercado, com bancas dos dois lados"],
+    ["121", 34.17, 65.357, 65.6, 0.01, 1.4547, "Homem de chapéu branco com dinheiro na mão no mercado"],
+    ["122", -0.16, 65.464, 31.2, 0.13, 1.4547, "Passageiros na janela de uma van azul e branca"],
+    ["35", -0.03, 66.47, 31.2, 0.3, 1.4547, "Pessoas ao lado de uma van azul"],
+    ["123", 34.2, 67.315, 65.6, -0.27, 1.4547, "Bandeira de Angola sobre a multidão do mercado"],
+    ["124", -0.25, 67.461, 31.2, 0.0, 0.6874, "Mulher de vestido estampado com uma bacia no braço"],
+    ["40", 34.28, 69.29, 31.2, 0.36, 1.4547, "Guarda-sol verde sobre uma feira"],
+    ["126", 68.86, 69.28, 31.2, -0.21, 1.4547, "Homem fardado visto por dentro de um aro rosa"],
+    ["127", 0.29, 69.458, 31.2, -0.02, 1.4547, "Homem de braços abertos no meio do mercado"],
+    ["128", 34.25, 70.291, 65.6, 0.16, 1.4547, "Duas pessoas caminham no meio da fumaça"],
+    ["129", 0.01, 70.447, 31.2, 0.01, 1.4547, "Antenas parabólicas em silhueta contra o céu"],
+    ["130", 0.1, 71.462, 31.2, 0.16, 1.4547, "Vista do alto de casas com telhados de zinco"],
+    ["131", 68.68, 72.263, 31.2, 0.26, 0.6874, "Prédios e lajes cobertos de antenas parabólicas"],
+    ["62", 0.31, 72.461, 65.6, -0.45, 1.4547, "Antenas parabólicas sobre os prédios"],
+    ["63", 68.93, 74.244, 31.2, 0.27, 1.4547, "Prédio com letreiro \"Cuca\""],
+    ["200", -0.1, 76.301, 31.2, -0.24, 0.6874, "Homem descalço agachado com uma garrafa verde na mão durante uma filmagem"],
+    ["201", 34.25, 76.303, 31.2, 0.34, 0.6691, "Mão ajeita o olho de uma atriz antes da cena"],
+    ["202", 68.71, 76.298, 31.2, 0.42, 0.6691, "Homem de túnica vermelha boceja atrás de uma grade"],
+    ["203", -0.09, 78.281, 31.2, -0.36, 0.6874, "Mão sobre uma garrafa de vinho Night Train Express"],
+    ["204", 34.69, 78.336, 65.6, 0.26, 1.4547, "Dois atores encenam uma briga em uma sala de estar"],
+    ["205", -0.35, 80.262, 31.2, 0.0, 1.4945, "Ator encena um golpe de garrafa pelas costas"],
+    ["206", 68.75, 80.305, 31.2, -0.38, 1.4547, "Vendedor e cliente em uma loja de filmes"],
+    ["207", 34.3, 80.295, 31.2, 0.09, 1.4547, "Homem de camisa xadrez diante de estantes cheias de filmes"],
+    ["208", 0.22, 81.238, 31.2, -0.1, 0.6874, "Mulher diante de um vidro com o aviso For films call"],
+    ["209", 34.27, 81.321, 65.6, -0.09, 1.4547, "Clientes escolhem filmes em uma loja"],
+    ["210", -0.19, 83.223, 31.2, -0.38, 1.4547, "Homem de terno fala ao celular junto a uma cortina"],
+    ["211", 68.74, 83.273, 31.2, 0.23, 1.4547, "Televisor mostra a cena que está sendo gravada"],
+    ["212", 34.08, 83.288, 31.2, 0.18, 1.4547, "Equipe grava uma cena em um escritório"],
+    ["213", 0.34, 84.293, 65.6, -0.03, 1.4547, "Lista manuscrita no chão, entre cabos"],
+    ["214", 68.6, 84.282, 31.2, 0.17, 1.4547, "Câmera de vídeo no meio da equipe"],
+    ["215", 68.71, 85.292, 31.2, -0.08, 1.4547, "Emaranhado de cabos e tomadas no chão do set"],
+    ["216", -0.27, 86.263, 65.6, -0.31, 1.4547, "Claquete da Topdeal Films, tomada 1"],
+    ["217", 68.89, 86.301, 31.2, -0.11, 0.6874, "Atriz de brincos de argola olha para o lado"],
+    ["218", 68.77, 88.289, 31.2, 0.19, 1.4547, "Rosto refletido em um espelho de mão"],
+    ["219", 0.08, 88.235, 65.6, -0.32, 1.4547, "Operador de câmera com fones de ouvido"],
+    ["220", 68.59, 89.272, 31.2, 0.18, 1.4547, "Ator abraça uma atriz por trás em um escritório"],
+    ["221", 0.03, 90.205, 31.2, -0.44, 0.6874, "Ator de camisa e gravata manchadas"],
+    ["222", 34.38, 90.182, 31.2, 0.26, 1.4547, "Mão segura uma lâmpada acesa no escuro"],
+    ["223", 68.53, 90.276, 31.2, 0.3, 1.4547, "Mãos seguram uma página do roteiro de Bloody Hands"],
+    ["224", 34.68, 91.205, 31.2, 0.26, 1.4547, "Homem de paletó ri diante de uma parede laranja"],
+    ["225", 68.81, 91.3, 31.2, 0.11, 1.4547, "Fachada do Nigerian Film Market"],
+    ["226", -0.34, 92.17, 31.2, -0.39, 1.4547, "Vendedor sentado ao lado de uma estante de filmes"],
+    ["227", 34.37, 92.194, 31.2, 0.12, 0.6874, "Homem de óculos escuros ao lado de cartazes de filmes"],
+    ["228", 68.97, 92.293, 31.2, 0.25, 0.6874, "Rapaz sentado olha a capa de um filme"],
+    ["229", -0.0, 93.18, 31.2, -0.22, 0.6874, "Rua e carro vermelho refletidos na vitrine de uma loja de filmes"],
+    ["230", 34.67, 94.287, 65.6, -0.27, 1.4547, "Capas de filmes nigerianos espalhadas"],
+    ["231", 0.05, 95.151, 31.2, 0.07, 0.6874, "Pilha de fitas de vídeo de filmes nigerianos"],
+    ["232", 68.58, 96.254, 31.2, 0.21, 0.6874, "Homem com farda de policial segura um fuzil diante de um portão"],
+    ["233", 34.6, 96.247, 31.2, 0.38, 0.6874, "Homem de colete segura um equipamento diante de um espelho"],
+    ["234", -0.12, 97.153, 31.2, 0.44, 0.6874, "Rapaz sorri com um refletor vermelho nas mãos"],
+    ["235", 68.8, 98.24, 31.2, 0.0, 1.4547, "Mala aberta no mato com maquiagem e o roteiro de Bloody Hands"],
+    ["236", 34.72, 98.24, 31.2, -0.26, 1.4547, "Moto passa em velocidade diante de uma banca de filmes"],
+    ["237", -0.21, 99.114, 31.2, 0.04, 1.4547, "Mulher com bacia na cabeça passa por um cartaz de filme na rua"]
+  ]},
+  saopaulo:{nome:"S\u00e3o Paulo",carimbo:"img/carimbo-saopaulo.webp",larg:27.98,alt:6.8255,gesto:[74, 9.4, -4.2],fotos:[
+    ["00", 0.14, -0.039, 31.2, -0.31, 1.4672, "Vale do Anhangabaú e prédios do centro vistos do alto"],
+    ["01", 34.64, -0.043, 65.6, 0.34, 1.4547, "Multidão de motoboys parados"],
+    ["02", -0.21, 3.6, 31.2, -0.3, 0.6896, "Homem picha uma fachada de pé na marquise"],
+    ["03", 34.36, 7.064, 31.2, -0.39, 1.4547, "Passageiros em movimento nas catracas do metrô"],
+    ["04", 68.55, 7.071, 31.2, -0.37, 1.4547, "Prédio abandonado contra o céu cinza"],
+    ["05", -0.17, 10.73, 65.6, 0.21, 1.4289, "Motociclista empina a moto à noite"],
+    ["06", 68.7, 10.667, 31.2, -0.27, 1.4547, "Semáforo de pedestres vermelho diante de muro pichado"],
+    ["07", 68.61, 14.266, 31.2, 0.12, 1.4547, "Homem pendurado em um poste, ao lado da placa Liberdade"],
+    ["08", 0.11, 17.867, 65.6, 0.31, 1.4547, "Incêndio à noite visto de um barraco"],
+    ["09", 68.45, 17.865, 31.2, -0.37, 1.447, "Motociclistas atravessam uma rua alagada"],
+    ["10", 68.68, 21.502, 31.2, -0.06, 1.4547, "Rua à noite e casal na janela de um bar"],
+    ["11", 0.17, 24.961, 31.2, -0.11, 1.4547, "Homem e mulher no balcão de uma lanchonete"],
+    ["12", 34.08, 25.154, 65.6, -0.32, 1.4547, "Barbeiro corta cabelo diante de uma lona listrada"],
+    ["13", -0.27, 28.566, 31.2, -0.29, 1.4547, "Carro visto por trás de uma cortina"],
+    ["14", 0.21, 32.156, 31.2, -0.3, 1.4501, "Arame enrolado em um fio contra o céu"],
+    ["15", 34.06, 32.181, 65.6, 0.0, 1.4547, "Duas pessoas no alto de um muro com pichação"],
+    ["16", -0.31, 35.838, 31.2, -0.32, 1.4547, "Fachada de prédio coberta de pichações"],
+    ["17", 68.71, 39.292, 31.2, 0.23, 1.4547, "Raio sobre a cidade à noite"],
+    ["18", -0.02, 39.395, 65.6, -0.36, 1.4547, "Casal dança em um bar com luz verde"],
+    ["20", 68.58, 42.95, 31.2, -0.01, 0.6874, "Homem ao lado de uma placa de obra da prefeitura"],
+    ["21", -0.01, 46.446, 31.2, 0.38, 0.6633, "Homem armado em um veículo e outro sentado, em imagem tremida"],
+    ["22", 34.23, 46.529, 31.2, -0.29, 1.4547, "Casa com personagens grafitados na parede"],
+    ["23", 34.59, 50.059, 31.2, 0.29, 1.4364, "Pessoa de pé em uma cozinha alagada"],
+    ["24", 68.57, 50.038, 31.2, 0.33, 1.4547, "Favela vista do alto, até o horizonte"],
+    ["25", 34.7, 53.711, 65.6, -0.24, 1.4501, "Mulher sob um varal de roupas"],
+    ["26", 0.01, 53.809, 31.2, 0.28, 0.6874, "Antena sobre um barraco em ruínas e a favela ao fundo"],
+    ["27", -0.25, 60.996, 31.2, 0.23, 1.4547, "Pessoa iluminada pela televisão em um quarto escuro"],
+    ["28", 34.6, 60.849, 65.6, -0.05, 1.4547, "Meninos jogam bola em campo de terra"],
+    ["29", 0.17, 64.593, 31.2, 0.14, 0.6874, "Poste, fios e pipas presas ao anoitecer"],
+    ["30", 34.38, 67.927, 31.2, 0.26, 1.4547, "Avião sobre a cidade de prédios"],
+    ["31", 68.9, 67.928, 31.2, 0.41, 0.6874, "Barracos diante de prédios de escritórios"],
+    ["32", 0.08, 71.707, 65.6, 0.02, 1.4547, "Telhados de uma favela vistos do alto"],
+    ["33", 68.6, 75.054, 31.2, 0.27, 0.6874, "Pessoa enrolada em um cobertor ao lado de um grafite, no muro do cemitério"],
+    ["34", -0.04, 78.775, 31.2, -0.26, 1.4547, "Plataforma de metrô lotada e trem em movimento"],
+    ["35", 34.23, 78.787, 31.2, 0.34, 0.6728, "Skatista no ar e helicóptero ao longe"],
+    ["36", 68.76, 82.187, 31.2, 0.01, 1.4547, "Grafite de figura de vestido verde e uma gaiola"],
+    ["37", -0.16, 82.362, 31.2, -0.39, 1.4547, "Rapaz e homem de terno entre cortinas"],
+    ["38", 0.34, 86.064, 65.6, -0.12, 1.4547, "Dois rapazes diante de uma vitrine de discos"],
+    ["39", 69.04, 85.801, 31.2, -0.26, 0.6874, "Skatista de costas entre as luzes do trânsito"],
+    ["40", 34.05, 93.098, 31.2, 0.36, 0.6874, "Grupo de jovens sentado na calçada"],
+    ["41", 68.46, 92.881, 31.2, 0.2, 1.4547, "Criança com pipa em uma viela"],
+    ["42", -0.33, 93.111, 31.2, -0.33, 0.6874, "Marginal congestionada ao lado do rio, vista do alto"],
+    ["43", 68.78, 96.458, 31.2, 0.41, 1.3059, "Calçada de São Paulo com manchas de tinta vermelha"]
+  ]},
+  lula:{nome:"Lula 2002",carimbo:"img/carimbo-lula.webp",larg:25.41,alt:3.6647,gesto:[83.5, 12.6, 5.9],fotos:[
+    ["00", -0.34, 0.052, 31.2, 0.23, 0.6874, "Lula ri, de camiseta vermelha"],
+    ["01", 34.32, 0.06, 65.6, -0.29, 1.4547, "Lula e uma mulher vistos pela janela de um carro, à noite"],
+    ["02", 34.14, 13.214, 31.2, -0.39, 1.4547, "Lula de costas, com o nome na cadeira, acena para um plenário"],
+    ["03", 68.97, 13.114, 31.2, -0.06, 1.4547, "Lula acena da janela de um ônibus, ao lado de faixas de campanha"],
+    ["05", 0.24, 13.195, 31.2, -0.44, 1.4547, "Lula diante de um painel com praia e coqueiro"],
+    ["06", 34.36, 19.917, 65.6, 0.24, 1.3565, "Rosto de Lula entre bandeiras"],
+    ["07", 0.07, 19.989, 31.2, 0.23, 0.6874, "Lula de braço erguido ao lado de uma mulher, no palco"],
+    ["08", 0.26, 33.165, 31.2, 0.21, 1.4547, "Lula de capa de chuva branca em caminhada com bandeiras"],
+    ["09", 34.07, 33.983, 31.2, 0.09, 1.4547, "Lula acena no meio da multidão em Salvador"],
+    ["10", 68.74, 33.929, 31.2, 0.4, 1.4641, "Lula sorri atrás de um tecido listrado colorido"],
+    ["11", 0.04, 40.706, 65.6, -0.18, 1.4547, "Lula ri abraçado a um homem com telefone"],
+    ["12", 68.9, 40.679, 31.2, -0.15, 0.6874, "Rosto de Lula na penumbra"],
+    ["13", 0.23, 53.958, 31.2, -0.43, 1.4547, "Lula entre braços estendidos"],
+    ["14", 34.65, 53.985, 65.6, 0.14, 1.4547, "Lula ri diante de um cartaz com o seu rosto"],
+    ["15", 0.19, 60.62, 31.2, -0.36, 1.4547, "Lula e uma mulher de mãos dadas erguidas no palco"],
+    ["16", 0.12, 67.283, 31.2, 0.16, 1.4547, "Lula no púlpito de um estúdio de debate e mulher agachada no chão"],
+    ["17", 34.41, 67.108, 65.6, -0.24, 1.4547, "Lula fala ao microfone entre homens de punho erguido"],
+    ["18", -0.22, 74.043, 31.2, -0.24, 1.4547, "Lula com a mão no queixo diante da bandeira do Brasil"],
+    ["19", 34.15, 80.289, 31.2, 0.44, 1.4547, "Lula e outros homens ao lado de um avião da Embraer"],
+    ["20", -0.27, 80.717, 31.2, 0.38, 0.6874, "Lula acena cercado pela multidão"],
+    ["21", 68.89, 80.233, 31.2, 0.21, 1.3059, "Homem no meio do público, sob luz amarela"],
+    ["22", 34.18, 87.716, 65.6, -0.37, 1.4516, "Homem de boné vermelho com o número 13 no meio do público"],
+    ["23", 0.11, 94.055, 31.2, 0.16, 1.4547, "Lula sob chuva de papel picado"]
+  ]},
+  mundo:{nome:"Mundo",carimbo:"img/carimbo-mundo.webp",larg:21.12,alt:23.7739,gesto:[72, 9.2, 3.4],pacote:[25, 12],capitulos:[[0, "Polo Sul", "Antártida", "img/carimbo-polosul.webp", 34, 0.358, 25.47, -4.3, "Antártida, 2011"], [58, "Terremoto", "Chile", "img/carimbo-terremoto.webp", 58, 39.195, 31.25, 3.4, "Chile, 2010"], [104, "Japão", "2006", "img/carimbo-japao.webp", 40, 70.999, 20.62, -2.6]],fotos:[
+    ["100", 0.05, 0.836, 31.2, -0.43, 1.4547, "Planície de neve sob o céu azul"],
+    ["101", 34.61, 0.853, 31.2, 0.11, 0.6874, "Pegada de bota na neve"],
+    ["102", 68.78, 0.845, 31.2, 0.15, 1.4547, "Neve revolvida, com nuvem baixa ao fundo"],
+    ["103", 0.05, 1.888, 31.2, -0.09, 1.4547, "Sol e nuvens riscadas sobre uma linha de montanhas"],
+    ["104", 68.66, 1.886, 31.2, -0.28, 1.4547, "Cadeia de montanhas com neve"],
+    ["105", -0.16, 2.92, 65.6, 0.09, 1.4547, "Painel azul e amarelo com inscrições em russo"],
+    ["106", 68.89, 2.907, 31.2, -0.06, 1.4547, "Mostradores de avião com inscrições em russo"],
+    ["107", 68.66, 3.95, 31.2, 0.01, 1.4547, "Passageiros dentro de um avião cargueiro"],
+    ["108", -0.3, 4.944, 65.6, 0.03, 1.4547, "Etiqueta laranja em russo sobre tecido verde"],
+    ["109", 68.64, 4.977, 31.2, 0.45, 1.4547, "Homem na penumbra, dentro do avião"],
+    ["110", 68.61, 6.024, 31.2, 0.03, 0.6874, "Blocos de neve com sombra azulada"],
+    ["111", 0.23, 6.984, 65.6, -0.3, 1.4547, "Avião pousa diante das montanhas"],
+    ["112", 68.62, 8.062, 31.2, 0.1, 1.4547, "Avião de cauda vermelha parado na neve"],
+    ["113", 34.6, 8.997, 31.2, 0.37, 1.4547, "Acampamento sob o sol e o céu azul"],
+    ["114", 0.1, 9.009, 31.2, 0.43, 0.6874, "Boneco de neve com balde na cabeça"],
+    ["115", 69.06, 9.101, 31.2, -0.29, 1.4547, "Planície gelada com o sol encoberto"],
+    ["116", 34.65, 10.042, 31.2, 0.12, 1.4547, "Duas pessoas ao longe na planície gelada"],
+    ["117", 68.45, 10.132, 31.2, -0.14, 1.4547, "Dois homens com sombras longas na pista de neve"],
+    ["118", -0.14, 11.09, 65.6, -0.37, 1.4547, "Barraca verde e vermelha com esquis fincados na neve"],
+    ["119", 69.04, 11.186, 31.2, -0.36, 1.4547, "Montanha de rocha riscada pela neve"],
+    ["120", 68.96, 12.209, 31.2, -0.36, 1.4547, "Fileira de barracas ao pé das montanhas"],
+    ["121", 0.1, 13.103, 65.6, 0.09, 1.4547, "Construção isolada diante das montanhas"],
+    ["122", 68.61, 13.264, 31.2, 0.04, 1.4547, "Grupo posa diante de um avião de cauda laranja"],
+    ["123", 68.66, 14.287, 31.2, -0.33, 1.4547, "Pessoa sorri, de gorro e óculos espelhados"],
+    ["124", 34.63, 15.15, 31.2, -0.21, 0.6874, "Homem de boina verde e casaco azul"],
+    ["125", 0.03, 15.138, 31.2, 0.18, 1.4547, "Avião visto pela abertura de uma barraca vermelha"],
+    ["126", 68.53, 15.336, 31.2, -0.38, 0.6874, "Pessoa com roupa de pele ao lado de uma barraca com a bandeira da Noruega"],
+    ["127", -0.06, 16.175, 31.2, -0.03, 0.6874, "Barracas vermelhas, carro e avião na neve"],
+    ["128", 34.51, 17.182, 31.2, 0.01, 1.4547, "Grupo prepara trenós e equipamentos"],
+    ["129", 68.58, 17.363, 31.2, -0.27, 1.4547, "Esquiador puxa um trenó"],
+    ["130", 34.22, 18.231, 31.2, -0.22, 0.6874, "Três pessoas ao longe com um trenó"],
+    ["131", -0.24, 18.235, 31.2, -0.05, 0.6874, "Duas pessoas puxam um trenó no horizonte"],
+    ["132", 69.06, 18.404, 31.2, -0.26, 1.4547, "Homem dentro de uma barraca iluminada de verde"],
+    ["133", 0.17, 20.275, 65.6, 0.38, 1.4547, "Pessoa ao lado de uma barraca vermelha na contraluz"],
+    ["134", 69.07, 19.446, 31.2, -0.09, 1.4547, "Expedição parada no horizonte"],
+    ["135", 68.78, 20.477, 31.2, -0.25, 0.6874, "Grupo com trenós ao longe, no meio da neve"],
+    ["136", -0.18, 22.3, 65.6, -0.18, 1.4547, "Grupo pequeno sob o sol encoberto"],
+    ["137", 68.51, 22.518, 31.2, -0.04, 0.6874, "Sol forte sobre um grupo no horizonte"],
+    ["138", 34.4, 24.325, 31.2, -0.32, 1.4547, "Fila de esquiadores puxando trenós"],
+    ["139", 0.33, 24.326, 31.2, -0.08, 0.6874, "Quatro pessoas diante de uma barraca com a bandeira da Noruega"],
+    ["140", 68.82, 24.569, 31.2, 0.16, 1.4547, "Homem de capuz olha para cima, junto a uma janela"],
+    ["141", 34.12, 25.378, 31.2, -0.01, 1.4547, "Grupo na neblina, com um avião ao fundo"],
+    ["142", -0.3, 26.416, 65.6, -0.0, 1.4547, "Barraca vermelha sozinha diante das montanhas"],
+    ["143", 69.15, 25.593, 31.2, 0.07, 0.6874, "Varal de roupas ao pé da montanha"],
+    ["144", 68.89, 27.645, 31.2, 0.16, 1.4547, "Homem sem camisa toma sol em uma barraca listrada"],
+    ["145", -0.29, 28.43, 65.6, -0.24, 1.4547, "Grupo na contraluz, com neve no ar"],
+    ["146", 68.5, 28.674, 31.2, 0.41, 1.4547, "Pessoa sozinha no vento, com neve rente ao chão"],
+    ["147", 68.66, 29.71, 31.2, -0.29, 1.4547, "Perfil de homem de gorro, com a mão no queixo"],
+    ["148", 0.25, 30.465, 65.6, 0.35, 1.4547, "Grupos em silhueta sob o sol"],
+    ["149", 69.08, 30.77, 31.2, -0.02, 1.4547, "Homem de barba branca e gorro"],
+    ["150", 68.75, 31.788, 31.2, -0.02, 1.4547, "Homem sorri dentro de um capuz de pele"],
+    ["151", -0.08, 32.508, 65.6, 0.09, 1.4547, "Fila de pessoas caminha até um avião cargueiro"],
+    ["152", 68.51, 32.833, 31.2, -0.01, 1.4547, "Esquiador com roupa de pele puxa um trenó"],
+    ["153", 68.6, 33.869, 31.2, 0.35, 1.4547, "Estação de pesquisa e estaca com fita laranja"],
+    ["154", -0.15, 34.534, 65.6, -0.23, 1.4547, "Fumaça sobre as instalações da estação"],
+    ["155", 68.82, 34.914, 31.2, 0.16, 1.4547, "Estação de pesquisa sobre a neve"],
+    ["156", 68.52, 35.937, 31.2, 0.09, 0.6874, "Estaca com a inscrição South Pole Dec. 14, 2011"],
+    ["157", -0.05, 36.557, 65.6, 0.31, 1.4547, "Homem de capuz dentro de uma barraca laranja"],
+    ["00", -0.15, 39.672, 31.2, 0.0, 1.4547, "Boneca suja de lama entre madeiras"],
+    ["01", 34.63, 39.679, 65.6, 0.25, 1.4547, "Caminhonete erguida entre os escombros de casas de madeira"],
+    ["02", 0.18, 40.704, 31.2, 0.12, 1.4547, "Escada vista pela porta de uma casa escura, com destroços ao fundo"],
+    ["03", 68.95, 41.719, 31.2, -0.19, 1.4547, "Guarda-sol e banheira de azulejo no meio dos escombros"],
+    ["04", 0.13, 41.746, 65.6, -0.33, 1.4547, "Quadro com o retrato de um homem apoiado nos escombros"],
+    ["05", 68.96, 42.747, 31.2, -0.11, 1.4547, "Bombeiro de vermelho busca entre telhas de zinco retorcidas"],
+    ["06", 68.71, 43.775, 31.2, -0.26, 1.4547, "Equipe de resgate caminha em fila entre árvores e destroços"],
+    ["07", 34.69, 43.778, 31.2, 0.14, 0.6874, "Carro branco amassado diante de um sobrado em ruínas"],
+    ["08", 0.09, 43.794, 31.2, 0.27, 0.6874, "Homem cobre o nariz com a camiseta diante de um prédio desabado"],
+    ["09", 69.04, 44.813, 31.2, 0.16, 1.4547, "Manequim caído atrás de uma grade azul"],
+    ["10", 0.13, 45.835, 65.6, 0.13, 1.4547, "Casal passa diante de um comércio destruído"],
+    ["11", 68.53, 45.86, 31.2, -0.09, 1.4547, "Pessoas cobrem o rosto em uma rua comercial destruída"],
+    ["17", 68.55, 46.895, 31.2, 0.34, 0.6874, "Homem com bicicleta observa um helicóptero, ao lado de uma bandeira do Chile"],
+    ["19", 0.02, 47.848, 65.6, -0.19, 1.4547, "Bairro arrasado visto do alto"],
+    ["21", 68.98, 48.937, 31.2, 0.07, 1.4547, "Boneca de pano enlameada sobre uma caixa branca"],
+    ["22", -0.34, 49.889, 31.2, 0.03, 1.4547, "Máquina de escrever laranja coberta de lama"],
+    ["23", 34.39, 49.966, 65.6, 0.15, 1.4547, "Aparelho de som sujo sobre a terra"],
+    ["24", -0.16, 50.928, 31.2, 0.19, 1.4547, "Pedaços de boneca e objetos na lama"],
+    ["25", 0.32, 51.965, 31.2, -0.29, 1.4547, "Carrinho de corrida laranja na lama"],
+    ["28", 34.16, 52.014, 65.6, -0.23, 1.4547, "Cabeça de boneca atrás de uma grade"],
+    ["29", 0.16, 52.991, 31.2, -0.26, 1.4547, "Telefone sem fio enterrado na lama"],
+    ["30", 0.26, 54.03, 31.2, 0.22, 0.6874, "Vaso de flores sobre o capô de uma caminhonete"],
+    ["32", 34.33, 54.043, 31.2, -0.35, 0.6874, "Bandeira do Chile pendurada em uma casa destruída"],
+    ["34", 68.68, 54.049, 31.2, -0.27, 1.4547, "Silhuetas de soldados diante de um helicóptero"],
+    ["35", 69.1, 55.068, 31.2, -0.15, 0.6874, "Soldado armado caminha sobre os destroços"],
+    ["41", 0.23, 56.073, 65.6, 0.14, 1.4547, "Menina de camiseta rosa entre os escombros"],
+    ["45", 68.9, 57.108, 31.2, -0.16, 1.4532, "Crianças com as mãos estendidas"],
+    ["48", 69.12, 58.159, 31.2, -0.42, 0.6874, "Homem com criança no colo ao lado de um saco de farinha"],
+    ["50", 0.19, 58.102, 65.6, -0.09, 1.4547, "Moradores em uma barreira na rua, à noite"],
+    ["51", 34.36, 60.144, 31.2, 0.24, 1.4547, "Soldado de pé ao lado de um homem deitado no chão"],
+    ["52", 68.67, 60.197, 31.2, 0.31, 1.4547, "Homem deitado no canteiro, vigiado por um soldado"],
+    ["53", -0.04, 60.155, 31.2, 0.2, 0.6874, "Soldados se curvam sobre uma pessoa no chão"],
+    ["54", 34.16, 61.188, 31.2, -0.38, 0.6874, "Homem com o rosto coberto pela camiseta, deitado na terra"],
+    ["55", 69.01, 61.223, 31.2, -0.06, 1.4547, "Barco azul encalhado entre caminhões"],
+    ["56", 0.25, 62.184, 31.2, 0.2, 1.4547, "Barcos na rua, atrás de fios caídos"],
+    ["57", 68.71, 62.283, 31.2, 0.3, 1.4547, "Soldado passa diante de barcos arrastados para a rua"],
+    ["58", -0.11, 63.231, 65.6, -0.01, 1.4547, "Barcos no meio de um cruzamento com semáforos"],
+    ["59", 68.47, 63.299, 31.2, -0.24, 1.4547, "Barco Riveira encalhado ao lado de um semáforo"],
+    ["60", 68.69, 64.344, 31.2, 0.38, 1.4547, "Barcos e caminhão ao lado de uma placa de trânsito"],
+    ["61", -0.19, 65.253, 65.6, -0.39, 1.4547, "Barco, carros e destroços na lama"],
+    ["62", 68.94, 65.377, 31.2, -0.41, 1.4547, "Contêineres empilhados e tombados"],
+    ["63", 69.05, 66.429, 31.2, -0.12, 1.4547, "Casal de idosos na sala de um apartamento"],
+    ["64", 0.33, 67.281, 31.2, -0.42, 1.4547, "Contêineres espalhados à beira da baía"],
+    ["65", 34.35, 67.45, 65.6, 0.3, 1.4547, "Mulher na escada de um prédio"],
+    ["66", 0.02, 68.32, 31.2, 0.0, 1.4547, "Poste entortado em uma rua de comércio"],
+    ["67", 0.16, 69.358, 31.2, -0.08, 1.4547, "Pessoas e bicicletas passam por escombros em uma rua colorida"],
+    ["200", -0.34, 71.481, 31.2, 0.15, 1.4547, "Passageiros de roupa escura caminham com guarda-chuvas em uma estação de metrô"],
+    ["201", 34.19, 71.482, 31.2, -0.32, 0.6874, "Homem de sobretudo preto se protege do vento com um guarda-chuva em uma passarela"],
+    ["202", 69.14, 71.471, 31.2, 0.35, 1.4547, "Silhuetas com guarda-chuva diante de fachadas cobertas de letreiros luminosos, à noite"],
+    ["203", -0.17, 72.508, 31.2, -0.42, 1.4547, "Mão aciona uma máquina de pachinko iluminada"],
+    ["204", 68.71, 72.517, 31.2, 0.23, 0.6874, "Ônibus passa diante de prédios com letreiros luminosos"],
+    ["205", 0.24, 73.566, 65.6, 0.05, 1.4547, "Avenida molhada com rastros de faróis entre prédios iluminados, à noite"],
+    ["206", 69.09, 74.555, 31.2, -0.29, 1.4547, "Cruzamento à noite, com letreiros coloridos e pedestres na chuva"],
+    ["207", 0.2, 75.579, 31.2, -0.35, 1.4547, "Rua estreita tomada por letreiros luminosos, vista de cima"],
+    ["208", 34.65, 75.576, 31.2, -0.09, 0.6874, "Pessoas correm por uma calçada molhada que reflete as luzes da rua"],
+    ["209", 68.98, 75.608, 31.2, -0.45, 1.4547, "Pessoa sob um guarda-chuva transparente à noite, com luzes desfocadas ao fundo"],
+    ["210", -0.13, 76.624, 31.2, -0.06, 0.6874, "Torres e árvores refletidas em uma poça, com pedestres de cabeça para baixo na borda"],
+    ["211", 69.07, 76.641, 31.2, 0.31, 1.4547, "Duas pessoas limpam uma vitrine vazia enquanto uma mulher de casaco xadrez passa na calçada"],
+    ["212", 34.42, 77.624, 31.2, 0.37, 0.6874, "Vista aérea da cidade sob névoa, com uma torre alta à esquerda"],
+    ["213", 69.11, 77.68, 31.2, 0.32, 1.4547, "Cidade vista do alto e silhueta de um homem refletida no vidro"],
+    ["214", -0.22, 78.67, 31.2, 0.04, 0.6874, "Silhuetas de passageiros dentro de um trem, com a rua vista pela janela"],
+    ["215", 69.04, 78.697, 31.2, -0.14, 1.4547, "Mulher olha o celular na plataforma enquanto um trem verde passa"],
+    ["216", 68.86, 79.753, 31.2, -0.03, 1.4547, "Jovem fala em um megafone amarelo em uma rua iluminada, à noite"],
+    ["217", 34.23, 79.672, 31.2, 0.43, 1.4547, "Pessoas passam diante de um painel luminoso de propaganda"],
+    ["218", 0.04, 80.708, 65.6, 0.15, 1.4547, "Clientes de costas no balcão de uma lanchonete, sob o retrato de um homem"],
+    ["219", 68.81, 80.793, 31.2, 0.04, 0.6874, "Pessoa segura a embalagem de um boneco de lutador diante do rosto"],
+    ["220", 34.66, 82.734, 31.2, 0.02, 1.4547, "Ginásio escuro com refletores sobre o ringue, visto da arquibancada"],
+    ["221", 0.15, 82.732, 31.2, 0.05, 1.4547, "Lutador desfere um chute alto no ringue, visto da arquibancada"],
+    ["222", 68.6, 82.828, 31.2, 0.13, 1.4547, "Ginásio lotado com o ringue iluminado ao centro"],
+    ["223", 0.24, 83.767, 65.6, -0.41, 1.4547, "Dois lutadores trocam golpes no ringue, cercados por fotógrafos de colete amarelo"],
+    ["224", 68.62, 83.873, 31.2, -0.1, 1.4547, "Homem de moletom sorri no reflexo de um espelho redondo, ao lado de uma rosa vermelha"],
+    ["225", 69.0, 84.903, 31.2, -0.43, 1.4547, "Homem de capuz cinza conversa em um saguão de luz amarela"],
+    ["226", 0.04, 85.822, 65.6, 0.12, 1.4547, "Dois homens se cumprimentam ao pé de uma escada rolante"],
+    ["227", 68.91, 85.935, 31.2, -0.16, 0.6874, "Rua comercial refletida no vidro de um café, com clientes sentados"],
+    ["228", 34.73, 87.849, 31.2, 0.26, 0.6874, "Homem corre por uma estação sob o cartaz de um lutador de sumô"],
+    ["229", 0.04, 87.85, 31.2, 0.24, 0.6874, "Pernas e bolsas de passageiros em uma plataforma de trem"],
+    ["230", 68.57, 87.972, 31.2, 0.2, 0.6874, "Pessoa de roupa estampada e óculos escuros caminha em uma estação"],
+    ["231", 0.06, 89.885, 31.2, 0.21, 0.6874, "Jovem de chapéu e calça laranja caminha com sacolas de compras"],
+    ["232", 34.4, 89.88, 31.2, 0.41, 0.6874, "Mulher de quimono preto e enfeites no cabelo olha para o lado"],
+    ["233", 68.49, 90.034, 31.2, -0.01, 0.6874, "Mulher de quimono preto vista entre vultos desfocados"],
+    ["234", 34.61, 91.922, 31.2, -0.1, 0.6874, "Mulher de quimono preto e penteado tradicional sorri para a câmera"],
+    ["235", 0.03, 91.931, 31.2, -0.01, 0.6874, "Homem de agasalho corre ao lado de uma mulher de quimono florido"],
+    ["236", 69.14, 92.079, 31.2, 0.44, 0.6874, "Mulher de quimono florido, de corpo inteiro, diante de uma cerca viva"],
+    ["237", 0.24, 93.972, 31.2, -0.39, 0.6874, "Mulher de quimono florido segura um embrulho diante de folhagens"],
+    ["238", 34.22, 93.985, 31.2, -0.03, 0.6874, "Mulher de quimono preto diante de um arco de pedra"],
+    ["239", 68.8, 94.101, 31.2, -0.06, 0.6874, "Duas mulheres de quimono olham um celular"],
+    ["240", 0.19, 96.008, 31.2, 0.15, 0.6874, "Duas mulheres de quimono e penteado tradicional sorriem olhando para baixo"],
+    ["241", 34.6, 96.008, 31.2, 0.13, 1.4547, "Lutadores de sumô em fila, um empurrando o outro, durante o treino"],
+    ["242", 69.09, 96.146, 31.2, -0.39, 1.4547, "Dois lutadores de sumô se enfrentam no treino"],
+    ["243", 34.37, 97.195, 65.6, -0.15, 1.4547, "Lutadores de sumô se agarram no círculo, observados por outros"],
+    ["244", -0.21, 98.061, 31.2, 0.15, 1.4547, "Dois lutadores de sumô se enfrentam enquanto uma fila treina ao fundo"],
+    ["245", 0.17, 99.097, 31.2, 0.32, 1.4547, "Duas mulheres de quimono e penteado tradicional olham um celular de flip"]
+  ]},
+  polosul:{nome:"Polo Sul",carimbo:"img/carimbo-polosul.webp",larg:24.54,alt:8.9433,gesto:[79, 9.6, -4.3],sub:"Antártida, 2011",pacote:[25, 12],de:["mundo", 100],fotos:[
+    ["00", -0.14, -0.0, 31.2, 0.42, 1.4547, "Planície de neve sob o céu azul"],
+    ["01", 34.24, 0.031, 31.2, 0.3, 0.6874, "Pegada de bota na neve"],
+    ["02", 68.95, 0.019, 31.2, -0.34, 1.4547, "Neve revolvida, com nuvem baixa ao fundo"],
+    ["03", 68.5, 2.783, 31.2, 0.16, 1.4547, "Sol e nuvens riscadas sobre uma linha de montanhas"],
+    ["04", 0.34, 2.723, 31.2, -0.33, 1.4547, "Cadeia de montanhas com neve"],
+    ["05", 0.29, 5.534, 65.6, -0.45, 1.4547, "Painel azul e amarelo com inscrições em russo"],
+    ["06", 68.96, 5.521, 31.2, 0.21, 1.4547, "Mostradores de avião com inscrições em russo"],
+    ["07", 68.92, 8.293, 31.2, 0.43, 1.4547, "Passageiros dentro de um avião cargueiro"],
+    ["08", 0.12, 10.883, 65.6, -0.17, 1.4547, "Etiqueta laranja em russo sobre tecido verde"],
+    ["09", 68.49, 11.001, 31.2, -0.1, 1.4547, "Homem na penumbra, dentro do avião"],
+    ["10", 69.0, 13.778, 31.2, -0.0, 0.6874, "Blocos de neve com sombra azulada"],
+    ["11", -0.35, 16.327, 65.6, -0.12, 1.4547, "Avião pousa diante das montanhas"],
+    ["12", 68.98, 19.21, 31.2, 0.23, 1.4547, "Avião de cauda vermelha parado na neve"],
+    ["13", 34.45, 21.698, 31.2, 0.23, 1.4547, "Acampamento sob o sol e o céu azul"],
+    ["14", 0.19, 21.694, 31.2, -0.14, 0.6874, "Boneco de neve com balde na cabeça"],
+    ["15", 68.6, 21.975, 31.2, 0.16, 1.4547, "Planície gelada com o sol encoberto"],
+    ["16", 34.23, 24.46, 31.2, 0.42, 1.4547, "Duas pessoas ao longe na planície gelada"],
+    ["17", 68.45, 24.732, 31.2, 0.37, 1.4547, "Dois homens com sombras longas na pista de neve"],
+    ["18", -0.14, 27.226, 65.6, 0.23, 1.4547, "Barraca verde e vermelha com esquis fincados na neve"],
+    ["19", 68.49, 27.502, 31.2, -0.27, 1.4547, "Montanha de rocha riscada pela neve"],
+    ["20", 69.0, 30.217, 31.2, 0.0, 1.4547, "Fileira de barracas ao pé das montanhas"],
+    ["21", -0.04, 32.656, 65.6, 0.4, 1.4547, "Construção isolada diante das montanhas"],
+    ["22", 68.67, 32.997, 31.2, -0.07, 1.4547, "Grupo posa diante de um avião de cauda laranja"],
+    ["23", 68.99, 35.77, 31.2, -0.18, 1.4547, "Pessoa sorri, de gorro e óculos espelhados"],
+    ["24", 0.31, 38.019, 31.2, -0.0, 0.6874, "Homem de boina verde e casaco azul"],
+    ["25", 34.73, 38.018, 31.2, -0.22, 1.4547, "Avião visto pela abertura de uma barraca vermelha"],
+    ["26", 68.91, 38.496, 31.2, -0.22, 0.6874, "Pessoa com roupa de pele ao lado de uma barraca com a bandeira da Noruega"],
+    ["27", 34.12, 40.792, 31.2, -0.26, 0.6874, "Barracas vermelhas, carro e avião na neve"],
+    ["28", 0.19, 43.487, 31.2, -0.08, 1.4547, "Grupo prepara trenós e equipamentos"],
+    ["29", 68.53, 43.936, 31.2, 0.27, 1.4547, "Esquiador puxa um trenó"],
+    ["30", -0.09, 46.226, 31.2, 0.26, 0.6874, "Três pessoas ao longe com um trenó"],
+    ["31", 34.1, 46.208, 31.2, -0.45, 0.6874, "Duas pessoas puxam um trenó no horizonte"],
+    ["32", 68.59, 46.699, 31.2, -0.34, 1.4547, "Homem dentro de uma barraca iluminada de verde"],
+    ["33", -0.23, 51.67, 65.6, 0.02, 1.4547, "Pessoa ao lado de uma barraca vermelha na contraluz"],
+    ["34", 69.12, 49.461, 31.2, 0.17, 1.4547, "Expedição parada no horizonte"],
+    ["35", 68.46, 52.182, 31.2, -0.11, 0.6874, "Grupo com trenós ao longe, no meio da neve"],
+    ["36", 0.01, 57.02, 65.6, -0.36, 1.4547, "Grupo pequeno sob o sol encoberto"],
+    ["37", 68.68, 57.665, 31.2, -0.22, 0.6874, "Sol forte sobre um grupo no horizonte"],
+    ["38", 0.18, 62.429, 31.2, -0.4, 1.4547, "Fila de esquiadores puxando trenós"],
+    ["39", 34.26, 62.452, 31.2, 0.22, 0.6874, "Quatro pessoas diante de uma barraca com a bandeira da Noruega"],
+    ["40", 68.67, 63.099, 31.2, -0.16, 1.4547, "Homem de capuz olha para cima, junto a uma janela"],
+    ["41", 0.2, 65.206, 31.2, 0.2, 1.4547, "Grupo na neblina, com um avião ao fundo"],
+    ["42", 0.26, 67.936, 65.6, -0.36, 1.4547, "Barraca vermelha sozinha diante das montanhas"],
+    ["43", 68.56, 65.845, 31.2, -0.37, 0.6874, "Varal de roupas ao pé da montanha"],
+    ["44", 68.63, 71.289, 31.2, 0.29, 1.4547, "Homem sem camisa toma sol em uma barraca listrada"],
+    ["45", -0.18, 73.335, 65.6, -0.3, 1.4547, "Grupo na contraluz, com neve no ar"],
+    ["46", 68.89, 74.029, 31.2, 0.42, 1.4547, "Pessoa sozinha no vento, com neve rente ao chão"],
+    ["47", 68.96, 76.78, 31.2, -0.33, 1.4547, "Perfil de homem de gorro, com a mão no queixo"],
+    ["48", -0.23, 78.791, 65.6, -0.45, 1.4547, "Grupos em silhueta sob o sol"],
+    ["49", 69.11, 79.503, 31.2, 0.43, 1.4547, "Homem de barba branca e gorro"],
+    ["50", 69.08, 82.311, 31.2, 0.45, 1.4547, "Homem sorri dentro de um capuz de pele"],
+    ["51", 0.11, 84.131, 65.6, 0.23, 1.4547, "Fila de pessoas caminha até um avião cargueiro"],
+    ["52", 68.79, 85.008, 31.2, -0.44, 1.4547, "Esquiador com roupa de pele puxa um trenó"],
+    ["53", 68.84, 87.772, 31.2, 0.37, 1.4547, "Estação de pesquisa e estaca com fita laranja"],
+    ["54", 0.0, 89.587, 65.6, -0.28, 1.4547, "Fumaça sobre as instalações da estação"],
+    ["55", 68.78, 90.569, 31.2, 0.08, 1.4547, "Estação de pesquisa sobre a neve"],
+    ["56", 68.46, 93.297, 31.2, 0.25, 0.6874, "Estaca com a inscrição South Pole Dec. 14, 2011"],
+    ["57", -0.11, 94.934, 65.6, 0.21, 1.4547, "Homem de capuz dentro de uma barraca laranja"]
+  ]}
+};
+const $=i=>document.getElementById(i);
+/* "de:[pasta, soma]" (opcional): a galeria usa os arquivos de outra, com o número somado. */
+const deQuem=g=>GALERIAS[g].de?.[0]||g,qual=(g,n)=>GALERIAS[g].de?String(GALERIAS[g].de[1]+ +n):n;
+const src=(g,n)=>`${deQuem(g)}/${deQuem(g)}-${qual(g,n)}.webp`;
+/* Fotos em pacote: "pacote:[a partir de qual, quantas em cada]". As outras são arquivos soltos. */
+const cofre={};
+const naCaixa=(g,k)=>GALERIAS[g].pacote&&k>=GALERIAS[g].pacote[0];
+function poe(im,g,k){
+  const f=GALERIAS[g].fotos[k][0];
+  if(!naCaixa(g,k)){im.src=src(g,f);return}
+  const [ini,q]=GALERIAS[g].pacote,u=`${deQuem(g)}/pacote-${(k-ini)/q|0}.json`;
+  cofre[u]??=fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>Object.fromEntries(Object.entries(j).map(([i,b])=>[i,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/webp'}))])));
+  cofre[u].then(m=>{im.src=m[qual(g,f)]},()=>{delete cofre[u];setTimeout(()=>{if(im.isConnected&&!im.src)poe(im,g,k)},2500)});
+}
+const perto=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){perto.unobserve(e.target);poe(e.target.firstChild,atual,+e.target.dataset.k)}},{rootMargin:'1500px 0px'});
+let atual='',n=0;
+
+const caixa=([x,y,w,h])=>`--x:${x};--y:${y};--w:${w};--h:${h}`;
+/* cada quadro é um link; dentro dele ficam a moldura de lápis branco e o nome, que só aparecem com o mouse em cima. O link gira junto com a sua tira. */
+const NOME_Q={rua:'RUA',retratos:'RETRATOS',carandiru:'CARANDIRU',rap:'RAP 90',chico:'CHICO',africa:'ÁFRICA',saopaulo:'SÃO PAULO',lula:'LULA',mundo:'MUNDO',polosul:'BRASIL'},GIRO={d:[-.22,1.35],v:[.28,-1.9]},JEITO=['','scale:-1 1','rotate:180deg','scale:1 -1'];
+$('mapa').innerHTML=Object.keys(FOLHA_D).map((g,i)=>['d','v'].map(c=>`<a class="${c}" href="#${g}" data-g="${g}" aria-label="${NOME_Q[g]}" style="${caixa((c==='d'?FOLHA_D:FOLHA_V)[g])};rotate:${GIRO[c][i<6?0:1]}deg"><img class="marca" src="img/marca-branca.webp" loading="lazy" alt="" style="${JEITO[i%4]}"><span aria-hidden="true">${NOME_Q[g]}</span></a>`).join('')).join('');
+
+addEventListener('load',()=>setTimeout(()=>{$('folha').loading='eager'},400));   // a folha já vem carregando enquanto se olha a capa
+
+$('polas').innerHTML=POLAROIDS.map(([nome,j,g,[x,y,r,t]],i)=>`<a class="pola" href="#${g}"><img loading="lazy" src="img/polaroid-${i+1}.webp" width="660" height="804" alt="">
+  <span class="janela" style="left:${j[0]}%;top:${j[1]}%;width:${j[2]}%;height:${j[3]}%"><img loading="lazy" src="${g}/capa.jpg" alt=""></span>
+  <span class="legenda" style="left:${x}%;top:${y}%;--r:${r}deg;opacity:${t};-webkit-mask-position:${i*37}px ${i*53}px;mask-position:${i*37}px ${i*53}px">${i+1}. ${nome}</span></a>`).join('');
+
+/* Cinema: a cópia impressa vira filme ao clicar; no fim, volta a ser a cópia parada. */
+for(const q of['','-bio']){const c=$('cartaz'+q),v=$('reel'+q);
+  c.onclick=()=>{c.hidden=true;v.play().catch(()=>{});v.focus({preventScroll:true})};
+  v.onended=()=>{if(document.fullscreenElement)document.exitFullscreen();c.hidden=false}}
+
+/* "sub" (opcional): linha datilografada embaixo do carimbo da galeria. */
+/* Capítulos: "capitulos:[[índice da 1ª foto, cidade, país, carimbo, x %, y %, largura %, inclinação, texto datilografado se for diferente do país]]". Opcional. */
+const abre_cap=(G,k)=>{const c=G.capitulos?.find(q=>q[0]===k);return c?`<h2 class="capitulo" style="left:${c[4]}%;top:${c[5]}%;width:${c[6]}%;--g:${c[7]}deg"><img src="${c[3]}" alt="${c[1]}"><span>${c[8]||c[2]}</span></h2>`:''};
+const lugar=(G,k)=>{const c=G.capitulos?.findLast(q=>q[0]<=k);return c?`${c[1]}, ${c[2]}`:G.sub?`${G.nome}, ${G.sub}`:G.nome};
+/* FILME DA GALERIA. Estados em data-e: espera (foto, carregando), toca, pausa (clique no filme), fim (foto com o play). */
+const FG=$('filme-g'),FV=$('filme-v'),FC=$('filme-c'),FS=$('filme-som');let filmeIa=false;
+const filmeE=e=>{FG.dataset.e=e;FC.inert=e==='toca';FC.setAttribute('aria-label',e==='pausa'?'Continuar o filme':e==='fim'&&FV.played.length?'Ver o filme de novo':'Ver o filme')};
+const filmeVai=()=>{const p=FV.play();if(p)p.catch(()=>filmeE('fim'))};
+function filmeAbre(){   // ao entrar na galeria: do começo, sem som, uma vez
+  filmeIa=false;if(!GALERIAS[atual]?.filme)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){FV.pause();return filmeE('fim')}   // quem pediu menos movimento decide no play
+  filmeSom(true);filmeE('espera');if(FV.readyState)FV.currentTime=0;filmeVai();
+}
+FV.onplaying=()=>filmeE('toca');FV.onended=()=>filmeE('fim');
+FC.onclick=()=>{const e=FG.dataset.e;if(e!=='pausa'&&FV.readyState)FV.currentTime=0;filmeE(e==='pausa'?'toca':'espera');filmeVai()};
+FV.onclick=()=>{if(!FV.paused&&!FV.ended){FV.pause();filmeE('pausa');FC.focus({preventScroll:true})}};
+FV.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();FV.onclick()}};
+const filmeSom=m=>{const t=m?'Ativar o som':'Desligar o som';FV.muted=m;FS.setAttribute('aria-pressed',!m);FS.setAttribute('aria-label',t);FS.title=t;FS.firstChild.style.setProperty('--v',`url(img/som-${m?0:1}.webp)`)};
+FS.onclick=()=>filmeSom(!FV.muted);
+function monta(g){
+  if(atual===g)return; atual=g;
+  for(const f of ['verso-limpo.jpg','lapis-play.webp','lapis-pausa.webp'])new Image().src=`img/${f}`;   // carrossel já fica carregado
+  const G=GALERIAS[g];
+  $('fecha').firstChild.style.setProperty('--v',`url(img/voltar-${Object.keys(GALERIAS).indexOf(g)%2+1}.webp)`);   // as galerias alternam entre as duas versões deitadas
+  $('titulo').src=G.carimbo;$('titulo').alt=G.nome;$('sub').textContent=G.sub||'';
+  FV.pause();FG.hidden=!G.filme;filmeE('fim');
+  if(G.filme){FV.src=G.filme[matchMedia('(max-width:700px)').matches&&G.filme[3]?3:0];$('filme-q').src=G.filme[1];FV.setAttribute('aria-label',G.filme[2]);new Image().src='img/som-1.webp'}else{FV.removeAttribute('src');FV.load()}
+  $('titulo').parentNode.style.cssText=`--x:${G.gesto[0]}%;--y:${G.gesto[1]};--g:${G.gesto[2]}deg;--w:${G.larg}%`;
+  $('copias').style.aspectRatio=`1 / ${G.alt}`;
+  $('copias').innerHTML=G.fotos.map(([f,x,y,w,r,a,alt],k)=>`${abre_cap(G,k)}<button class="copia" data-k="${k}" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${a};--r:${r}deg"><img ${naCaixa(g,k)?'':`src="${src(g,f)}" loading="${k<6?'eager':'lazy'}"`} decoding="async" alt="${alt.replaceAll('"','&quot;')}"></button>`).join('');
+  perto.disconnect();for(const c of $('copias').children)if(naCaixa(g,+c.dataset.k))perto.observe(c);
+  $('trilho').innerHTML=G.fotos.map(([f,,,,,a,alt])=>`<div><img width="${Math.round(a>1?1366:1366*a)}" height="${Math.round(a>1?1366/a:1366)}" alt="${alt.replaceAll('"','&quot;')}"></div>`).join('');
+}
+/* Endereços: sem nada, a capa; #cinema, o reel; #fotografia, a folha de contato; #polaroids, a página antiga; #infos (ou o antigo #bio), a página de infos; #rua abre a galeria, #rua-07 abre a foto 07 em tela cheia. O voltar do navegador sai da foto para a galeria. */
+let porClique=false;
+const aberta=()=>!$('ampliada').hidden;
+function marca(k){
+  n=k;const im=$('trilho').querySelectorAll('img'),N=im.length;
+  for(const j of [k,(k+1)%N,(k-1+N)%N])if(!im[j].src)poe(im[j],atual,j);
+  $('conta').firstChild.textContent=`${k+1} / ${N}`;
+  espera=0;agenda();
+  const l=lugar(GALERIAS[atual],k);$('batido').textContent=l;$('batido').style.setProperty('--n',Math.max(8,l.length*.62));
+  try{history.replaceState(history.state,'',`#${atual}-${GALERIAS[atual].fotos[k][0]}`)}catch{}
+}
+/* SLIDESHOW: vale para todas as galerias. TEMPO é quanto cada foto fica na tela, em segundos. */
+const TEMPO=4;
+let tocando=false,relogio=0,vigia=null,espera=0;
+function agenda(ms=TEMPO*1000){
+  clearTimeout(relogio);if(!tocando||document.hidden)return;
+  relogio=setTimeout(()=>{
+    const im=$('trilho').querySelectorAll('img'),q=im[(n+1)%im.length];
+    if(!(q.complete&&q.naturalWidth)&&espera++<30)return agenda(300);   // só passa quando a próxima já chegou
+    vai(n+1);
+  },ms);
+}
+function toca(liga){
+  if(tocando===liga)return;tocando=liga;espera=0;clearTimeout(relogio);
+  $('toca').firstChild.style.setProperty('--v',`url(img/lapis-${liga?'pausa':'play'}.webp)`);
+  $('toca').setAttribute('aria-pressed',liga);$('conta').setAttribute('aria-live',liga?'off':'polite');
+  if(liga){agenda();navigator.wakeLock?.request('screen').then(w=>{if(tocando)vigia=w;else w.release()},()=>{})}   // a tela não apaga no meio
+  else{vigia?.release().catch(()=>{});vigia=null}
+}
+function vai(k,suave=true){
+  const t=$('trilho'),N=t.children.length,q=(k+N)%N;   // depois da última volta para a primeira
+  marca(q);t.scrollTo({left:q*t.clientWidth,behavior:suave&&q===k&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});
+}
+function abre(k){
+  $('ampliada').hidden=false;$('galeria').inert=true;document.body.style.overflow='hidden';
+  vai(k,false);$('ampliada').focus({preventScroll:true});
+}
+function esconde(){
+  if(!aberta())return;
+  toca(false);
+  $('ampliada').hidden=true;$('galeria').inert=false;document.body.style.overflow='';
+  const b=$('copias').querySelector(`[data-k="${n}"]`);b?.scrollIntoView({block:'nearest'});b?.focus({preventScroll:true});
+}
+function volta(){
+  const g=atual;
+  if(porClique){porClique=false;history.back();setTimeout(()=>{if(aberta())location.hash=g},350)}
+  else location.hash=g;
+}
+/* FILMES: a ordem desta lista é a da fila em tela cheia e a dos quadros em cinema/filmes.webp (4 por linha).
+   Cada linha: endereço, categoria (doc, clipe ou ficcao), ano, título, complemento, número do vídeo no Vimeo, rótulo e endereço do filme inteiro. */
+const FILMES=[["zico", "doc", "2026", "ZICO: O Samurai de Quintino", "", "1207862720", "ASSISTIR NA APPLE TV", "https://tv.apple.com/br/movie/zico-o-samurai-de-quintino/umc.cmc.6lj917zit3tyrb5cs82cxffqf"],
+  ["larissa", "doc", "2025", "Larissa: O Outro Lado de Anitta", "", "1117222434", "ASSISTIR NA NETFLIX", "https://www.netflix.com/title/81728000"],
+  ["doleira", "doc", "2024", "Doleira: A História de Nelma Kodama", "", "1117215736", "ASSISTIR NA NETFLIX", "https://www.netflix.com/title/81641767"],
+  ["elistom", "doc", "2022", "Elis & Tom: Só Tinha de Ser com Você", "montagem", "1117142244", "", ""],
+  ["junho", "doc", "2014", "JUNHO", "", "1117149217", "", ""],
+  ["pixo", "doc", "2010", "PIXO", "", "1117127975", "", ""],
+  ["funkrave", "clipe", "2023", "Funk Rave", "Anitta", "1117139409", "", ""],
+  ["vozativa", "clipe", "", "Voz Ativa", "Dexter, Djonga, Coruja BC1, KL Jay e DJ Will", "1117133503", "", ""],
+  ["vidaquesegue", "clipe", "", "Vida Que Segue", "Dexter", "1127616660", "", ""],
+  ["bandida", "ficcao", "2024", "Bandida: A Número Um", "", "1117219171", "ASSISTIR NA NETFLIX", "https://www.netflix.com/title/81641273"],
+  ["jaula", "ficcao", "2022", "A Jaula", "", "1117220442", "ASSISTIR NO DISNEY+", "https://www.disneyplus.com/pt-br/movies/a-jaula/7Xrn7uxgcczH"],
+  ["mundolouco", "ficcao", "", "Nesse Mundo Louco, Nessa Noite Brilhante", "", "526778304", "", ""],
+  ["arvore", "ficcao", "", "A Árvore", "com Alessandra Negrini", "1117153929", "", ""]];
+const legF=f=>`${f[2]?`<b>${f[2]}</b> `:''}${f[3]}${f[4]?` <small>(${f[4]})</small>`:''}`,qdF=k=>`<i class="qd" style="--c:${k%4};--r:${k>>2}"></i>`;
+/* trailers que já estão em arquivo no próprio site, em cinema/t/<endereço>.mp4: tocam no player da casa. Os outros ainda vêm do Vimeo. */
+const NO_SITE=['doleira','elistom','larissa','junho','bandida'];
+/* janelas: cada uma guarda os seus filmes e em qual está; só um vídeo toca por vez */
+const JAN=[...document.querySelectorAll('.sec')].map(sec=>{const tr=sec.querySelector('.trilho-f'),ks=FILMES.map((f,k)=>f[1]===sec.dataset.c?k:-1).filter(k=>k>=0).sort((a,b)=>(FILMES[b][0]==='pixo')-(FILMES[a][0]==='pixo')),j={sec,tr,ks,n:0};   // a ordem da lista é a do mosaico de capas; o PIXO abre os documentários
+
+  tr.innerHTML=ks.map(k=>`<button class="qf" aria-label="Assistir ${FILMES[k][3]}">${qdF(k)}<img class="play" src="img/play.webp" alt=""></button>`).join('');
+  [...tr.children].forEach((q,i)=>q.onclick=()=>{const id=FILMES[ks[i]][5],slug=FILMES[ks[i]][0];
+    if(q.querySelector('iframe,video'))return;paraFilmes();$('reel').pause();q.querySelector('.aviso')?.remove();
+    if(NO_SITE.includes(slug)){q.insertAdjacentHTML('beforeend',`<video src="cinema/t/${slug}.mp4" controls autoplay playsinline controlslist="nodownload" aria-label="${FILMES[ks[i]][3]}"></video>`);
+      q.lastChild.onclick=e=>e.stopPropagation();q.lastChild.focus({preventScroll:true});return}
+    q.insertAdjacentHTML('beforeend',`<iframe class="esp" src="https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${FILMES[ks[i]][3]}"></iframe>`);
+    /* o player avisa quando abre. Se o aviso não vem em 8 segundos, o Vimeo barrou a conexão (a proteção dele contra robôs faz isso por um tempo
+       quando muitos vídeos são abertos em seguida): sai o quadro de erro, fica a capa com um recado, e um novo clique tenta de novo */
+    const fr=q.lastChild,fim=()=>{removeEventListener('message',ok);clearTimeout(tm);q.classList.remove('carrega')},
+      ok=e=>{if(e.source===fr.contentWindow&&e.origin==='https://player.vimeo.com'){fr.classList.remove('esp');fim()}},
+      tm=setTimeout(()=>{fim();if(!fr.isConnected)return;fr.remove();
+        q.insertAdjacentHTML('beforeend','<span class="aviso">O Vimeo não liberou este vídeo agora. Espere alguns minutos e clique no play de novo.</span>')},8000);
+    q.classList.add('carrega');addEventListener('message',ok)});
+  const leg=()=>{const f=FILMES[ks[j.n]];sec.querySelector('.txt').innerHTML=legF(f)+(f[6]?`<a href="${f[7]}" target="_blank" rel="noopener">${f[6]} -&gt;</a>`:'')+(NO_SITE.includes(f[0])?'':`<a href="https://vimeo.com/${f[5]}" target="_blank" rel="noopener">VIMEO -&gt;</a>`);
+    sec.querySelector('.conta').textContent=ks.length>1?`${j.n+1}/${ks.length}`:''};
+  const vai=i=>tr.scrollTo({left:((i+ks.length)%ks.length)*tr.clientWidth,behavior:'smooth'});
+  tr.addEventListener('scroll',()=>{if(!tr.clientWidth)return;const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==j.n&&ks[i]!==undefined){j.n=i;for(const q of tr.querySelectorAll('iframe,video'))q.remove();leg()}},{passive:true});
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();vai(j.n+1)}if(e.key==='ArrowLeft'){e.preventDefault();vai(j.n-1)}});
+  sec.querySelector('.ant').onclick=()=>vai(j.n-1);sec.querySelector('.prox').onclick=()=>vai(j.n+1);
+  if(ks.length<2)for(const b of sec.querySelectorAll('.seta-f'))b.hidden=true;
+  leg();return j});
+function paraFilmes(){for(const q of document.querySelectorAll('.trilho-f iframe,.trilho-f video'))q.remove()}
+$('reel').addEventListener('play',paraFilmes);
+addEventListener('resize',()=>{for(const j of JAN)j.tr.scrollLeft=j.n*j.tr.clientWidth});
+let nF=-1,yF=0;
+function toca_filme(){$('s-quadro').innerHTML=`<iframe src="https://player.vimeo.com/video/${FILMES[nF][5]}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${FILMES[nF][3]}"></iframe>`}
+function mostra_filme(k,tocando){nF=(k+FILMES.length)%FILMES.length;const f=FILMES[nF];
+  if(tocando)toca_filme();else{$('s-quadro').innerHTML=`<button class="capa" aria-label="Assistir ${f[3]}">${qdF(nF)}<img src="img/play.webp" alt=""></button>`;$('s-quadro').firstChild.onclick=toca_filme}
+  $('s-leg').innerHTML=legF(f)+(f[6]?`<a href="${f[7]}" target="_blank" rel="noopener">${f[6]} -&gt;</a>`:'')+`<a href="https://vimeo.com/${f[5]}" target="_blank" rel="noopener">VIMEO -&gt;</a>`;
+  for(const b of document.querySelectorAll('.abas button'))b.dataset.c===f[1]?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
+  if(location.hash!=='#cinema-'+f[0])history.replaceState(null,'','#cinema-'+f[0])}
+function sessao(slug){const k=FILMES.findIndex(f=>f[0]===slug),s=$('sessao');
+  if(k<0){if(!s.hidden){s.hidden=true;$('s-quadro').innerHTML='';nF=-1;if(slug===undefined)scrollTo(0,yF)}return}
+  $('reel').pause();const nova=s.hidden;if(nova)yF=scrollY;s.hidden=false;if(nova||k!==nF)mostra_filme(k,true);if(nova)s.focus({preventScroll:true})}
+$('s-fecha').onclick=()=>{location.hash='cinema'};$('s-ant').onclick=()=>mostra_filme(nF-1);$('s-prox').onclick=()=>mostra_filme(nF+1);
+for(const b of document.querySelectorAll('.abas button'))b.onclick=()=>{if(!b.hasAttribute('aria-current'))mostra_filme(FILMES.findIndex(f=>f[1]===b.dataset.c))};
+addEventListener('keydown',e=>{if($('sessao').hidden)return;if(e.key==='Escape')location.hash='cinema';if(e.key==='ArrowRight')mostra_filme(nF+1);if(e.key==='ArrowLeft')mostra_filme(nF-1)});
+{let x0=null;$('sessao').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ $('sessao').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)mostra_filme(nF+(d<0?1:-1))},{passive:true})}
+let eraCine=false;
+function rota(){
+  const [g,f]=location.hash.slice(1).split('-'),tem=Object.hasOwn(GALERIAS,g);
+  const k=tem&&f?GALERIAS[g].fotos.findIndex(q=>q[0]===f):-1;
+  const mesma=tem&&atual===g&&!$('galeria').hidden;
+  if(tem)monta(g);
+  const bio=!tem&&(g==='infos'||g==='bio'),folha=!tem&&g==='fotografia',polas=!tem&&g==='polaroids',cine=!tem&&g==='cinema';
+  $('bio').hidden=!bio;$('capa').hidden=tem||bio||folha||polas||cine;$('contato').hidden=!folha;$('cinema').hidden=!cine;if(!cine){$('reel').pause();paraFilmes()}if(!bio)$('reel-bio').pause();$('home').hidden=!polas;$('galeria').hidden=!tem;
+  document.title=tem?`${GALERIAS[g].nome} — João Wainer`:polas||folha?'Fotos — João Wainer':bio?'Bio — João Wainer':cine?'Filmes — João Wainer':'João Wainer';
+  document.body.classList.toggle('preta',folha);{const p=bio?'bio':folha||polas?'fotos':cine?'filmes':tem?'':'home';for(const a of $('cab').children)a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  if(!mesma&&!(cine&&eraCine))scrollTo(0,0);eraCine=cine;sessao(cine?f:null);
+  if(!tem||!GALERIAS[g].filme){FV.pause();filmeIa=false}
+  else if(k>=0){if(!FV.paused&&!FV.ended){filmeIa=true;FV.pause()}}        // foto em tela cheia: o filme espera
+  else if(!mesma)filmeAbre();
+  else if(filmeIa){filmeIa=false;filmeVai()}
+  if(k>=0)abre(k);else{porClique=false;esconde()}
+}
+$('copias').addEventListener('click',e=>{const b=e.target.closest('.copia');if(!b)return;porClique=true;location.hash=`${atual}-${GALERIAS[atual].fotos[+b.dataset.k][0]}`});
+$('trilho').addEventListener('scroll',()=>{clearTimeout(rota.t);rota.t=setTimeout(()=>{const t=$('trilho');if(aberta()&&t.clientWidth){const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==n)marca(k)}},120)});
+$('ant').onclick=()=>vai(n-1);$('prox').onclick=()=>vai(n+1);$('fecha').onclick=volta;$('toca').onclick=()=>toca(!tocando);
+$('trilho').addEventListener('touchstart',()=>clearTimeout(relogio),{passive:true});for(const t of ['touchend','touchcancel'])$('trilho').addEventListener(t,()=>agenda());   // dedo na foto segura a passagem
+document.addEventListener('visibilitychange',()=>agenda());
+addEventListener('keydown',e=>{if(!aberta())return;
+  if(e.key==='Escape')volta();if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toca(!tocando)}if(e.key==='ArrowRight'){e.preventDefault();vai(n+1)}if(e.key==='ArrowLeft'){e.preventDefault();vai(n-1)}
+  if(e.key==='Tab'){const f=['fecha','toca','ant','prox'].map($),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+addEventListener('resize',()=>{if(aberta())vai(n,false)});
+addEventListener('hashchange',rota);rota();
+}
+</script>
+</body>
+</html>
